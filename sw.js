@@ -1,4 +1,4 @@
-const CACHE_NAME = 'kawamura-legend-v2.0.0';
+const CACHE_NAME = 'kawamura-legend-v2.2.0';
 const APP_SHELL = [
   './',
   './index.html',
@@ -34,10 +34,8 @@ self.addEventListener('fetch', (event) => {
   if (req.method !== 'GET') return;
 
   const url = new URL(req.url);
-  // GAS APIや外部ドメインはキャッシュせずネットワーク直通
   if (url.origin !== self.location.origin) return;
 
-  // ナビゲーション（?share=... や ?shortcut=... 付き含む）は index.html にフォールバック
   if (req.mode === 'navigate') {
     event.respondWith(
       fetch(req)
@@ -51,7 +49,6 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // 静的アセットは Cache First + バックグラウンド更新
   event.respondWith(
     caches.match(req).then((cached) => {
       const networkFetch = fetch(req).then((res) => {

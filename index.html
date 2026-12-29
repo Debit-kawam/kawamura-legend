@@ -54,10 +54,10 @@
     }
 
     /* 時間帯＆試合日アンビエント光彩 */
-    body.amb-morning { --amb-glow-1: rgba(251, 191, 36, 0.16); --amb-glow-2: rgba(56, 189, 248, 0.12); }
-    body.amb-day     { --amb-glow-1: rgba(56, 189, 248, 0.14); --amb-glow-2: rgba(212, 175, 95, 0.09); }
-    body.amb-evening { --amb-glow-1: rgba(251, 146, 60, 0.18); --amb-glow-2: rgba(167, 139, 250, 0.13); }
-    body.amb-night   { --amb-glow-1: rgba(99, 102, 241, 0.15); --amb-glow-2: rgba(212, 175, 95, 0.11); }
+    body.amb-morning  { --amb-glow-1: rgba(251, 191, 36, 0.16); --amb-glow-2: rgba(56, 189, 248, 0.12); }
+    body.amb-day      { --amb-glow-1: rgba(56, 189, 248, 0.14); --amb-glow-2: rgba(212, 175, 95, 0.09); }
+    body.amb-evening  { --amb-glow-1: rgba(251, 146, 60, 0.18); --amb-glow-2: rgba(167, 139, 250, 0.13); }
+    body.amb-night    { --amb-glow-1: rgba(99, 102, 241, 0.15); --amb-glow-2: rgba(212, 175, 95, 0.11); }
     body.amb-matchday { --amb-glow-1: rgba(251, 146, 60, 0.28); --amb-glow-2: rgba(234, 88, 12, 0.16); }
 
     body.amoled {
@@ -121,12 +121,9 @@
       z-index: 1;
       box-shadow: 0 0 60px rgba(0, 0, 0, 0.85);
     }
-    body.amoled .app-shell {
-      background: #000000;
-      box-shadow: none;
-    }
+    body.amoled .app-shell { background: #000000; box-shadow: none; }
 
-    /* Header (HD-2D アンティーク真鍮ライン＆大型操作ボタン) */
+    /* Header */
     .app-header {
       position: sticky;
       top: 0;
@@ -264,7 +261,7 @@
       box-shadow: 0 0 10px currentColor;
     }
 
-    /* HD-2D カード質感（石板グラデーション＋被写界深度シャドウ＋真鍮四隅オーナメント） */
+    /* HD-2D カード質感 */
     .card {
       position: relative;
       background: linear-gradient(165deg, rgba(25, 32, 48, 0.94) 0%, rgba(16, 21, 33, 0.97) 58%, rgba(12, 16, 26, 0.99) 100%);
@@ -278,11 +275,7 @@
         inset 0 1px 0 rgba(255, 255, 255, 0.08),
         inset 0 -1px 0 rgba(0, 0, 0, 0.45);
     }
-    body.amoled .card {
-      background: #0b0d12;
-      box-shadow: none;
-    }
-    /* 真鍮の極細コーナー飾り（HD-2Dクラフト感） */
+    body.amoled .card { background: #0b0d12; box-shadow: none; }
     .card::before, .card::after {
       content: "";
       position: absolute;
@@ -311,13 +304,11 @@
       margin-bottom: 15px;
       border-color: var(--sec-border, var(--border));
     }
-    .sec-card[data-home-sec="plaza"]    { --sec-color: #f5d076; --sec-bg: rgba(245, 208, 118, 0.16); --sec-border: rgba(245, 208, 118, 0.40); }
-    .sec-card[data-home-sec="quote"]    { --sec-color: #fcd34d; --sec-bg: rgba(251, 191, 36, 0.18); --sec-border: rgba(251, 191, 36, 0.42); }
-    .sec-card[data-home-sec="weather"]  { --sec-color: #38bdf8; --sec-bg: rgba(56, 189, 248, 0.15); --sec-border: rgba(56, 189, 248, 0.34); }
-    .sec-card[data-home-sec="today"]    { --sec-color: #60a5fa; --sec-bg: rgba(96, 165, 250, 0.17); --sec-border: rgba(96, 165, 250, 0.38); }
-    .sec-card[data-home-sec="albirex"]  { --sec-color: #fb923c; --sec-bg: rgba(251, 146, 60, 0.20); --sec-border: rgba(251, 146, 60, 0.44); }
-    .sec-card[data-home-sec="walk"]     { --sec-color: #34d399; --sec-bg: rgba(52, 211, 153, 0.16); --sec-border: rgba(52, 211, 153, 0.36); }
-    .sec-card[data-home-sec="schedule"] { --sec-color: #a78bfa; --sec-bg: rgba(167, 139, 250, 0.16); --sec-border: rgba(167, 139, 250, 0.36); }
+    .sec-card[data-home-sec="quote"]   { --sec-color: #fcd34d; --sec-bg: rgba(251, 191, 36, 0.18); --sec-border: rgba(251, 191, 36, 0.42); }
+    .sec-card[data-home-sec="weather"] { --sec-color: #38bdf8; --sec-bg: rgba(56, 189, 248, 0.15); --sec-border: rgba(56, 189, 248, 0.34); }
+    .sec-card[data-home-sec="today"]   { --sec-color: #60a5fa; --sec-bg: rgba(96, 165, 250, 0.17); --sec-border: rgba(96, 165, 250, 0.38); }
+    .sec-card[data-home-sec="albirex"] { --sec-color: #fb923c; --sec-bg: rgba(251, 146, 60, 0.20); --sec-border: rgba(251, 146, 60, 0.44); }
+    .sec-card[data-home-sec="walk"]    { --sec-color: #34d399; --sec-bg: rgba(52, 211, 153, 0.16); --sec-border: rgba(52, 211, 153, 0.36); }
 
     .sec-card.matchday-glow {
       box-shadow: 0 0 24px rgba(251, 146, 60, 0.34), 0 10px 26px rgba(0, 0, 0, 0.5);
@@ -333,7 +324,7 @@
       user-select: none;
     }
     .sec-card .card-header {
-      padding: 12px 14px;
+      padding: 10px 14px;
       min-height: 48px;
       background: linear-gradient(90deg, var(--sec-bg, rgba(96, 165, 250, 0.15)), rgba(18, 23, 34, 0.1) 92%);
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
@@ -364,7 +355,37 @@
     .sec-icon svg { width: 17px; height: 17px; }
     .sec-card .card-title { color: var(--sec-color, var(--text)); text-shadow: 0 1px 6px rgba(0, 0, 0, 0.55); }
 
-    /* 3D ホログラム・レアカード（スマホ傾き＆マウス連動） */
+    /* ヘッダー内ミニアクションボタン（【格言】次の格言など） */
+    .hdr-mini-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      min-height: 32px;
+      padding: 4px 11px;
+      border-radius: 8px;
+      border: 1px solid rgba(251, 191, 36, 0.65);
+      background: linear-gradient(180deg, rgba(251, 191, 36, 0.28), rgba(217, 119, 6, 0.22));
+      color: #fef3c7;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .hdr-mini-btn:active { opacity: 0.82; transform: translateY(1px); }
+
+    /* カード内スクロール枠（8つ目スケジュール・6試合目以降アルビ共通） */
+    .card-scroll-box {
+      max-height: 360px;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      padding-right: 3px;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(212, 175, 95, 0.4) transparent;
+    }
+    .card-scroll-box::-webkit-scrollbar { width: 5px; }
+    .card-scroll-box::-webkit-scrollbar-thumb { background: rgba(212, 175, 95, 0.4); border-radius: 99px; }
+
+    /* 3D ホログラム・レアカード */
     .holo-card {
       position: relative;
       overflow: hidden;
@@ -450,7 +471,6 @@
     .btn-sky { background: rgba(56, 189, 248, 0.18); color: #bae6fd; border-color: rgba(56, 189, 248, 0.55); }
     .btn-pink { background: linear-gradient(180deg, #f9a8d4, #ec4899); color: #210715; border-color: #fbcfe8; }
     .btn-amber { background: linear-gradient(180deg, rgba(251, 191, 36, 0.28), rgba(217, 119, 6, 0.22)); color: #fef3c7; border-color: rgba(251, 191, 36, 0.65); }
-    .btn-orange { background: linear-gradient(180deg, #fb923c, #ea580c); color: #fff; border-color: #fdba74; }
     .btn-sm { min-height: 38px; padding: 7px 12px; font-size: 13px; }
     .btn-xs { min-height: 36px; padding: 6px 11px; font-size: 12.5px; }
     .btn-ghost { background: rgba(255, 255, 255, 0.04); border-color: rgba(255, 255, 255, 0.14); color: var(--text-sub); box-shadow: none; }
@@ -471,12 +491,7 @@
       font-weight: 700;
       cursor: pointer;
     }
-    .mic-btn.recording {
-      border-color: #f87171;
-      background: rgba(248, 113, 113, 0.28);
-      color: #ffffff;
-      animation: pulse 0.8s infinite;
-    }
+    .mic-btn.recording { border-color: #f87171; background: rgba(248, 113, 113, 0.28); color: #ffffff; animation: pulse 0.8s infinite; }
 
     input[type="text"], input[type="number"], input[type="date"], input[type="url"], select, textarea {
       width: 100%;
@@ -513,15 +528,14 @@
       border: none;
       background: transparent;
       color: var(--text-sub);
-      padding: 7px 8px;
-      font-size: 13px;
+      padding: 7px 6px;
+      font-size: 12.5px;
       font-weight: 700;
       border-radius: 8px;
       cursor: pointer;
       white-space: nowrap;
     }
     .seg-btn.active { background: var(--accent-blue); color: #06101f; box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4); }
-    .seg-bar.purple .seg-btn.active { background: var(--accent-purple); color: #160c2e; }
     .seg-bar.pink .seg-btn.active { background: var(--accent-pink); color: #260717; }
     .seg-bar.orange .seg-btn.active { background: var(--accent-orange); color: #1f0a00; }
 
@@ -570,68 +584,7 @@
     .divider { height: 1px; background: rgba(212, 175, 95, 0.18); margin: 12px 0; }
     .empty-state { text-align: center; padding: 26px 12px; color: var(--text-mute); font-size: 13px; }
 
-    /* ドット絵・相棒コンパニオン（川村ファミリー・ドット広場） */
-    .pixel-stage-wrap {
-      position: relative;
-      border-radius: 10px;
-      overflow: hidden;
-      border: 1px solid rgba(245, 208, 118, 0.38);
-      background: #0d1322;
-      box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.65);
-    }
-    #pixelPlazaCanvas {
-      display: block;
-      width: 100%;
-      height: 124px;
-      image-rendering: pixelated;
-      cursor: pointer;
-    }
-    .plaza-bubble {
-      position: absolute;
-      top: 7px;
-      left: 50%;
-      transform: translateX(-50%);
-      max-width: 90%;
-      padding: 4px 11px;
-      border-radius: 999px;
-      background: rgba(10, 14, 24, 0.92);
-      border: 1px solid var(--brass-bright);
-      color: #fef3c7;
-      font-size: 11.5px;
-      font-weight: 700;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      pointer-events: none;
-      opacity: 0;
-      transition: opacity 0.25s;
-    }
-    .plaza-bubble.show { opacity: 1; }
-    .plaza-modes {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
-      margin-top: 9px;
-    }
-    .plaza-mode-btn {
-      min-height: 36px;
-      padding: 5px 4px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      color: var(--text-sub);
-      font-size: 11.5px;
-      font-weight: 700;
-      cursor: pointer;
-      text-align: center;
-    }
-    .plaza-mode-btn.active {
-      background: rgba(245, 208, 118, 0.22);
-      border-color: var(--brass-bright);
-      color: #fef3c7;
-    }
-
-    /* Quote Card（格言＝強調ゴールド / 出典・解説＝白字 / 古書インク滲みリビール） */
+    /* Quote Card */
     .quote-box {
       background: linear-gradient(155deg, rgba(251, 191, 36, 0.10), rgba(15, 20, 32, 0.92) 70%);
       border: 1px solid rgba(251, 191, 36, 0.42);
@@ -650,12 +603,7 @@
       text-shadow: 0 0 14px rgba(251, 191, 36, 0.25), 0 2px 4px rgba(0, 0, 0, 0.65);
       word-break: break-word;
     }
-    .quote-src {
-      margin-top: 8px;
-      font-size: 13px;
-      color: #ffffff;
-      font-weight: 700;
-    }
+    .quote-src { margin-top: 8px; font-size: 13px; color: #ffffff; font-weight: 700; }
     .quote-exp {
       margin-top: 10px;
       padding: 10px 12px;
@@ -709,7 +657,7 @@
     .weather-link .tiny { color: var(--accent-sky); font-weight: 600; }
     .weather-link:active { background: var(--surface-3); }
 
-    /* 【週間】スケジュール 案A（4列×2行・誤押しゼロ大型設計） */
+    /* 【管理】スケジュール 4列×2行（1-7日＋8つ目「dd(曜日)以降～」） */
     .week-grid {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
@@ -718,7 +666,7 @@
     }
     .week-btn {
       min-height: 56px;
-      padding: 6px 4px;
+      padding: 6px 3px;
       border-radius: 10px;
       border: 1px solid rgba(148, 163, 184, 0.28);
       background: linear-gradient(180deg, rgba(28, 36, 54, 0.9), rgba(16, 21, 33, 0.95));
@@ -732,7 +680,7 @@
       transition: border-color 0.15s, background 0.15s, transform 0.08s;
     }
     .week-btn:active { transform: translateY(1px); }
-    .week-btn .wk-day { font-size: 13.5px; font-weight: 800; line-height: 1.15; }
+    .week-btn .wk-day { font-size: 13px; font-weight: 800; line-height: 1.15; white-space: nowrap; }
     .week-btn .wk-cnt {
       font-size: 10.5px;
       font-weight: 700;
@@ -745,18 +693,24 @@
     .week-btn.sun .wk-day { color: #fca5a5; }
     .week-btn.sat .wk-day { color: #93c5fd; }
     .week-btn.is-today { border-color: rgba(52, 211, 153, 0.65); }
+    .week-btn.after-btn {
+      background: linear-gradient(180deg, rgba(139, 92, 246, 0.22), rgba(76, 29, 149, 0.16));
+      border-color: rgba(167, 139, 250, 0.55);
+    }
+    .week-btn.after-btn .wk-day { color: #ede9fe; font-size: 11.5px; }
+    .week-btn.after-btn .wk-cnt { background: rgba(167, 139, 250, 0.3); color: #f5f3ff; }
     .week-btn.active {
       background: linear-gradient(180deg, rgba(96, 165, 250, 0.38), rgba(37, 99, 235, 0.28));
       border: 2px solid #93c5fd;
       box-shadow: 0 0 12px rgba(96, 165, 250, 0.35);
     }
+    .week-btn.after-btn.active {
+      background: linear-gradient(180deg, rgba(167, 139, 250, 0.45), rgba(109, 40, 217, 0.34));
+      border: 2px solid #ddd6fe;
+      box-shadow: 0 0 12px rgba(167, 139, 250, 0.4);
+    }
     .week-btn.active .wk-day { color: #ffffff; }
     .week-btn.active .wk-cnt { background: #ffffff; color: #0b1930; }
-    .week-btn.today-reset {
-      background: linear-gradient(180deg, rgba(52, 211, 153, 0.22), rgba(16, 185, 129, 0.14));
-      border-color: rgba(52, 211, 153, 0.58);
-      color: #a7f3d0;
-    }
 
     /* Schedule / Zebra rows */
     .today-date-banner {
@@ -764,27 +718,18 @@
       align-items: center;
       gap: 7px;
       padding: 5px 12px;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
       border-radius: 8px;
       background: rgba(96, 165, 250, 0.18);
       border: 1px solid rgba(96, 165, 250, 0.45);
       color: #dbeafe;
-      font-size: 13.5px;
+      font-size: 13px;
       font-weight: 800;
     }
-    .sched-list { border-radius: 10px; overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.11); }
-    .sched-month-hdr {
-      padding: 7px 12px;
-      background: rgba(167, 139, 250, 0.18);
-      border-top: 1px solid rgba(167, 139, 250, 0.35);
-      border-bottom: 1px solid rgba(167, 139, 250, 0.35);
-      color: #ede9fe;
-      font-size: 12.5px;
-      font-weight: 800;
-      letter-spacing: 0.04em;
-    }
-    .sched-month-hdr:first-child { border-top: none; }
+    .after-day-group { margin-bottom: 13px; }
+    .after-day-group:last-child { margin-bottom: 2px; }
 
+    .sched-list { border-radius: 10px; overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.11); }
     .sched-row {
       display: flex;
       align-items: center;
@@ -798,11 +743,7 @@
     .sched-row.even { background: var(--zebra-a); }
     .sched-row.odd  { background: var(--zebra-b); }
     .sched-row.past { opacity: 0.48; }
-    .sched-row.clickable { cursor: pointer; }
-    .sched-row.clickable:active { background: var(--surface-3); }
 
-    .sched-title { font-size: 14px; font-weight: 700; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .sched-row.expanded .sched-title { white-space: normal; word-break: break-word; overflow: visible; }
     .sched-date-chip {
       display: inline-flex; align-items: center; padding: 2px 8px; border-radius: 6px;
       background: rgba(148, 163, 184, 0.16); border: 1px solid rgba(148, 163, 184, 0.3);
@@ -832,14 +773,14 @@
 
     /* Albirex Card */
     .albirex-box {
-      background: linear-gradient(155deg, rgba(251, 146, 60, 0.14), rgba(17, 22, 34, 0.92));
-      border: 1px solid rgba(251, 146, 60, 0.38);
+      background: linear-gradient(155deg, rgba(251, 146, 60, 0.15), rgba(17, 22, 34, 0.92));
+      border: 1px solid rgba(251, 146, 60, 0.42);
       border-left: 4px solid var(--accent-orange);
       border-radius: 10px;
       padding: 12px 13px;
     }
 
-    /* Walking & Virtual Journey */
+    /* Walking & 累計記録 */
     .kpi-grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
     .kpi-box {
       background: rgba(14, 19, 30, 0.85);
@@ -850,14 +791,14 @@
     }
     .kpi-box.center { text-align: center; }
     .kpi-label { font-size: 11.5px; color: var(--text-sub); font-weight: 700; }
-    .kpi-val { font-size: 16.5px; font-weight: 800; margin-top: 4px; color: var(--text); }
+    .kpi-val { font-size: 16px; font-weight: 800; margin-top: 4px; color: var(--text); }
 
     .journey-box {
       background: linear-gradient(160deg, rgba(52, 211, 153, 0.11), rgba(14, 19, 30, 0.94));
       border: 1px solid rgba(52, 211, 153, 0.35);
       border-radius: 11px;
       padding: 11px 12px;
-      margin-bottom: 12px;
+      margin-top: 12px;
     }
     .journey-track {
       height: 10px;
@@ -873,7 +814,7 @@
       box-shadow: 0 0 10px rgba(52, 211, 153, 0.5);
     }
 
-    /* RPG 生活費攻略タワー */
+    /* RPG 生活費攻略タワー & 累計記録フロア */
     .rpg-tower { display: flex; flex-direction: column-reverse; gap: 8px; margin-top: 10px; }
     .tower-floor {
       border-radius: 10px;
@@ -891,6 +832,20 @@
       border-color: rgba(96, 165, 250, 0.65);
       background: linear-gradient(135deg, rgba(96, 165, 250, 0.16), rgba(17, 23, 35, 0.94) 68%);
     }
+
+    /* 【記録】歳月 円グラフ＆節目バー */
+    .donut-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 8px 0 4px;
+    }
+    .milestone-row {
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .milestone-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .milestone-row:first-child { padding-top: 0; }
 
     /* Calendar */
     .cal-wrap { background: rgba(8, 10, 16, 0.62); border: 1px solid var(--border); border-radius: 11px; padding: 11px; }
@@ -961,7 +916,7 @@
     .blank-chip.revealed { border-style: solid; border-color: rgba(52, 211, 153, 0.55); background: rgba(52, 211, 153, 0.18); color: var(--accent-green); }
     .study-answer-box { background: var(--surface-2); border: 1px solid var(--border-strong); border-radius: 10px; padding: 13px; white-space: pre-wrap; word-break: break-word; }
 
-    /* Evaluation (好評デザイン維持＋100点ホログラム対応) */
+    /* Evaluation */
     .tier-sep { display: flex; align-items: center; gap: 8px; margin: 16px 0 8px; font-size: 12.5px; font-weight: 800; letter-spacing: 0.05em; color: var(--text-sub); }
     .tier-sep::after { content: ""; flex: 1; height: 1px; background: var(--border); }
     .tier-sep.tier-100 { color: var(--gold); }
@@ -991,52 +946,6 @@
       border: 1px solid rgba(56, 189, 248, 0.35); color: var(--accent-sky); text-decoration: none; font-size: 12px; overflow: hidden;
     }
     .url-chip span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-
-    /* Wrapped Story */
-    .wrapped-stage {
-      min-height: 410px;
-      border-radius: 16px;
-      padding: 20px 18px;
-      border: 1px solid var(--brass-bright);
-      background: radial-gradient(circle at 20% 15%, rgba(251, 191, 36, 0.22), transparent 55%),
-                  radial-gradient(circle at 85% 85%, rgba(96, 165, 250, 0.20), transparent 55%),
-                  linear-gradient(165deg, #161d30 0%, #0b0f1b 100%);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      cursor: pointer;
-      user-select: none;
-      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.6);
-    }
-    .wrapped-bars { display: flex; gap: 5px; margin-bottom: 18px; }
-    .wrapped-bar { flex: 1; height: 4px; border-radius: 99px; background: rgba(255, 255, 255, 0.2); overflow: hidden; }
-    .wrapped-bar.done { background: var(--accent-gold-hi); }
-    .wrapped-bar.cur { background: linear-gradient(90deg, var(--accent-gold-hi), #fff); }
-
-    /* 呼吸ガイド */
-    .breath-wrap {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding: 18px 10px;
-    }
-    .breath-orb {
-      width: 150px;
-      height: 150px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(56, 189, 248, 0.42), rgba(96, 165, 250, 0.12) 60%, transparent 74%);
-      border: 2px solid rgba(56, 189, 248, 0.72);
-      box-shadow: 0 0 36px rgba(56, 189, 248, 0.35);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      transition: transform 1s ease-in-out, border-color 0.6s, box-shadow 0.6s;
-      margin: 14px 0 22px;
-    }
-    .breath-orb.inhale { transform: scale(1.24); border-color: #38bdf8; box-shadow: 0 0 48px rgba(56, 189, 248, 0.55); }
-    .breath-orb.hold   { transform: scale(1.24); border-color: #fcd34d; box-shadow: 0 0 48px rgba(252, 211, 77, 0.52); }
-    .breath-orb.exhale { transform: scale(0.84); border-color: #34d399; box-shadow: 0 0 26px rgba(52, 211, 153, 0.36); }
 
     /* 復元手順ガイド */
     .guide-step {
@@ -1207,7 +1116,7 @@
     // =========================================================================
     // 1. 定数・ストレージキー・グローバル状態
     // =========================================================================
-    const APP_VERSION = '2.1.0';
+    const APP_VERSION = '2.2.0';
     const FIXED_WALK_WEIGHT_KG = 60; // 60-70kgの下限値固定（消費カロリー過大評価防止）
     const USER_BIRTHDAY = '1996-05-20';
 
@@ -1235,25 +1144,23 @@
       '出来事': '#fbbf24'
     };
     const HOME_SECTIONS = [
-      { id: 'plaza',    label: '【広場】川村ファミリー（ドット絵）' },
-      { id: 'quote',    label: '【格言】' },
-      { id: 'weather',  label: '【天気】摂津市' },
-      { id: 'today',    label: '【週間】スケジュール' },
-      { id: 'albirex',  label: '【次節】アルビレックス新潟' },
-      { id: 'walk',     label: '【記録】ウォーキング' },
-      { id: 'schedule', label: '【一覧】スケジュール' }
+      { id: 'quote',   label: '【格言】' },
+      { id: 'weather', label: '【天気】摂津市' },
+      { id: 'today',   label: '【管理】スケジュール' },
+      { id: 'albirex', label: '【日程】アルビレックス新潟' },
+      { id: 'walk',    label: '【記録】ウォーキング' }
     ];
 
-    // バーチャル旅（方式B：自宅・摂津市起点リレー積算型 → 北極 → 月）
+    // 累計記録 チェックポイント（自宅・摂津市起点リレー積算 → 北極 → 月）
     const JOURNEY_STOPS = [
-      { name: '自宅（摂津市）',     km: 0,      icon: '🏠', desc: '旅の出発点。一歩が点になる。' },
-      { name: '京都市',             km: 40,     icon: '⛩️', desc: '古都へ到達（区間 40km）' },
-      { name: '名古屋市',           km: 185,    icon: '🏯', desc: '東海道の要衝（区間 145km）' },
-      { name: '東京都',             km: 535,    icon: '🗼', desc: '日本の中心へ到達（区間 350km）' },
-      { name: 'デンカビッグスワン', km: 865,    icon: '⚽', desc: '聖地新潟へ凱旋！（区間 330km）' },
-      { name: 'ハワイ',             km: 7065,   icon: '🌺', desc: '太平洋を越えて常夏へ（区間 6,200km）' },
-      { name: '北極点',             km: 13565,  icon: '❄️', desc: '極北の地を制覇！（区間 6,500km）' },
-      { name: '月',                 km: 397965, icon: '🌕', desc: '地球から約384,400km、宇宙の彼方へ！' }
+      { name: '自宅（摂津市）',     km: 0,      icon: '🏠' },
+      { name: '京都市',             km: 40,     icon: '⛩️' },
+      { name: '名古屋市',           km: 185,    icon: '🏯' },
+      { name: '東京都',             km: 535,    icon: '🗼' },
+      { name: 'デンカビッグスワン', km: 865,    icon: '⚽' },
+      { name: 'ハワイ',             km: 7065,   icon: '🌺' },
+      { name: '北極点',             km: 13565,  icon: '❄️' },
+      { name: '月',                 km: 397965, icon: '🌕' }
     ];
 
     // 資産形成「生活費攻略RPGタワー」フロア定義
@@ -1296,7 +1203,7 @@
           '08_メモ': [],
           '09_資産銘柄': []
         },
-        calendar: { todayEvents: [], weekEvents: {}, countdownEvents: [], albirexNext: null, albirexUpcoming: [] },
+        calendar: { todayEvents: [], weekEvents: {}, monthAfterEvents: [], albirexNext: null, albirexUpcoming: [] },
         lastSync: null
       }),
       queue: loadJson(KEYS.QUEUE, []),
@@ -1307,14 +1214,13 @@
         holo: true,
         wakeLock: true,
         hiddenHome: {},
-        collapsedHome: {},
-        customSprites: []
+        collapsedHome: {}
       }),
       drafts: loadJson(KEYS.DRAFTS, {}),
 
       // 画面状態
       tab: 'home',
-      drawerView: null, // null | 'quotes' | 'sim' | 'life' | 'wrapped' | 'wellness' | 'settings'
+      drawerView: null, // null | 'quotes' | 'sim' | 'life' | 'settings'
       syncing: false,
       syncError: false,
       initialLoading: false,
@@ -1325,13 +1231,10 @@
       quoteIdx: null,
       quoteExpanded: false,
       quoteJustChanged: false,
-      weekSelectedDate: todayStr(),
-      albiTab: 'next', // 'next' | 'upcoming'
-      cdTab: '30',
-      expandedSched: {},
+      weekSelectedDate: todayStr(), // YYYY-MM-DD | 'after'
+      albiTab: 'near', // 'near' | 'later'
       walkMonth: todayStr().slice(0, 7),
       walkSelectedDate: todayStr(),
-      plazaMode: 'auto', // 'auto' | 'tag' | 'game' | 'nap'
 
       // ひな日記
       hinaSubTab: 'diary',
@@ -1360,22 +1263,12 @@
       sim: null,
       towerSource: 'sim', // 'sim' | 'current'
 
-      // 歳月グリッド
-      lifeMode: 'self', // 'self' | 'hina'
-
-      // Wrapped
-      wrappedRange: 'month', // 'month' | 'year'
-      wrappedSlide: 0,
-
-      // 呼吸ガイド
-      breathRunning: false,
-      breathTimer: null,
-      breathSecLeft: 60,
-      breathPhase: 'ready' // 'ready' | 'inhale' | 'hold' | 'exhale'
+      // 【記録】歳月
+      lifeMode: 'self' // 'self' | 'hina'
     };
 
     // =========================================================================
-    // 2. ユーティリティ（日付統一・オートリサイズ・音声入力）
+    // 2. ユーティリティ（日付統一・オートリサイズ・音声入力・累計%計算）
     // =========================================================================
     function loadJson(key, fallback) {
       try {
@@ -1502,11 +1395,17 @@
       return `${ageLabel} / 生後${diffDays}日`;
     }
 
-    // 消費カロリーは下限固定値 60kg で算出（過大評価を防止）
     function calcWalkKcal(km) {
       const mets = Number(getSetting('mets_value', '4.3')) || 4.3;
       const hours = (Number(km) || 0) / 5.4;
       return Math.round(mets * FIXED_WALK_WEIGHT_KG * hours * 1.05);
+    }
+
+    function formatCumPct(totalKm, targetKm) {
+      if (!targetKm || targetKm <= 0) return '100';
+      const pct = Math.min(100, (totalKm / targetKm) * 100);
+      if (pct > 0 && pct < 0.1) return pct.toFixed(2);
+      return pct.toFixed(1);
     }
 
     function formatYen(n) {
@@ -1611,15 +1510,10 @@
           showSnack('音声を入力しました');
         }
       };
-      rec.onerror = () => {
-        showSnack('音声を認識できませんでした');
-      };
+      rec.onerror = () => { showSnack('音声を認識できませんでした'); };
       rec.onend = () => {
         activeRecognition = null;
-        if (btnEl) {
-          btnEl.classList.remove('recording');
-          btnEl.textContent = '🎙 音声';
-        }
+        if (btnEl) { btnEl.classList.remove('recording'); btnEl.textContent = '🎙 音声'; }
       };
       try { rec.start(); } catch (e) {
         activeRecognition = null;
@@ -1629,7 +1523,7 @@
     }
 
     // =========================================================================
-    // 3. マイクロサウンド・エンジン(SFX) ＆ オフライン環境音シンセ(Web Audio API)
+    // 3. マイクロサウンド・エンジン(SFX)
     // =========================================================================
     let sharedAudioCtx = null;
     function getAudioCtx() {
@@ -1698,117 +1592,13 @@
               osc.connect(g); g.connect(ctx.destination);
               osc.start(now + i * 0.09); osc.stop(now + i * 0.09 + 0.45);
             });
-          } else if (type === 'chime') {
-            const osc = ctx.createOscillator();
-            const g = ctx.createGain();
-            osc.type = 'sine';
-            osc.frequency.setValueAtTime(432, now);
-            g.gain.setValueAtTime(0.06, now);
-            g.gain.exponentialRampToValueAtTime(0.001, now + 0.55);
-            osc.connect(g); g.connect(ctx.destination);
-            osc.start(now); osc.stop(now + 0.56);
           }
         } catch (e) {}
       },
       tap() { this.play('tap'); },
       page() { this.play('page'); },
       success() { this.play('success'); },
-      fanfare() { this.play('fanfare'); },
-      chime() { this.play('chime'); }
-    };
-
-    // オフライン環境音シンセ（音源不要・雨音 / 焚き火 / ブラウンノイズ / 波音）
-    const AmbientSynth = {
-      playing: false,
-      vols: { rain: 0.45, fire: 0.0, brown: 0.25, wave: 0.0 },
-      nodes: null,
-
-      createNoiseBuffer(ctx, mode) {
-        const len = ctx.sampleRate * 4;
-        const buf = ctx.createBuffer(1, len, ctx.sampleRate);
-        const data = buf.getChannelData(0);
-        let lastOut = 0;
-        for (let i = 0; i < len; i++) {
-          const w = Math.random() * 2 - 1;
-          if (mode === 'brown') {
-            lastOut = (lastOut + 0.02 * w) / 1.02;
-            data[i] = lastOut * 3.2;
-          } else if (mode === 'fire') {
-            lastOut = (lastOut + 0.03 * w) / 1.03;
-            const crackle = Math.random() < 0.0008 ? (Math.random() * 1.4 - 0.7) : 0;
-            data[i] = lastOut * 2.5 + crackle;
-          } else {
-            data[i] = w * 0.55;
-          }
-        }
-        return buf;
-      },
-
-      start() {
-        if (this.playing) return;
-        const ctx = getAudioCtx();
-        if (!ctx) return;
-        const master = ctx.createGain();
-        master.gain.value = 0.75;
-        master.connect(ctx.destination);
-
-        const makeCh = (mode, filterType, freq, vol, lfoRate = 0) => {
-          const src = ctx.createBufferSource();
-          src.buffer = this.createNoiseBuffer(ctx, mode);
-          src.loop = true;
-          const flt = ctx.createBiquadFilter();
-          flt.type = filterType;
-          flt.frequency.value = freq;
-          const g = ctx.createGain();
-          g.gain.value = vol;
-          src.connect(flt); flt.connect(g); g.connect(master);
-          let lfo = null;
-          if (lfoRate > 0) {
-            lfo = ctx.createOscillator();
-            const lfoG = ctx.createGain();
-            lfo.frequency.value = lfoRate;
-            lfoG.gain.value = freq * 0.42;
-            lfo.connect(lfoG); lfoG.connect(flt.frequency);
-            lfo.start();
-          }
-          src.start();
-          return { src, flt, g, lfo };
-        };
-
-        this.nodes = {
-          master,
-          rain:  makeCh('white', 'bandpass', 1100, this.vols.rain * 0.35),
-          fire:  makeCh('fire',  'lowpass',  650,  this.vols.fire * 0.55),
-          brown: makeCh('brown', 'lowpass',  340,  this.vols.brown * 0.55),
-          wave:  makeCh('white', 'lowpass',  520,  this.vols.wave * 0.40, 0.14)
-        };
-        this.playing = true;
-      },
-
-      stop() {
-        if (!this.playing || !this.nodes) return;
-        ['rain', 'fire', 'brown', 'wave'].forEach(k => {
-          try { this.nodes[k].src.stop(); } catch (e) {}
-          try { if (this.nodes[k].lfo) this.nodes[k].lfo.stop(); } catch (e) {}
-        });
-        try { this.nodes.master.disconnect(); } catch (e) {}
-        this.nodes = null;
-        this.playing = false;
-      },
-
-      toggle() {
-        if (this.playing) this.stop();
-        else this.start();
-        return this.playing;
-      },
-
-      setVol(key, val) {
-        this.vols[key] = Number(val);
-        if (this.playing && this.nodes && this.nodes[key]) {
-          const mult = key === 'rain' ? 0.35 : (key === 'wave' ? 0.40 : 0.55);
-          this.nodes[key].g.gain.setTargetAtTime(this.vols[key] * mult, getAudioCtx().currentTime, 0.08);
-        }
-      }
+      fanfare() { this.play('fanfare'); }
     };
 
     // =========================================================================
@@ -1872,7 +1662,6 @@
       dustRaf = requestAnimationFrame(tick);
     }
 
-    // 3D ホログラム傾き連動（スマホジャイロ＋PCマウス対応）
     function initHoloSensor() {
       const applyTilt = (nx, ny) => {
         if (state.ui.amoled || !state.ui.holo) return;
@@ -1914,328 +1703,7 @@
     }
 
     // =========================================================================
-    // 5. ドット絵・相棒コンパニオン「川村ファミリー・ドット広場」
-    //    4キャラ（私・嫁・ベビー・猫）＋カスタムドット絵拡張対応
-    // =========================================================================
-    const BASE_PIXEL_SPRITES = [
-      {
-        id: 'papa', name: '私',
-        palette: { H:'#1e293b', S:'#fed7aa', E:'#0f172a', B:'#3b82f6', D:'#1e3a8a', P:'#334155', F:'#94a3b8' },
-        grid: [
-          '....HHHH....',
-          '...HHHHHH...',
-          '...HSSSSH...',
-          '...SEESES...',
-          '...SSSSSS...',
-          '....SSSS....',
-          '..BBBBBBBB..',
-          '..BBDDBDBB..',
-          '..BBBBBBBB..',
-          '...PPPPPP...',
-          '...PP..PP...',
-          '...FF..FF...'
-        ],
-        lines: ['今日も一歩前へ！', '歳月人を待たず', 'ウォーキング行くか！', 'ゲームタイム最高！']
-      },
-      {
-        id: 'mama', name: '嫁',
-        palette: { H:'#7c2d12', L:'#b45309', S:'#fed7aa', E:'#0f172a', B:'#f472b6', W:'#fce7f3', P:'#475569' },
-        grid: [
-          '...HHHHHH...',
-          '..HHLHHLHH..',
-          '..HHSSSSHH..',
-          '..HSEESESH..',
-          '..HSSSSSSH..',
-          '..H.SSSS.H..',
-          '..BBBBBBBB..',
-          '..BWWWWWWB..',
-          '..BBBBBBBB..',
-          '...PPPPPP...',
-          '...PP..PP...',
-          '...HH..HH...'
-        ],
-        lines: ['おつかれさま〜！', '一緒にゲームしよ！', 'ひな見てて可愛いね', '今日のご飯どうする？']
-      },
-      {
-        id: 'baby', name: 'ベビー',
-        palette: { H:'#451a03', S:'#ffedd5', E:'#0f172a', C:'#fda4af', B:'#fb7185', W:'#ffffff', Y:'#fde047' },
-        grid: [
-          '............',
-          '............',
-          '....HHHH....',
-          '...HSSSSH...',
-          '...SEESES...',
-          '...SCSSC....',
-          '...BBBBBB...',
-          '..BWWYWWWB..',
-          '...BBBBBB...',
-          '...BB..BB...',
-          '...SS..SS...',
-          '............'
-        ],
-        lines: ['あーうー！', 'きゃっきゃ♪', 'ぱぱ！まま！', 'にこにこ〜']
-      },
-      {
-        id: 'cat', name: '猫',
-        palette: { O:'#f59e0b', D:'#b45309', W:'#fffbeb', E:'#0f172a', P:'#fda4af' },
-        grid: [
-          '............',
-          '............',
-          '............',
-          '..O....O....',
-          '..OO..OO....',
-          '..OOOOOO..O.',
-          '..OEWOEO..O.',
-          '..OOPOOO.OO.',
-          '..OOWWOO.O..',
-          '..OOOOOOO...',
-          '..O.O.O.O...',
-          '............'
-        ],
-        lines: ['にゃ〜ん', 'ごろごろ…', '遊んでにゃ', 'おやつまだかにゃ？']
-      }
-    ];
-
-    let plazaRaf = null;
-    let plazaActors = [];
-    let plazaBubbleTimer = null;
-
-    function getPlazaSprites() {
-      const customs = Array.isArray(state.ui.customSprites) ? state.ui.customSprites : [];
-      return [...BASE_PIXEL_SPRITES, ...customs];
-    }
-
-    function showPlazaBubble(text) {
-      const el = document.getElementById('plazaBubble');
-      if (!el) return;
-      el.textContent = text;
-      el.classList.add('show');
-      if (plazaBubbleTimer) clearTimeout(plazaBubbleTimer);
-      plazaBubbleTimer = setTimeout(() => el.classList.remove('show'), 2600);
-    }
-
-    function initPixelPlaza() {
-      if (plazaRaf) { cancelAnimationFrame(plazaRaf); plazaRaf = null; }
-      const canvas = document.getElementById('pixelPlazaCanvas');
-      if (!canvas) return;
-
-      const ctx = canvas.getContext('2d');
-      const W = 220, H = 68;
-      canvas.width = W;
-      canvas.height = H;
-
-      const sprites = getPlazaSprites();
-      plazaActors = sprites.map((sp, i) => ({
-        sprite: sp,
-        x: 24 + i * 44,
-        y: 36 + (i % 2) * 8,
-        vx: (i % 2 === 0 ? 1 : -1) * (0.28 + (i % 3) * 0.08),
-        vy: 0,
-        dir: i % 2 === 0 ? 1 : -1,
-        step: Math.random() * 10,
-        isIt: i === 3 // 鬼ごっこ時の初期鬼＝猫
-      }));
-
-      let tickCount = 0;
-      let tagCooldown = 0;
-
-      const drawSprite = (sp, px, py, flip, bob, sleeping) => {
-        const grid = sp.grid || [];
-        const pal = sp.palette || {};
-        const scale = 2;
-        const rows = grid.length;
-        const cols = rows ? grid[0].length : 0;
-        const drawX = Math.round(px - (cols * scale) / 2);
-        const drawY = Math.round(py - rows * scale - bob);
-
-        // 足元影
-        ctx.fillStyle = 'rgba(0,0,0,0.42)';
-        ctx.fillRect(drawX + 4, Math.round(py) - 2, cols * scale - 8, 3);
-
-        for (let r = 0; r < rows; r++) {
-          const line = grid[r];
-          for (let c = 0; c < line.length; c++) {
-            const ch = line[c];
-            if (ch === '.' || ch === ' ') continue;
-            const color = pal[ch];
-            if (!color) continue;
-            const colIdx = flip ? (cols - 1 - c) : c;
-            ctx.fillStyle = color;
-            ctx.fillRect(drawX + colIdx * scale, drawY + r * scale, scale, scale);
-          }
-        }
-        if (sleeping && Math.floor(tickCount / 22) % 2 === 0) {
-          ctx.fillStyle = '#bae6fd';
-          ctx.fillRect(drawX + cols * scale - 2, drawY - 4, 4, 1);
-          ctx.fillRect(drawX + cols * scale, drawY - 3, 2, 1);
-          ctx.fillRect(drawX + cols * scale - 2, drawY - 2, 4, 1);
-        }
-      };
-
-      const drawRetroTV = (cx, cy) => {
-        // レトロテレビ＆ゲーム機（テレビゲームモード時）
-        ctx.fillStyle = '#334155';
-        ctx.fillRect(cx - 14, cy - 18, 28, 20);
-        ctx.fillStyle = (Math.floor(tickCount / 10) % 2 === 0) ? '#38bdf8' : '#818cf8';
-        ctx.fillRect(cx - 11, cy - 15, 22, 13);
-        ctx.fillStyle = '#fcd34d';
-        const bx = cx - 8 + ((Math.floor(tickCount / 4)) % 14);
-        ctx.fillRect(bx, cy - 10, 3, 3);
-        ctx.fillStyle = '#f472b6';
-        ctx.fillRect(cx + 4, cy - 8, 3, 3);
-        ctx.fillStyle = '#1e293b';
-        ctx.fillRect(cx - 5, cy + 2, 10, 3);
-        // ゲーム機本体
-        ctx.fillStyle = '#e2e8f0';
-        ctx.fillRect(cx - 6, cy + 6, 12, 4);
-        ctx.fillStyle = '#34d399';
-        ctx.fillRect(cx - 4, cy + 7, 2, 2);
-      };
-
-      const stepFrame = () => {
-        if (!document.getElementById('pixelPlazaCanvas')) { plazaRaf = null; return; }
-        tickCount++;
-        if (tagCooldown > 0) tagCooldown--;
-
-        const hour = new Date().getHours();
-        const effMode = state.plazaMode === 'auto'
-          ? (hour >= 23 || hour < 6 ? 'nap' : (hour >= 19 ? 'game' : 'walk'))
-          : state.plazaMode;
-
-        // HD-2D背景（時間帯の空＋木床）
-        const sky = (hour >= 6 && hour < 17) ? '#172542' : (hour >= 17 && hour < 20 ? '#2b1b2e' : '#0b1020');
-        ctx.fillStyle = sky;
-        ctx.fillRect(0, 0, W, 32);
-
-        // 窓の星・月
-        ctx.fillStyle = '#fde68a';
-        ctx.fillRect(18, 8, 2, 2); ctx.fillRect(62, 12, 1, 1); ctx.fillRect(145, 7, 2, 2); ctx.fillRect(195, 11, 2, 2);
-        ctx.fillStyle = 'rgba(253, 224, 130, 0.25)';
-        ctx.fillRect(192, 8, 8, 8);
-
-        // 部屋／芝生フロア（市松タイル）
-        for (let ty = 32; ty < H; ty += 6) {
-          for (let tx = 0; tx < W; tx += 10) {
-            const alt = ((tx / 10) + (ty / 6)) % 2 === 0;
-            ctx.fillStyle = effMode === 'tag'
-              ? (alt ? '#153429' : '#1a3f32')
-              : (alt ? '#1c2436' : '#182030');
-            ctx.fillRect(tx, ty, 10, 6);
-          }
-        }
-        ctx.fillStyle = 'rgba(212, 175, 95, 0.35)';
-        ctx.fillRect(0, 31, W, 1);
-
-        if (effMode === 'game') {
-          drawRetroTV(W / 2, 34);
-        }
-
-        // 各キャラの挙動更新
-        const itActor = plazaActors.find(a => a.isIt) || plazaActors[0];
-
-        plazaActors.forEach((a, idx) => {
-          a.step += 0.12;
-          if (effMode === 'nap') {
-            const tx = 40 + idx * 46;
-            a.x += (tx - a.x) * 0.05;
-            a.y += (52 - a.y) * 0.05;
-          } else if (effMode === 'game') {
-            const slots = [
-              { x: W / 2 - 42, y: 55 },
-              { x: W / 2 - 16, y: 58 },
-              { x: W / 2 + 16, y: 58 },
-              { x: W / 2 + 42, y: 55 }
-            ];
-            const slot = slots[idx % slots.length];
-            a.x += (slot.x - a.x) * 0.07;
-            a.y += (slot.y - a.y) * 0.07;
-            a.dir = a.x < W / 2 ? 1 : -1;
-          } else if (effMode === 'tag') {
-            if (a.isIt) {
-              // 最も近い相手を追いかける
-              let nearest = null, minD = 9999;
-              plazaActors.forEach(o => {
-                if (o === a) return;
-                const d = Math.hypot(o.x - a.x, o.y - a.y);
-                if (d < minD) { minD = d; nearest = o; }
-              });
-              if (nearest) {
-                const ang = Math.atan2(nearest.y - a.y, nearest.x - a.x);
-                a.vx = Math.cos(ang) * 0.72;
-                a.vy = Math.sin(ang) * 0.42;
-                if (minD < 13 && tagCooldown === 0) {
-                  a.isIt = false;
-                  nearest.isIt = true;
-                  tagCooldown = 55;
-                  showPlazaBubble(`タッチ！次は「${nearest.sprite.name}」が鬼！`);
-                }
-              }
-            } else {
-              // 鬼から逃げる
-              const dx = a.x - itActor.x;
-              const dy = a.y - itActor.y;
-              const dist = Math.max(1, Math.hypot(dx, dy));
-              a.vx += (dx / dist) * 0.06 + (Math.random() - 0.5) * 0.08;
-              a.vy += (dy / dist) * 0.04 + (Math.random() - 0.5) * 0.06;
-              const sp = Math.hypot(a.vx, a.vy);
-              if (sp > 0.68) { a.vx = (a.vx / sp) * 0.68; a.vy = (a.vy / sp) * 0.68; }
-            }
-            a.x += a.vx; a.y += a.vy;
-            if (a.x < 16) { a.x = 16; a.vx = Math.abs(a.vx); }
-            if (a.x > W - 16) { a.x = W - 16; a.vx = -Math.abs(a.vx); }
-            if (a.y < 38) { a.y = 38; a.vy = Math.abs(a.vy); }
-            if (a.y > H - 4) { a.y = H - 4; a.vy = -Math.abs(a.vy); }
-            a.dir = a.vx >= 0 ? 1 : -1;
-          } else {
-            // 自由散歩
-            if (Math.random() < 0.015) a.vx = (Math.random() - 0.5) * 0.75;
-            if (Math.random() < 0.015) a.vy = (Math.random() - 0.5) * 0.28;
-            a.x += a.vx; a.y += a.vy;
-            if (a.x < 18 || a.x > W - 18) a.vx *= -1;
-            if (a.y < 38 || a.y > H - 4) a.vy *= -1;
-            a.x = Math.max(18, Math.min(W - 18, a.x));
-            a.y = Math.max(38, Math.min(H - 4, a.y));
-            if (Math.abs(a.vx) > 0.05) a.dir = a.vx >= 0 ? 1 : -1;
-          }
-        });
-
-        // 奥行き（Y座標）順に描画
-        [...plazaActors].sort((a, b) => a.y - b.y).forEach(a => {
-          const isMoving = effMode === 'tag' || (effMode === 'walk' && Math.abs(a.vx) > 0.08);
-          const bob = effMode === 'game'
-            ? (Math.floor(tickCount / 8 + a.x) % 2)
-            : (isMoving ? Math.abs(Math.sin(a.step * 1.4)) * 2 : 0);
-          drawSprite(a.sprite, a.x, a.y, a.dir < 0, bob, effMode === 'nap');
-          if (effMode === 'tag' && a.isIt) {
-            ctx.fillStyle = '#f87171';
-            ctx.fillRect(Math.round(a.x) - 3, Math.round(a.y) - 29, 6, 4);
-          }
-        });
-
-        plazaRaf = requestAnimationFrame(stepFrame);
-      };
-
-      canvas.onclick = (e) => {
-        SFX.tap();
-        vibrate(8);
-        const rect = canvas.getBoundingClientRect();
-        const cx = ((e.clientX - rect.left) / rect.width) * W;
-        const cy = ((e.clientY - rect.top) / rect.height) * H;
-        let hit = plazaActors[0], best = 9999;
-        plazaActors.forEach(a => {
-          const d = Math.hypot(a.x - cx, (a.y - 10) - cy);
-          if (d < best) { best = d; hit = a; }
-        });
-        const lines = (hit && hit.sprite.lines && hit.sprite.lines.length) ? hit.sprite.lines : ['元気だよ！'];
-        const msg = lines[Math.floor(Math.random() * lines.length)];
-        showPlazaBubble(`${hit.sprite.name}「${msg}」`);
-      };
-
-      plazaRaf = requestAnimationFrame(stepFrame);
-    }
-
-    // =========================================================================
-    // 6. API同期・オフラインキュー・Undoスナックバー
+    // 5. API同期・オフラインキュー・Undoスナックバー
     // =========================================================================
     let snackTimer = null;
     let currentUndoFn = null;
@@ -2389,7 +1857,7 @@
     });
 
     // =========================================================================
-    // 7. テーマ・WakeLock・ナビゲーション・ドロワー・モーダル
+    // 6. テーマ・WakeLock・ナビゲーション・ドロワー・モーダル
     // =========================================================================
     function applyTheme() {
       document.body.classList.toggle('amoled', Boolean(state.ui.amoled));
@@ -2400,8 +1868,7 @@
       startDustParticles();
 
       const accentMap = {
-        quotes: '#fcd34d', sim: '#60a5fa', life: '#fbbf24', wrapped: '#f5d076',
-        wellness: '#38bdf8', settings: '#94a3b8',
+        quotes: '#fcd34d', sim: '#60a5fa', life: '#fbbf24', settings: '#94a3b8',
         hina: '#f472b6', study: '#60a5fa', home: '#60a5fa', eval: '#e5c158', memo: '#38bdf8'
       };
       const curAccent = accentMap[state.drawerView || state.tab] || '#60a5fa';
@@ -2429,20 +1896,12 @@
       if (document.visibilityState === 'visible') manageWakeLock();
     });
 
-    function stopBreathGuide() {
-      if (state.breathTimer) { clearInterval(state.breathTimer); state.breathTimer = null; }
-      state.breathRunning = false;
-      state.breathPhase = 'ready';
-      state.breathSecLeft = 60;
-    }
-
     function navigateTab(tab) {
       if (!state.drawerView && state.tab === tab) {
         window.scrollTo({ top: 0, behavior: 'smooth' });
         return;
       }
       vibrate(8); SFX.tap();
-      stopBreathGuide();
       state.drawerView = null;
       state.tab = tab;
       if (tab !== 'study') state.studySession = null;
@@ -2456,7 +1915,6 @@
     function openDrawerView(viewId) {
       vibrate(8); SFX.tap();
       closeDrawer();
-      stopBreathGuide();
       state.drawerView = viewId;
       applyTheme();
       manageWakeLock();
@@ -2472,9 +1930,7 @@
       const drawerTitles = {
         quotes:   '【記録】格言',
         sim:      '【記録】積立',
-        life:     '【人生】歳月グリッド',
-        wrapped:  '【記録】川村伝説 Wrapped',
-        wellness: '【整う】呼吸＆環境音',
+        life:     '【記録】歳月',
         settings: '【各種設定】'
       };
       const tabTitles = {
@@ -2490,12 +1946,10 @@
     }
 
     const DRAWER_MENU = [
-      { id: 'quotes',   label: '【記録】格言',             color: '#fcd34d' },
-      { id: 'sim',      label: '【記録】積立',             color: '#60a5fa' },
-      { id: 'life',     label: '【人生】歳月グリッド',     color: '#fbbf24' },
-      { id: 'wrapped',  label: '【記録】川村伝説 Wrapped', color: '#f472b6' },
-      { id: 'wellness', label: '【整う】呼吸＆環境音',     color: '#38bdf8' },
-      { id: 'settings', label: '【各種設定】',             color: '#94a3b8' }
+      { id: 'quotes',   label: '【記録】格言', color: '#fcd34d' },
+      { id: 'sim',      label: '【記録】積立', color: '#60a5fa' },
+      { id: 'life',     label: '【記録】歳月', color: '#fbbf24' },
+      { id: 'settings', label: '【各種設定】', color: '#94a3b8' }
     ];
 
     function openDrawer() {
@@ -2569,7 +2023,7 @@
     });
 
     // =========================================================================
-    // 8. ホーム画面（ドット広場＋6セクション：格言/天気/週間/アルビ/歩行+旅/一覧）
+    // 7. ホーム画面（全5セクション：格言 / 天気 / 管理スケジュール / アルビ日程 / ウォーキング）
     // =========================================================================
     function getAllQuotesPool() {
       const pool = [];
@@ -2615,6 +2069,28 @@
       return map;
     }
 
+    function getMonthAfterGroups() {
+      const cal = state.cache.calendar || {};
+      if (Array.isArray(cal.monthAfterEvents)) {
+        return cal.monthAfterEvents.filter(g => g && g.date && Array.isArray(g.events) && g.events.length > 0);
+      }
+      // 旧GASキャッシュからの安全なフォールバック
+      if (Array.isArray(cal.countdownEvents)) {
+        const today = todayStr();
+        const startStr = addDays(today, 7);
+        const endStr = addDays(today, 31);
+        const grouped = {};
+        cal.countdownEvents.forEach(ev => {
+          if (ev.date >= startStr && ev.date <= endStr) {
+            if (!grouped[ev.date]) grouped[ev.date] = [];
+            grouped[ev.date].push(ev);
+          }
+        });
+        return Object.keys(grouped).sort().map(d => ({ date: d, events: grouped[d] }));
+      }
+      return [];
+    }
+
     function detectAlbiHomeClient(ev) {
       if (typeof ev.isHome === 'boolean') return ev.isHome;
       const txt = `${ev.title || ''} ${ev.location || ''}`.toLowerCase();
@@ -2631,13 +2107,12 @@
       const current = JOURNEY_STOPS[curIdx];
       const next = JOURNEY_STOPS[curIdx + 1] || null;
       if (!next) {
-        return { curIdx, current, next: null, segPct: 100, remainKm: 0 };
+        return { curIdx, current, next: null, cumPctNum: 100, cumPctStr: '100', remainKm: 0 };
       }
-      const segLen = Math.max(1, next.km - current.km);
-      const segDone = Math.max(0, totalKm - current.km);
-      const segPct = Math.min(100, Math.round((segDone / segLen) * 1000) / 10);
+      const cumPctNum = Math.min(100, (totalKm / next.km) * 100);
+      const cumPctStr = formatCumPct(totalKm, next.km);
       const remainKm = Math.max(0, Math.round((next.km - totalKm) * 10) / 10);
-      return { curIdx, current, next, segPct, remainKm };
+      return { curIdx, current, next, cumPctNum, cumPctStr, remainKm };
     }
 
     function renderHome(main) {
@@ -2660,13 +2135,11 @@
       }
 
       const SEC_ICONS = {
-        plaza:    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M12 18v3"/></svg>',
-        quote:    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>',
-        weather:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>',
-        today:    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>',
-        albirex:  '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polygon points="12 7 16 10 14.5 15 9.5 15 8 10"/></svg>',
-        walk:     '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>',
-        schedule: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 1.5M9 2h6"/></svg>'
+        quote:   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>',
+        weather: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>',
+        today:   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>',
+        albirex: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polygon points="12 7 16 10 14.5 15 9.5 15 8 10"/></svg>',
+        walk:    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>'
       };
       const chevronSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>';
 
@@ -2691,22 +2164,7 @@
         `;
       };
 
-      // 0) 【広場】川村ファミリー・ドット絵コンパニオン（4キャラ：私・嫁・ベビー・猫）
-      html += wrapCard('plaza', '【広場】川村ファミリー', `
-        <div class="pixel-stage-wrap">
-          <canvas id="pixelPlazaCanvas"></canvas>
-          <div class="plaza-bubble" id="plazaBubble"></div>
-        </div>
-        <div class="plaza-modes">
-          <button class="plaza-mode-btn ${state.plazaMode === 'auto' ? 'active' : ''}" data-pmode="auto">自由気まま</button>
-          <button class="plaza-mode-btn ${state.plazaMode === 'tag' ? 'active' : ''}" data-pmode="tag">鬼ごっこ</button>
-          <button class="plaza-mode-btn ${state.plazaMode === 'game' ? 'active' : ''}" data-pmode="game">テレビゲーム</button>
-          <button class="plaza-mode-btn ${state.plazaMode === 'nap' ? 'active' : ''}" data-pmode="nap">お昼寝</button>
-        </div>
-        <div class="tiny" style="margin-top:6px;">※キャラをタップするとしゃべります（設定から新ドット絵の追加も可能）</div>
-      `, `<span class="tag tag-gold num">${getPlazaSprites().length}キャラ</span>`);
-
-      // 1) 【格言】（格言＝強調ゴールド / 出典・解説＝白字 / 古書インク滲み / 3Dホログラム）
+      // 1) 【格言】（「次の格言」を∨マークの左側へ配置・下部白文字削除）
       const pool = getAllQuotesPool();
       if (pool.length > 0 && (state.quoteIdx === null || state.quoteIdx >= pool.length)) {
         state.quoteIdx = pickRandomQuoteIdx(pool.length, -1);
@@ -2715,6 +2173,7 @@
       const hasExp = Boolean(curQuote && curQuote.type === 'quote' && curQuote.explanation);
       const inkCls = state.quoteJustChanged ? 'ink-reveal' : '';
       state.quoteJustChanged = false;
+      const nextQuoteHeaderBtn = curQuote ? `<button type="button" class="hdr-mini-btn" id="btnNextQuote">次の格言 ↻</button>` : '';
 
       html += wrapCard('quote', '【格言】', curQuote ? `
         <div class="quote-box holo-card ${hasExp ? 'tap-ready' : ''}" id="quoteTapBox">
@@ -2726,11 +2185,7 @@
             ${state.quoteExpanded ? `<div class="quote-exp">${esc(curQuote.explanation)}</div>` : ''}
           ` : ''}
         </div>
-        <div class="row-between" style="margin-top:10px;">
-          <span class="tiny" style="color:#ffffff;">${curQuote.type === 'char' ? 'キャラクター台詞' : '【記録】格言'}</span>
-          <button class="btn btn-amber btn-sm" id="btnNextQuote">次の格言 ↻</button>
-        </div>
-      ` : `<div class="muted">「【記録】格言」やキャラクター台詞を登録するとランダムに表示されます</div>`);
+      ` : `<div class="muted">「【記録】格言」やキャラクター台詞を登録するとランダムに表示されます</div>`, nextQuoteHeaderBtn);
 
       // 2) 【天気】摂津市
       const weatherLinks = getSettingJson('weather_links', []);
@@ -2745,16 +2200,24 @@
         </div>
       `);
 
-      // 3) 【週間】スケジュール（案A：4列×2行・誤押しゼロ大型ボタン・今日含む7日間）
+      // 3) 【管理】スケジュール（1〜7つ目：7日間全日表示 ／ 8つ目：「dd(曜日)以降～」1ヶ月日別・開始日＆最終日のみ・カード内スクロール）
       const today = todayStr();
       const weekMap = getWeekEventsMap();
       const weekDates = Array.from({ length: 7 }, (_, i) => addDays(today, i));
-      if (!weekDates.includes(state.weekSelectedDate)) state.weekSelectedDate = today;
+      const afterStartInfo = formatShortDayJp(addDays(today, 7));
+      const afterGroups = getMonthAfterGroups();
+      const afterTotalCount = afterGroups.reduce((s, g) => s + g.events.length, 0);
 
-      const selectedEvs = weekMap[state.weekSelectedDate] || [];
+      if (state.weekSelectedDate !== 'after' && !weekDates.includes(state.weekSelectedDate)) {
+        state.weekSelectedDate = today;
+      }
+
+      const isAfterView = state.weekSelectedDate === 'after';
+      const selectedEvs = isAfterView ? [] : (weekMap[state.weekSelectedDate] || []);
       const curTime = nowHHmm();
-      const isSelectedToday = state.weekSelectedDate === today;
-      const weekBadge = `<span class="count-pill num ${selectedEvs.length === 0 ? 'zero' : ''}">${selectedEvs.length}件</span>`;
+      const isSelectedToday = !isAfterView && state.weekSelectedDate === today;
+      const headerCount = isAfterView ? afterTotalCount : selectedEvs.length;
+      const schedBadge = `<span class="count-pill num ${headerCount === 0 ? 'zero' : ''}">${headerCount}件</span>`;
 
       const weekGridHtml = `
         <div class="week-grid">
@@ -2774,21 +2237,44 @@
               </button>
             `;
           }).join('')}
-          <button type="button" class="week-btn today-reset" id="btnWeekResetToday">
-            <span class="wk-day" style="font-size:12.5px;">今日へ</span>
-            <span class="tiny" style="color:#a7f3d0;font-weight:700;">復帰 ↺</span>
+          <button type="button" class="week-btn after-btn num ${isAfterView ? 'active' : ''}" data-week-date="after">
+            <span class="wk-day">${esc(afterStartInfo.label)}以降～</span>
+            <span class="wk-cnt ${afterTotalCount === 0 ? 'zero' : ''}">${afterTotalCount}件</span>
           </button>
         </div>
       `;
 
-      const weekBody = `
-        ${weekGridHtml}
-        <div class="today-date-banner num">
-          <span>${esc(formatDateJp(state.weekSelectedDate))}</span>
-          ${isSelectedToday ? `<span class="tag tag-green" style="padding:1px 7px;font-size:10.5px;">本日</span>` : ''}
-        </div>
-        ${state.initialLoading ? `<div class="skeleton"></div><div class="skeleton" style="width:72%;"></div>` : (
-          selectedEvs.length ? `
+      let schedContentHtml = '';
+      if (state.initialLoading) {
+        schedContentHtml = `<div class="skeleton"></div><div class="skeleton" style="width:72%;"></div>`;
+      } else if (isAfterView) {
+        schedContentHtml = afterGroups.length ? `
+          <div class="card-scroll-box">
+            ${afterGroups.map(g => `
+              <div class="after-day-group">
+                <div class="today-date-banner num">${esc(formatDateJp(g.date))}</div>
+                <div class="sched-list">
+                  ${g.events.map((ev, i) => `
+                    <div class="sched-row ${i % 2 === 0 ? 'even' : 'odd'}">
+                      <div style="min-width:0;flex:1;">
+                        ${ev.spanTag ? `<span class="tag ${ev.spanTag === '開始' ? 'tag-amber' : 'tag-pink'}" style="padding:1px 6px;font-size:10.5px;margin-bottom:3px;">${esc(ev.spanTag)}</span>` : ''}
+                        <div style="font-size:14px;font-weight:700;word-break:break-word;">${esc(ev.title)}</div>
+                      </div>
+                      <span class="sched-time-chip num ${ev.isAllDay ? 'allday' : ''}">${esc(ev.time)}</span>
+                    </div>
+                  `).join('')}
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        ` : `<div class="muted" style="padding:6px 2px;">${esc(afterStartInfo.label)}以降（1ヶ月以内）の予定はありません</div>`;
+      } else {
+        schedContentHtml = `
+          <div class="today-date-banner num">
+            <span>${esc(formatDateJp(state.weekSelectedDate))}</span>
+            ${isSelectedToday ? `<span class="tag tag-green" style="padding:1px 7px;font-size:10.5px;">本日</span>` : ''}
+          </div>
+          ${selectedEvs.length ? `
             <div class="sched-list">
               ${selectedEvs.map((ev, i) => {
                 const isPast = Boolean(isSelectedToday && !ev.isAllDay && ev.endHHmm && ev.endHHmm < curTime);
@@ -2804,31 +2290,59 @@
                 `;
               }).join('')}
             </div>
-          ` : `<div class="muted" style="padding:6px 2px;">この日の予定はありません</div>`
-        )}
-      `;
-      html += wrapCard('today', '【週間】スケジュール', weekBody, weekBadge);
+          ` : `<div class="muted" style="padding:6px 2px;">この日の予定はありません</div>`}
+        `;
+      }
 
-      // 4) 【次節】アルビレックス新潟（次節 ⇄ 今後の試合・HOME/AWAY自動バッジ・MATCH DAY発光・DAZN/Jリーグリンク）
+      html += wrapCard('today', '【管理】スケジュール', weekGridHtml + schedContentHtml, schedBadge);
+
+      // 4) 【日程】アルビレックス新潟（【直近】試合日程（5試合） ⇄ 【以降】試合日程(6試合目以降・カード内スクロール)・DAZN/Jリーグ削除）
       const albiUpcoming = (state.cache.calendar && state.cache.calendar.albirexUpcoming) || [];
-      const albiNext = (state.cache.calendar && state.cache.calendar.albirexNext) || albiUpcoming[0] || null;
+      const nearMatches = albiUpcoming.slice(0, 5);
+      const laterMatches = albiUpcoming.slice(5);
+      const albiNext = nearMatches[0] || null;
       const isMatchDay = Boolean(albiNext && Number(albiNext.daysLeft) === 0);
+
+      const renderMatchRow = (m, idx, isFirst) => {
+        const isH = detectAlbiHomeClient(m);
+        return `
+          <div class="sched-row ${idx % 2 === 0 ? 'even' : 'odd'}">
+            <div style="min-width:0;flex:1;">
+              <div class="row-gap" style="gap:6px;margin-bottom:3px;flex-wrap:wrap;">
+                <span class="tag ${isH ? 'tag-orange' : 'tag-blue'}" style="padding:1px 6px;font-size:10.5px;">${isH ? 'HOME' : 'AWAY'}</span>
+                ${isFirst ? `<span class="tag tag-amber" style="padding:1px 6px;font-size:10.5px;">次節</span>` : ''}
+              </div>
+              <div style="font-size:13.5px;font-weight:700;word-break:break-word;">${esc(m.title)}</div>
+              <div class="row-gap" style="gap:6px;margin-top:4px;flex-wrap:wrap;">
+                <span class="sched-date-chip num">${esc(formatDateJp(m.date))}</span>
+                <span class="sched-time-chip num">${esc(m.time)}</span>
+              </div>
+              ${m.location ? `<div class="tiny" style="margin-top:4px;">📍 ${esc(m.location)}</div>` : ''}
+            </div>
+            <span class="days-badge albirex num ${m.daysLeft === 0 ? 'today' : ''}">
+              ${m.daysLeft === 0 ? '当日' : `あと${m.daysLeft}日`}
+            </span>
+          </div>
+        `;
+      };
 
       let albiBody = '';
       if (!albiNext) {
         albiBody = `<div class="muted">カレンダーに今後の「アルビレックス新潟」予定がありません</div>`;
       } else {
         const homeNext = detectAlbiHomeClient(albiNext);
+        const restNear = nearMatches.slice(1);
+
         albiBody = `
           <div class="seg-bar orange">
-            <button class="seg-btn ${state.albiTab === 'next' ? 'active' : ''}" data-albitab="next">【最新】次節</button>
-            <button class="seg-btn ${state.albiTab === 'upcoming' ? 'active' : ''}" data-albitab="upcoming">【日程】今後の試合 (${albiUpcoming.length})</button>
+            <button class="seg-btn ${state.albiTab === 'near' ? 'active' : ''}" data-albitab="near">【直近】試合日程（5試合）</button>
+            <button class="seg-btn ${state.albiTab === 'later' ? 'active' : ''}" data-albitab="later">【以降】試合日程${laterMatches.length ? `（${laterMatches.length}）` : ''}</button>
           </div>
-          ${state.albiTab === 'next' ? `
+          ${state.albiTab === 'near' ? `
             <div class="albirex-box row-between">
               <div style="min-width:0;flex:1;">
                 <div class="row-gap" style="gap:6px;margin-bottom:5px;flex-wrap:wrap;">
-                  ${isMatchDay ? `<span class="tag tag-orange">🔥 MATCH DAY</span>` : ''}
+                  ${isMatchDay ? `<span class="tag tag-orange">🔥 MATCH DAY</span>` : `<span class="tag tag-amber">次節</span>`}
                   <span class="tag ${homeNext ? 'tag-orange' : 'tag-blue'}">${homeNext ? 'HOME' : 'AWAY'}</span>
                 </div>
                 <div style="font-weight:800;font-size:14.5px;color:var(--text);word-break:break-word;">${esc(albiNext.title)}</div>
@@ -2842,40 +2356,25 @@
                 ${isMatchDay ? '当日' : `あと${albiNext.daysLeft}日`}
               </span>
             </div>
-          ` : `
-            <div class="sched-list">
-              ${albiUpcoming.map((m, idx) => {
-                const isH = detectAlbiHomeClient(m);
-                return `
-                  <div class="sched-row ${idx % 2 === 0 ? 'even' : 'odd'}">
-                    <div style="min-width:0;flex:1;">
-                      <div class="row-gap" style="gap:6px;margin-bottom:3px;">
-                        <span class="tag ${isH ? 'tag-orange' : 'tag-blue'}" style="padding:1px 6px;font-size:10.5px;">${isH ? 'HOME' : 'AWAY'}</span>
-                        ${idx === 0 ? `<span class="tag tag-amber" style="padding:1px 6px;font-size:10.5px;">次節</span>` : ''}
-                      </div>
-                      <div style="font-size:13.5px;font-weight:700;word-break:break-word;">${esc(m.title)}</div>
-                      <div class="row-gap" style="gap:6px;margin-top:4px;flex-wrap:wrap;">
-                        <span class="sched-date-chip num">${esc(formatDateJp(m.date))}</span>
-                        <span class="sched-time-chip num">${esc(m.time)}</span>
-                      </div>
-                    </div>
-                    <span class="days-badge albirex num ${m.daysLeft === 0 ? 'today' : ''}">
-                      ${m.daysLeft === 0 ? '当日' : `あと${m.daysLeft}日`}
-                    </span>
-                  </div>
-                `;
-              }).join('')}
-            </div>
-          `}
-          <div class="row-gap" style="margin-top:10px;">
-            <a class="btn btn-xs btn-ghost" href="https://www.dazn.com/ja-JP/home" target="_blank" rel="noopener noreferrer" style="flex:1;">DAZN を開く ↗</a>
-            <a class="btn btn-xs btn-ghost" href="https://www.jleague.jp/club/niigata/day/" target="_blank" rel="noopener noreferrer" style="flex:1;">Jリーグ日程 ↗</a>
-          </div>
+            ${restNear.length ? `
+              <div class="sched-list" style="margin-top:9px;">
+                ${restNear.map((m, idx) => renderMatchRow(m, idx, false)).join('')}
+              </div>
+            ` : ''}
+          ` : (
+            laterMatches.length ? `
+              <div class="card-scroll-box">
+                <div class="sched-list">
+                  ${laterMatches.map((m, idx) => renderMatchRow(m, idx, false)).join('')}
+                </div>
+              </div>
+            ` : `<div class="muted" style="padding:8px 2px;">6試合目以降の登録予定はありません</div>`
+          )}
         `;
       }
-      html += wrapCard('albirex', '【次節】アルビレックス新潟', albiBody, isMatchDay ? `<span class="tag tag-orange">本日試合</span>` : '', isMatchDay ? 'matchday-glow' : '');
+      html += wrapCard('albirex', '【日程】アルビレックス新潟', albiBody, isMatchDay ? `<span class="tag tag-orange">本日試合</span>` : '', isMatchDay ? 'matchday-glow' : '');
 
-      // 5) 【記録】ウォーキング（体重削除・60kg固定・バーチャル旅：自宅→北極→月）
+      // 5) 【記録】ウォーキング（カレンダー＆選択日記録の下へ「累計記録」を移動・ボタン「詳細」・累計%）
       const walks = getRows('02_ウォーキング');
       const totalKm = Math.round(walks.reduce((s, r) => s + (Number(r.km) || 0), 0) * 10) / 10;
       const totalKcal = Math.round(walks.reduce((s, r) => s + (Number(r.kcal) || 0), 0));
@@ -2891,24 +2390,6 @@
           <div class="kpi-box center" style="--kpi-color:#38bdf8;"><div class="kpi-label">累計距離</div><div class="kpi-val num" style="color:#7dd3fc;">${totalKm.toLocaleString()} km</div></div>
           <div class="kpi-box center" style="--kpi-color:#fb923c;"><div class="kpi-label">累計消費</div><div class="kpi-val num" style="color:#fdba74;">${totalKcal.toLocaleString()} <span style="font-size:11px;">kcal</span></div></div>
           <div class="kpi-box center" style="--kpi-color:#34d399;"><div class="kpi-label">総回数</div><div class="kpi-val num" style="color:#6ee7b7;">${walks.length} 回</div></div>
-        </div>
-
-        <!-- バーチャル旅：自宅(摂津市) → 京都 → 名古屋 → 東京 → ビッグスワン → ハワイ → 北極 → 月 -->
-        <div class="journey-box">
-          <div class="row-between">
-            <div>
-              <div class="tiny" style="color:var(--accent-green);font-weight:700;">バーチャル旅（自宅→北極→月）</div>
-              <div style="font-size:14px;font-weight:800;margin-top:2px;">
-                ${jStat.current.icon} ${esc(jStat.current.name)} ${jStat.next ? `→ ${jStat.next.icon} ${esc(jStat.next.name)}` : '完全制覇！'}
-              </div>
-            </div>
-            <button class="btn btn-xs btn-sky" id="btnOpenJourneyMap">旅マップ 🗺</button>
-          </div>
-          <div class="journey-track"><div class="journey-fill" style="width:${jStat.segPct}%;"></div></div>
-          <div class="row-between tiny num">
-            <span>区間進捗 ${jStat.segPct}%</span>
-            <span>${jStat.next ? `次の目的地まで あと ${jStat.remainKm.toLocaleString()} km` : '月面到達済み！'}</span>
-          </div>
         </div>
 
         <div class="row-gap" style="margin-bottom:12px;">
@@ -2935,68 +2416,27 @@
             </div>
           `).join('') : `<div class="muted">この日のウォーキング記録はありません</div>`}
         </div>
+
+        <!-- 累計記録（カレンダー＆選択日記録の下へ移動・詳細ボタン・累計達成率%） -->
+        <div class="journey-box">
+          <div class="row-between">
+            <div>
+              <div class="tiny" style="color:var(--accent-green);font-weight:700;">累計記録</div>
+              <div style="font-size:14px;font-weight:800;margin-top:2px;">
+                ${jStat.current.icon} ${esc(jStat.current.name)} ${jStat.next ? `→ ${jStat.next.icon} ${esc(jStat.next.name)}` : '到達済'}
+              </div>
+            </div>
+            <button class="btn btn-xs btn-sky" id="btnOpenJourneyMap">詳細</button>
+          </div>
+          <div class="journey-track"><div class="journey-fill" style="width:${jStat.cumPctNum.toFixed(1)}%;"></div></div>
+          <div class="row-between tiny num">
+            <span>${jStat.next ? `${totalKm.toLocaleString()} / ${jStat.next.km.toLocaleString()} km` : `${totalKm.toLocaleString()} km`}</span>
+            <span>${jStat.next ? `あと ${jStat.remainKm.toLocaleString()} km（${jStat.cumPctStr}%）` : '100%'}</span>
+          </div>
+        </div>
       `);
 
-      // 6) 【一覧】スケジュール
-      const allSched = (state.cache.calendar && state.cache.calendar.countdownEvents) || [];
-      const filteredSched = allSched.filter(ev => {
-        if (state.cdTab === '30') return ev.daysLeft >= 0 && ev.daysLeft <= 30;
-        if (state.cdTab === '60') return ev.daysLeft >= 0 && ev.daysLeft <= 60;
-        return ev.daysLeft >= 61;
-      });
-
-      let schedListHtml = '';
-      if (state.initialLoading) {
-        schedListHtml = `<div class="skeleton"></div><div class="skeleton" style="width:75%;"></div>`;
-      } else if (filteredSched.length) {
-        let lastYm = '', rowIdx = 0;
-        const chunks = [];
-        filteredSched.forEach((ev, idx) => {
-          const ym = String(ev.date || '').slice(0, 7);
-          if (ym && ym !== lastYm) {
-            lastYm = ym;
-            chunks.push(`<div class="sched-month-hdr num">${esc(formatMonthJp(ym))}</div>`);
-          }
-          const key = `${ev.date}_${idx}`;
-          const isExp = Boolean(state.expandedSched[key]);
-          const cls = `sched-row clickable ${rowIdx % 2 === 0 ? 'even' : 'odd'} ${isExp ? 'expanded' : ''}`;
-          rowIdx++;
-          chunks.push(`
-            <div class="${cls}" data-sched-key="${esc(key)}">
-              <div style="min-width:0;flex:1;">
-                <div class="sched-title">${esc(ev.title)}</div>
-                <div class="row-gap" style="margin-top:5px;gap:6px;flex-wrap:wrap;">
-                  <span class="sched-date-chip num">${esc(formatDateJp(ev.date))}</span>
-                  ${ev.time ? `<span class="sched-time-chip num ${ev.isAllDay ? 'allday' : ''}">${esc(ev.time)}</span>` : ''}
-                </div>
-              </div>
-              <span class="days-badge num ${ev.daysLeft === 0 ? 'today' : ''}">
-                ${ev.daysLeft === 0 ? '当日' : `あと${ev.daysLeft}日`}
-              </span>
-            </div>
-          `);
-        });
-        schedListHtml = `<div class="sched-list">${chunks.join('')}</div><div class="tiny" style="margin-top:7px;">※長い予定はタップで全文表示</div>`;
-      } else {
-        schedListHtml = `<div class="muted" style="padding:8px 2px;">該当する予定はありません</div>`;
-      }
-
-      const schedBody = `
-        <div class="seg-bar purple">
-          <button class="seg-btn ${state.cdTab === '30' ? 'active' : ''}" data-cdtab="30">30日以内</button>
-          <button class="seg-btn ${state.cdTab === '60' ? 'active' : ''}" data-cdtab="60">60日以内</button>
-          <button class="seg-btn ${state.cdTab === '61' ? 'active' : ''}" data-cdtab="61">61日以上～</button>
-        </div>
-        ${schedListHtml}
-      `;
-      html += wrapCard('schedule', '【一覧】スケジュール', schedBody);
-
       main.innerHTML = html;
-
-      // ドット広場起動
-      if (!hidden.plaza && !collapsed.plaza) {
-        initPixelPlaza();
-      }
 
       // イベント紐付け
       const setupBtn = main.querySelector('#btnSetupConnect');
@@ -3010,17 +2450,6 @@
           state.ui.collapsedHome[id] = !state.ui.collapsedHome[id];
           saveJson(KEYS.UI, state.ui);
           el.closest('.card').classList.toggle('collapsed', state.ui.collapsedHome[id]);
-          if (id === 'plaza' && !state.ui.collapsedHome[id]) initPixelPlaza();
-        });
-      });
-
-      main.querySelectorAll('[data-pmode]').forEach(b => {
-        b.addEventListener('click', () => {
-          vibrate(8); SFX.tap();
-          state.plazaMode = b.dataset.pmode;
-          const labels = { auto: '自由気ままモード', tag: '鬼ごっこ開始！', game: 'テレビゲーム大会！', nap: 'みんなでお昼寝…' };
-          render();
-          setTimeout(() => showPlazaBubble(labels[state.plazaMode] || ''), 60);
         });
       });
 
@@ -3035,7 +2464,8 @@
 
       const nextQ = main.querySelector('#btnNextQuote');
       if (nextQ) {
-        nextQ.addEventListener('click', () => {
+        nextQ.addEventListener('click', (e) => {
+          e.stopPropagation();
           vibrate(8); SFX.page();
           state.quoteIdx = pickRandomQuoteIdx(pool.length, state.quoteIdx);
           state.quoteExpanded = false;
@@ -3051,31 +2481,12 @@
           render();
         });
       });
-      const wkReset = main.querySelector('#btnWeekResetToday');
-      if (wkReset) {
-        wkReset.addEventListener('click', () => {
-          vibrate(8); SFX.tap();
-          state.weekSelectedDate = todayStr();
-          render();
-        });
-      }
 
       main.querySelectorAll('[data-albitab]').forEach(b => {
         b.addEventListener('click', () => {
           vibrate(8); SFX.tap();
           state.albiTab = b.dataset.albitab;
           render();
-        });
-      });
-
-      main.querySelectorAll('[data-cdtab]').forEach(b => {
-        b.addEventListener('click', () => { SFX.tap(); state.cdTab = b.dataset.cdtab; state.expandedSched = {}; render(); });
-      });
-      main.querySelectorAll('[data-sched-key]').forEach(el => {
-        el.addEventListener('click', () => {
-          const k = el.dataset.schedKey;
-          state.expandedSched[k] = !state.expandedSched[k];
-          el.classList.toggle('expanded', state.expandedSched[k]);
         });
       });
 
@@ -3132,32 +2543,33 @@
 
     function openJourneyMapModal(totalKm) {
       const jStat = getJourneyStatus(totalKm);
-      openModal('バーチャル旅（自宅 → 北極 → 月）', `
+      openModal('累計記録', `
         <div class="card" style="margin-bottom:12px;">
-          <div class="tiny" style="color:var(--accent-green);font-weight:700;">累計歩行距離（リレー積算）</div>
+          <div class="tiny" style="color:var(--accent-green);font-weight:700;">累計歩行距離</div>
           <div class="num" style="font-size:24px;font-weight:800;color:var(--accent-gold-hi);margin:3px 0;">${totalKm.toLocaleString()} km</div>
-          <div class="muted">${jStat.next ? `次のチェックポイント「${esc(jStat.next.name)}」まで あと ${jStat.remainKm.toLocaleString()} km` : '全チェックポイント制覇！'}</div>
+          <div class="muted num">${jStat.next ? `次の地点「${esc(jStat.next.name)}」まで あと ${jStat.remainKm.toLocaleString()} km（${jStat.cumPctStr}%）` : '全地点到達済（100%）'}</div>
         </div>
         <div>
           ${JOURNEY_STOPS.map((stop, idx) => {
             const reached = totalKm >= stop.km;
             const isCurrent = idx === jStat.curIdx;
             const isNext = idx === jStat.curIdx + 1;
+            const rem = Math.max(0, Math.round((stop.km - totalKm) * 10) / 10);
+            const pctStr = formatCumPct(totalKm, stop.km);
             return `
               <div class="tower-floor ${reached ? 'cleared' : (isNext ? 'active' : '')}" style="margin-bottom:8px;">
                 <div class="row-between">
                   <div class="row-gap">
-                    <span style="font-size:20px;">${stop.icon}</span>
-                    <div>
-                      <div style="font-weight:800;font-size:14px;color:${reached ? 'var(--accent-gold-hi)' : 'var(--text)'};">
-                        ${esc(stop.name)} ${isCurrent ? '<span class="tag tag-green" style="margin-left:4px;padding:1px 6px;font-size:10px;">現在地</span>' : ''}
-                      </div>
-                      <div class="tiny">${esc(stop.desc)}</div>
+                    <span style="font-size:19px;">${stop.icon}</span>
+                    <div style="font-weight:800;font-size:14px;color:${reached ? 'var(--accent-gold-hi)' : 'var(--text)'};">
+                      ${esc(stop.name)} ${isCurrent ? '<span class="tag tag-green" style="margin-left:5px;padding:1px 6px;font-size:10px;">現在地</span>' : ''}
                     </div>
                   </div>
                   <div class="num" style="text-align:right;">
                     <div style="font-weight:800;font-size:13px;">${stop.km.toLocaleString()} km</div>
-                    <div class="tiny" style="color:${reached ? 'var(--accent-green)' : 'var(--text-mute)'};">${reached ? '到達済 ✓' : `あと ${Math.round((stop.km - totalKm)*10)/10} km`}</div>
+                    <div class="tiny" style="color:${reached ? 'var(--accent-green)' : 'var(--text-sub)'};">
+                      ${reached ? '到達済 ✓（100%）' : `あと ${rem.toLocaleString()} km（${pctStr}%）`}
+                    </div>
                   </div>
                 </div>
               </div>
@@ -3268,7 +2680,7 @@
     }
 
     // =========================================================================
-    // 9. ひな日記タブ（音声1秒キャプチャ追加・6行オートリサイズ・カレンダー・過去履歴）
+    // 8. ひな日記タブ（6行オートリサイズ＋音声1秒キャプチャ＋カレンダー＋過去履歴）
     // =========================================================================
     function buildHinaCalendarHtml(allRows, ym, selectedDate) {
       const [y, m] = ym.split('-').map(Number);
@@ -3379,7 +2791,6 @@
           </div>
         ` : ''}
 
-        <!-- ① 入力欄（6行＋オートリサイズ＋声で1秒キャプチャ） -->
         <div class="card" style="border-color:rgba(244,114,182,0.36);">
           <div class="row-between" style="margin-bottom:8px;">
             <span class="muted" style="font-weight:700;color:var(--accent-pink);">
@@ -3397,7 +2808,6 @@
           </div>
         </div>
 
-        <!-- ② カレンダー -->
         ${buildHinaCalendarHtml(all, state.hinaCalMonth, state.hinaSelectedDate)}
 
         ${memories.length ? `
@@ -3412,7 +2822,6 @@
           </div>
         ` : ''}
 
-        <!-- ③ 過去履歴（誤削除防止のため編集ボタンのみ） -->
         <div class="card">
           <div class="card-title" style="margin-bottom:10px;">過去履歴</div>
 
@@ -3568,7 +2977,7 @@
     }
 
     // =========================================================================
-    // 10. 学習タブ（環境音シンセ直結・オフライン暗記・忘却曲線・Gemini深掘り）
+    // 9. 学習タブ（軽量化済・オフライン暗記・忘却曲線・Gemini深掘り）
     // =========================================================================
     function renderStudy(main) {
       if (state.studySession) { renderStudySession(main); return; }
@@ -3596,12 +3005,7 @@
             <div style="font-size:15.5px;font-weight:800;color:var(--accent-blue);">学習モード</div>
             <div class="muted num">全${cards.length}問 / 今日の要復習 ${dueCards.length}問</div>
           </div>
-          <div class="row-gap" style="gap:6px;">
-            <button class="btn btn-xs ${AmbientSynth.playing ? 'btn-emerald' : 'btn-sky'}" id="btnStudyAmbToggle">
-              ${AmbientSynth.playing ? '🎧 音ON' : '🎧 環境音'}
-            </button>
-            <button class="btn btn-primary btn-sm" id="btnAddQuiz">+ 追加</button>
-          </div>
+          <button class="btn btn-primary btn-sm" id="btnAddQuiz">+ 問題追加</button>
         </div>
 
         <div class="card">
@@ -3645,15 +3049,9 @@
               ` : ''}
             </div>
           `;
-        }).join('') : `<div class="empty-state">「+ 追加」またはスプレッドシート（04_学習クイズ）へコピペして学習を始めましょう</div>`}
+        }).join('') : `<div class="empty-state">「+ 問題追加」またはスプレッドシート（04_学習クイズ）へコピペして学習を始めましょう</div>`}
       `;
 
-      main.querySelector('#btnStudyAmbToggle').addEventListener('click', () => {
-        vibrate(8);
-        const on = AmbientSynth.toggle();
-        showSnack(on ? '集中環境音（雨＋ブラウンノイズ）を再生中' : '環境音を停止しました');
-        render();
-      });
       main.querySelector('#btnAddQuiz').addEventListener('click', () => { SFX.tap(); openQuizModal(); });
       const startSession = (title, list) => {
         if (!list.length) return;
@@ -3718,10 +3116,7 @@
         <div class="row-between" style="margin-bottom:10px;">
           <button class="btn btn-sm" id="btnQuitStudy">‹ 戻る</button>
           <div class="muted num" style="font-weight:700;">${esc(ses.title)}（${ses.idx + 1} / ${ses.queue.length}）</div>
-          <div class="row-gap" style="gap:5px;">
-            <button class="btn btn-xs ${AmbientSynth.playing ? 'btn-emerald' : 'btn-ghost'}" id="btnSesAmb">${AmbientSynth.playing ? '🎧ON' : '🎧'}</button>
-            <button class="btn btn-sm btn-sky" id="btnEditCurrentQuiz">編集</button>
-          </div>
+          <button class="btn btn-sm btn-sky" id="btnEditCurrentQuiz">編集</button>
         </div>
 
         <div class="study-card">
@@ -3755,7 +3150,6 @@
       `;
 
       main.querySelector('#btnQuitStudy').addEventListener('click', () => { SFX.tap(); state.studySession = null; render(); });
-      main.querySelector('#btnSesAmb').addEventListener('click', () => { AmbientSynth.toggle(); renderStudySession(main); });
       main.querySelector('#btnEditCurrentQuiz').addEventListener('click', () => openQuizModal(card));
       main.querySelectorAll('[data-blank-idx]').forEach(b => {
         b.addEventListener('click', () => { vibrate(8); SFX.tap(); ses.revealedBlanks[b.dataset.blankIdx] = !ses.revealedBlanks[b.dataset.blankIdx]; renderStudySession(main); });
@@ -3863,7 +3257,7 @@
     }
 
     // =========================================================================
-    // 11. 評価タブ（好評デザイン維持＋100点カードへ3Dホログラム適用＋ファンファーレSE）
+    // 10. 評価タブ（好評デザイン維持＋100点ホログラム＋ファンファーレSE）
     // =========================================================================
     function getTierMeta(score) {
       const s = Number(score) || 0;
@@ -4245,7 +3639,7 @@
     }
 
     // =========================================================================
-    // 12. メモタブ（音声1秒キャプチャ・自動タグ・ピン留め・転送）
+    // 11. メモタブ（音声1秒キャプチャ・自動タグ・ピン留め・転送）
     // =========================================================================
     function renderMemo(main) {
       const tags = ['すべて', 'Gemini', 'Web・X', 'メモ'];
@@ -4372,10 +3766,10 @@
     }
 
     // =========================================================================
-    // 13. ドロワー画面群（格言 / 積立＋RPGタワー / 歳月グリッド / Wrapped / 呼吸＆環境音 / 各種設定＆復元手順）
+    // 12. ドロワー画面群（【記録】格言 / 【記録】積立 / 【記録】歳月 / 【各種設定】）
     // =========================================================================
 
-    // ① 【記録】格言（タイトル修正・格言ゴールド強調＆出典・解説白字）
+    // ① 【記録】格言
     function renderQuotesView(main) {
       const rows = getRows('06_名言ストック');
       main.innerHTML = `
@@ -4574,7 +3968,6 @@
           </div>
         </div>
 
-        <!-- 生活費攻略RPGタワー -->
         <div class="card">
           <div class="card-title" style="margin-bottom:10px;">🏰 生活費攻略RPGタワー</div>
           <div class="seg-bar">
@@ -4726,311 +4119,143 @@
       });
     }
 
-    // ③ 【人生】歳月グリッド（「歳月人を待たず」メメントモリ・ライフグリッド）
-    function renderLifeGridView(main) {
+    // ③ 【記録】歳月（大型ドーナツ円グラフ＋人生・成長の節目バー）
+    function renderLifeView(main) {
       const isSelf = state.lifeMode === 'self';
       const bStr = isSelf ? USER_BIRTHDAY : getSetting('hina_birthday', '2025-07-30');
       const totalYears = isSelf ? 90 : 18;
-      const totalWeeks = totalYears * 52;
+      const totalDays = Math.round(totalYears * 365.2425);
       const livedDays = Math.max(0, daysBetween(bStr, todayStr()));
-      const livedWeeks = Math.min(totalWeeks, Math.floor(livedDays / 7));
-      const remainWeeks = Math.max(0, totalWeeks - livedWeeks);
-      const pct = ((livedWeeks / totalWeeks) * 100).toFixed(1);
-      const remainSummers = Math.max(0, Math.ceil(remainWeeks / 52));
+      const remainDays = Math.max(0, totalDays - livedDays);
+
+      const livedYears = livedDays / 365.2425;
+      const remainYears = remainDays / 365.2425;
+      const livedWeeks = Math.floor(livedDays / 7);
+      const remainWeeks = Math.max(0, Math.ceil(remainDays / 7));
+      const remainSummers = Math.max(0, Math.ceil(remainYears));
+
+      const pctNum = Math.min(100, (livedDays / totalDays) * 100);
+      const pctStr = pctNum.toFixed(1);
+
+      const accentMain = isSelf ? '#60a5fa' : '#f472b6';
+      const accentHi = isSelf ? '#fcd34d' : '#fbcfe8';
+
+      // SVG ドーナツ円グラフ計算
+      const radius = 80;
+      const circ = 2 * Math.PI * radius;
+      const dashOffset = circ * (1 - pctNum / 100);
+
+      const milestones = isSelf
+        ? [
+            { label: '30歳',           age: 30 },
+            { label: '40歳',           age: 40 },
+            { label: '50歳',           age: 50 },
+            { label: '60歳（定年）',   age: 60 },
+            { label: '75歳',           age: 75 },
+            { label: '90歳',           age: 90 }
+          ]
+        : [
+            { label: '1歳',              age: 1 },
+            { label: '小学校入学（6歳）', age: 6 },
+            { label: '中学校入学（12歳）', age: 12 },
+            { label: '高校入学（15歳）',  age: 15 },
+            { label: '成人（18歳）',      age: 18 }
+          ];
+
+      const formatRemainYm = (remYrs) => {
+        const totalM = Math.max(1, Math.round(remYrs * 12));
+        const y = Math.floor(totalM / 12);
+        const m = totalM % 12;
+        if (y > 0 && m > 0) return `あと ${y}年${m}ヶ月`;
+        if (y > 0) return `あと ${y}年`;
+        return `あと ${m}ヶ月`;
+      };
 
       main.innerHTML = `
         <div class="page-banner" style="background:linear-gradient(90deg, rgba(251,191,36,0.18), var(--surface) 88%);border-color:rgba(251,191,36,0.4);">
           <div>
-            <div style="font-size:15.5px;font-weight:800;color:var(--accent-gold-hi);">歳月人を待たず</div>
-            <div class="muted">${isSelf ? '90年＝4,680週間（1マス＝1週間）' : '18歳成人まで＝936週間（1マス＝1週間）'}</div>
+            <div style="font-size:15.5px;font-weight:800;color:var(--accent-gold-hi);">【記録】歳月</div>
+            <div class="muted">歳月人を待たず（${isSelf ? '人生90年基準' : '18歳成人まで'}）</div>
           </div>
-          <span class="tag tag-gold num">${pct}%</span>
+          <span class="tag tag-gold num">${pctStr}%</span>
         </div>
 
-        <div class="seg-bar">
+        <div class="seg-bar ${isSelf ? '' : 'pink'}">
           <button class="seg-btn ${isSelf ? 'active' : ''}" data-lmode="self">川村（人生90年）</button>
           <button class="seg-btn ${!isSelf ? 'active' : ''}" data-lmode="hina">ひなちゃん（18歳まで）</button>
         </div>
 
+        <div class="card">
+          <div class="donut-wrap">
+            <svg viewBox="0 0 210 210" width="210" height="210" style="display:block;">
+              <defs>
+                <linearGradient id="lifeDonutGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="${accentMain}" />
+                  <stop offset="100%" stop-color="${accentHi}" />
+                </linearGradient>
+              </defs>
+              <circle cx="105" cy="105" r="${radius}" fill="none" stroke="rgba(148,163,184,0.16)" stroke-width="18" />
+              <circle cx="105" cy="105" r="${radius}" fill="none" stroke="url(#lifeDonutGrad)" stroke-width="18"
+                stroke-linecap="round"
+                stroke-dasharray="${circ.toFixed(2)}"
+                stroke-dashoffset="${dashOffset.toFixed(2)}"
+                transform="rotate(-90 105 105)" />
+              <text x="105" y="78" text-anchor="middle" fill="#cbd5e1" font-size="12" font-weight="700">経過率</text>
+              <text x="105" y="114" text-anchor="middle" fill="${accentHi}" font-size="32" font-weight="900">${pctStr}%</text>
+              <text x="105" y="138" text-anchor="middle" fill="#f8fafc" font-size="13.5" font-weight="700">残り ${remainYears.toFixed(1)}年</text>
+            </svg>
+            <div class="row-gap tiny num" style="margin-top:8px;gap:14px;flex-wrap:wrap;justify-content:center;">
+              <span><span style="color:${accentMain};">●</span> 経過 ${livedYears.toFixed(1)}年（${livedDays.toLocaleString()}日）</span>
+              <span><span style="color:#64748b;">●</span> 残り ${remainYears.toFixed(1)}年（${remainDays.toLocaleString()}日）</span>
+            </div>
+          </div>
+        </div>
+
         <div class="kpi-grid-3">
-          <div class="kpi-box center" style="--kpi-color:#fcd34d;"><div class="kpi-label">生き終えた週</div><div class="kpi-val num" style="color:var(--accent-gold-hi);">${livedWeeks.toLocaleString()} 週</div></div>
-          <div class="kpi-box center" style="--kpi-color:#38bdf8;"><div class="kpi-label">残りの週</div><div class="kpi-val num" style="color:#7dd3fc;">${remainWeeks.toLocaleString()} 週</div></div>
-          <div class="kpi-box center" style="--kpi-color:#f472b6;"><div class="kpi-label">${isSelf ? '残り夏休み' : '残りの週末'}</div><div class="kpi-val num" style="color:#fbcfe8;">${isSelf ? remainSummers + ' 回' : remainWeeks.toLocaleString() + ' 回'}</div></div>
+          <div class="kpi-box center" style="--kpi-color:#fcd34d;">
+            <div class="kpi-label">経過した週</div>
+            <div class="kpi-val num" style="color:var(--accent-gold-hi);">${livedWeeks.toLocaleString()} 週</div>
+          </div>
+          <div class="kpi-box center" style="--kpi-color:#38bdf8;">
+            <div class="kpi-label">残りの週</div>
+            <div class="kpi-val num" style="color:#7dd3fc;">${remainWeeks.toLocaleString()} 週</div>
+          </div>
+          <div class="kpi-box center" style="--kpi-color:#f472b6;">
+            <div class="kpi-label">${isSelf ? '残り夏休み' : '残りの週末'}</div>
+            <div class="kpi-val num" style="color:#fbcfe8;">${isSelf ? remainSummers + ' 回' : remainWeeks.toLocaleString() + ' 回'}</div>
+          </div>
         </div>
 
         <div class="card">
-          <div class="row-between" style="margin-bottom:8px;">
-            <span class="tiny">横52列（1年）× 縦${totalYears}行</span>
-            <span class="tiny"><span style="color:#fcd34d;">■</span> 今週 / <span style="color:#60a5fa;">■</span> 経過 / <span style="color:#334155;">■</span> 未来</span>
-          </div>
-          <canvas id="lifeGridCanvas" style="width:100%;height:auto;display:block;border-radius:8px;"></canvas>
-          <div class="muted" style="margin-top:10px;text-align:center;">
-            ${isSelf
-              ? '今この瞬間の努力が、未来のすべての点を繋ぐ。'
-              : `ひなちゃんと一緒に迎える夏休みは、成人まであと約 ${remainSummers} 回。`}
-          </div>
+          <div class="card-title" style="margin-bottom:10px;">${isSelf ? '人生の節目' : '成長の節目'}</div>
+          ${milestones.map(ms => {
+            const reached = livedYears >= ms.age;
+            const mPct = Math.min(100, (livedYears / ms.age) * 100);
+            const mPctStr = mPct.toFixed(1);
+            const remY = Math.max(0, ms.age - livedYears);
+            return `
+              <div class="milestone-row">
+                <div class="row-between" style="margin-bottom:5px;">
+                  <span style="font-weight:800;font-size:13.5px;color:${reached ? 'var(--accent-gold-hi)' : 'var(--text)'};">${esc(ms.label)}</span>
+                  <span class="num tiny" style="font-weight:700;color:${reached ? 'var(--accent-green)' : 'var(--text-sub)'};">
+                    ${reached ? '到達済 ✓（100%）' : `${formatRemainYm(remY)}（${mPctStr}%）`}
+                  </span>
+                </div>
+                <div class="bar-track">
+                  <div class="bar-fill" style="width:${mPct.toFixed(1)}%;background:${reached ? 'var(--accent-gold-hi)' : accentMain};"></div>
+                </div>
+              </div>
+            `;
+          }).join('')}
         </div>
       `;
 
       main.querySelectorAll('[data-lmode]').forEach(b => {
         b.addEventListener('click', () => { SFX.tap(); state.lifeMode = b.dataset.lmode; render(); });
       });
-
-      // Canvas描画
-      const canvas = main.querySelector('#lifeGridCanvas');
-      const cols = 52;
-      const rows = totalYears;
-      const cell = isSelf ? 6 : 7;
-      const gap = isSelf ? 1.5 : 2;
-      const pad = 6;
-      const W = Math.round(pad * 2 + cols * (cell + gap));
-      const H = Math.round(pad * 2 + rows * (cell + gap));
-      canvas.width = W;
-      canvas.height = H;
-      const ctx = canvas.getContext('2d');
-      ctx.fillStyle = '#090c14';
-      ctx.fillRect(0, 0, W, H);
-
-      for (let i = 0; i < totalWeeks; i++) {
-        const r = Math.floor(i / cols);
-        const c = i % cols;
-        const x = pad + c * (cell + gap);
-        const y = pad + r * (cell + gap);
-        if (i < livedWeeks) {
-          ctx.fillStyle = isSelf ? '#4f8ef7' : '#f472b6';
-        } else if (i === livedWeeks) {
-          ctx.fillStyle = '#fcd34d';
-        } else {
-          ctx.fillStyle = 'rgba(148, 163, 184, 0.16)';
-        }
-        ctx.fillRect(x, y, cell, cell);
-      }
     }
 
-    // ④ 【記録】川村伝説 Wrapped（Spotify Wrapped風・自動ストーリー振り返り）
-    function renderWrappedView(main) {
-      const today = todayStr();
-      const prefix = state.wrappedRange === 'month' ? today.slice(0, 7) : today.slice(0, 4);
-      const label = state.wrappedRange === 'month' ? formatMonthJp(prefix) : `${prefix}年`;
-
-      const walks = getRows('02_ウォーキング').filter(r => String(r.date || '').startsWith(prefix));
-      const walkKm = Math.round(walks.reduce((s, r) => s + (Number(r.km) || 0), 0) * 10) / 10;
-      const walkKcal = Math.round(walks.reduce((s, r) => s + (Number(r.kcal) || 0), 0));
-      const allKm = Math.round(getRows('02_ウォーキング').reduce((s, r) => s + (Number(r.km) || 0), 0) * 10) / 10;
-      const jStat = getJourneyStatus(allKm);
-
-      const quizzes = getRows('04_学習クイズ');
-      const reviewedInPeriod = quizzes.filter(q => String(q.last_reviewed_at || '').startsWith(prefix));
-      const mastered = quizzes.filter(q => (Number(q.level) || 0) >= 3).length;
-
-      const evals = getRows('05_評価_進行').filter(e => e.status === '評価済' && String(e.completed_at || '').startsWith(prefix));
-      const topEval = [...evals].sort((a, b) => (Number(b.score) || 0) - (Number(a.score) || 0))[0];
-      const avgEval = evals.length ? (evals.reduce((s, r) => s + (Number(r.score) || 0), 0) / evals.length).toFixed(1) : '—';
-
-      const hinas = getRows('07_ひな日記').filter(h => String(h.date || '').startsWith(prefix));
-      const latestHina = [...hinas].sort((a, b) => String(b.date).localeCompare(String(a.date)))[0];
-
-      const slides = [
-        {
-          kicker: `${label} ハイライト`,
-          title: '川村伝説 Wrapped',
-          big: `${walks.length + evals.length + hinas.length} 件の軌跡`,
-          sub: `歩いた日 ${walks.length}回 ・ 評価 ${evals.length}件 ・ ひな日記 ${hinas.length}件`,
-          foot: '画面タップで次のスライドへ →'
-        },
-        {
-          kicker: 'WALKING & JOURNEY',
-          title: `${label}に歩いた距離`,
-          big: `${walkKm.toLocaleString()} km`,
-          sub: `消費カロリー ${walkKcal.toLocaleString()} kcal（累計 ${allKm.toLocaleString()}km：現在地 ${jStat.current.icon}${jStat.current.name}）`,
-          foot: jStat.next ? `次の目的地「${jStat.next.name}」まであと ${jStat.remainKm.toLocaleString()} km` : '月面制覇！'
-        },
-        {
-          kicker: 'KNOWLEDGE & STUDY',
-          title: '積み上げた知識の点',
-          big: `${reviewedInPeriod.length} 問を復習`,
-          sub: `全${quizzes.length}問中、定着（Lv.3以上）は ${mastered}問`,
-          foot: '今日覚えた1問が、未来の武器になる。'
-        },
-        {
-          kicker: 'ENTERTAINMENT & RATING',
-          title: `${label}のベスト作品`,
-          big: topEval ? `${topEval.title}` : 'まだ評価なし',
-          sub: topEval ? `${topEval.score}点（${topEval.category}） / 期間平均 ${avgEval}点` : '進行中作品をクリアして記録しよう',
-          foot: `期間内の完了評価：全${evals.length}件`
-        },
-        {
-          kicker: 'HINA DIARY & MEMORY',
-          title: `${label}のひな日記`,
-          big: `${hinas.length} ページの記憶`,
-          sub: latestHina ? `「${String(latestHina.body || '').slice(0, 65)}」` : 'これからの成長を1行ずつ刻もう',
-          foot: '歳月人を待たず — コネクティングドッツ'
-        }
-      ];
-
-      const idx = Math.max(0, Math.min(slides.length - 1, state.wrappedSlide));
-      const cur = slides[idx];
-
-      main.innerHTML = `
-        <div class="seg-bar">
-          <button class="seg-btn ${state.wrappedRange === 'month' ? 'active' : ''}" data-wrange="month">今月 (${esc(formatMonthJp(today.slice(0, 7)))})</button>
-          <button class="seg-btn ${state.wrappedRange === 'year' ? 'active' : ''}" data-wrange="year">今年 (${today.slice(0, 4)}年)</button>
-        </div>
-
-        <div class="wrapped-stage holo-card" id="wrappedStage">
-          <div class="holo-sheen"></div>
-          <div>
-            <div class="wrapped-bars">
-              ${slides.map((_, i) => `<div class="wrapped-bar ${i < idx ? 'done' : (i === idx ? 'cur' : '')}"></div>`).join('')}
-            </div>
-            <div class="tiny" style="color:var(--accent-gold-hi);letter-spacing:0.12em;font-weight:800;">${esc(cur.kicker)}</div>
-            <div style="font-size:19px;font-weight:800;margin-top:8px;">${esc(cur.title)}</div>
-          </div>
-
-          <div style="margin:26px 0;">
-            <div class="num ink-reveal" style="font-size:32px;font-weight:900;line-height:1.25;color:var(--accent-gold-hi);text-shadow:0 0 24px rgba(251,191,36,0.35);word-break:break-word;">${esc(cur.big)}</div>
-            <div style="font-size:14.5px;color:#ffffff;margin-top:12px;line-height:1.7;">${esc(cur.sub)}</div>
-          </div>
-
-          <div class="row-between" style="border-top:1px solid rgba(255,255,255,0.14);padding-top:12px;">
-            <span class="tiny" style="color:#e2e8f0;">${esc(cur.foot)}</span>
-            <span class="tag tag-gold num">${idx + 1} / ${slides.length}</span>
-          </div>
-        </div>
-
-        <div class="row-gap" style="margin-top:12px;">
-          <button class="btn" id="btnWrapPrev" style="flex:1;" ${idx === 0 ? 'disabled' : ''}>‹ 前へ</button>
-          <button class="btn btn-amber" id="btnWrapNext" style="flex:1;">${idx === slides.length - 1 ? '最初から ↺' : '次へ ›'}</button>
-        </div>
-      `;
-
-      main.querySelectorAll('[data-wrange]').forEach(b => {
-        b.addEventListener('click', () => { SFX.tap(); state.wrappedRange = b.dataset.wrange; state.wrappedSlide = 0; render(); });
-      });
-      const nextFn = () => { vibrate(8); SFX.page(); state.wrappedSlide = (state.wrappedSlide + 1) % slides.length; render(); };
-      main.querySelector('#wrappedStage').addEventListener('click', nextFn);
-      main.querySelector('#btnWrapNext').addEventListener('click', nextFn);
-      main.querySelector('#btnWrapPrev').addEventListener('click', () => {
-        if (state.wrappedSlide > 0) { SFX.tap(); state.wrappedSlide--; render(); }
-      });
-    }
-
-    // ⑤ 【整う】呼吸＆環境音（バイブレーション4-7-8呼吸ガイド＋オフライン環境音シンセ）
-    function renderWellnessView(main) {
-      const phaseText = {
-        ready: '開始を押して目を閉じる',
-        inhale: '鼻から吸う（4秒）',
-        hold: '息を止める（7秒）',
-        exhale: '口から細く吐く（8秒）'
-      }[state.breathPhase] || '';
-
-      main.innerHTML = `
-        <div class="card">
-          <div class="card-title">🌬 バイブレーション呼吸ガイド（1分・4-7-8呼吸）</div>
-          <div class="breath-wrap">
-            <div class="breath-orb ${state.breathPhase}" id="breathOrb">
-              <div class="num" id="breathSec" style="font-size:28px;font-weight:900;color:#ffffff;">${state.breathSecLeft}s</div>
-              <div class="tiny" id="breathPhaseTxt" style="color:#e0f2fe;font-weight:700;margin-top:4px;text-align:center;">${esc(phaseText)}</div>
-            </div>
-            <div class="row-gap" style="width:100%;">
-              <button class="btn ${state.breathRunning ? 'btn-danger' : 'btn-primary'} btn-block" id="btnToggleBreath">
-                ${state.breathRunning ? '停止する' : '1分リセットを開始（バイブ誘導）'}
-              </button>
-            </div>
-            <div class="tiny" style="margin-top:9px;text-align:center;">※フェーズ切替時に微弱バイブと静かな音で合図するため、目を閉じたまま実践できます。</div>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="row-between" style="margin-bottom:10px;">
-            <span class="card-title">🎧 オフライン環境音シンセ</span>
-            <button class="btn btn-sm ${AmbientSynth.playing ? 'btn-emerald' : 'btn-sky'}" id="btnWellAmbToggle">
-              ${AmbientSynth.playing ? '再生中（停止）' : '▶ 再生する'}
-            </button>
-          </div>
-          <div class="tiny" style="margin-bottom:12px;">音源ファイル不要・通信ゼロ。Web Audio API でリアルタイム合成します。</div>
-
-          ${[
-            { key: 'rain',  label: '🌧 雨音（集中）' },
-            { key: 'fire',  label: '🔥 焚き火（リラックス）' },
-            { key: 'brown', label: '🌊 ブラウンノイズ（雑音遮断）' },
-            { key: 'wave',  label: '🏖 波音（ゆったり）' }
-          ].map(ch => `
-            <div class="field">
-              <div class="row-between muted num">
-                <span style="font-weight:700;">${ch.label}</span>
-                <span id="ambVal_${ch.key}">${Math.round(AmbientSynth.vols[ch.key] * 100)}%</span>
-              </div>
-              <input type="range" data-amb-ch="${ch.key}" min="0" max="1" step="0.05" value="${AmbientSynth.vols[ch.key]}" />
-            </div>
-          `).join('')}
-        </div>
-      `;
-
-      main.querySelector('#btnToggleBreath').addEventListener('click', () => {
-        if (state.breathRunning) {
-          stopBreathGuide();
-          render();
-          return;
-        }
-        state.breathRunning = true;
-        state.breathSecLeft = 60;
-        let elapsed = 0;
-        const applyCycle = () => {
-          const pos = elapsed % 19; // 4 + 7 + 8 = 19s
-          let nextPhase = 'inhale';
-          if (pos < 4) nextPhase = 'inhale';
-          else if (pos < 11) nextPhase = 'hold';
-          else nextPhase = 'exhale';
-
-          if (nextPhase !== state.breathPhase) {
-            state.breathPhase = nextPhase;
-            if (nextPhase === 'inhale') { vibrate([40, 40, 40]); SFX.chime(); }
-            else if (nextPhase === 'hold') { vibrate(25); }
-            else { vibrate(80); SFX.chime(); }
-          }
-          const orb = document.getElementById('breathOrb');
-          const secEl = document.getElementById('breathSec');
-          const txtEl = document.getElementById('breathPhaseTxt');
-          if (orb) orb.className = 'breath-orb ' + state.breathPhase;
-          if (secEl) secEl.textContent = state.breathSecLeft + 's';
-          if (txtEl) {
-            txtEl.textContent = { inhale: '鼻から吸う（4秒）', hold: '息を止める（7秒）', exhale: '口から細く吐く（8秒）' }[state.breathPhase];
-          }
-        };
-        render();
-        applyCycle();
-        state.breathTimer = setInterval(() => {
-          elapsed++;
-          state.breathSecLeft--;
-          if (state.breathSecLeft <= 0) {
-            stopBreathGuide();
-            vibrate([60, 60, 120]);
-            SFX.success();
-            showSnack('1分間の呼吸リセットが完了しました');
-            render();
-            return;
-          }
-          applyCycle();
-        }, 1000);
-      });
-
-      main.querySelector('#btnWellAmbToggle').addEventListener('click', () => {
-        vibrate(8);
-        AmbientSynth.toggle();
-        render();
-      });
-      main.querySelectorAll('[data-amb-ch]').forEach(inp => {
-        inp.addEventListener('input', () => {
-          const ch = inp.dataset.ambCh;
-          AmbientSynth.setVol(ch, inp.value);
-          const lbl = main.querySelector('#ambVal_' + ch);
-          if (lbl) lbl.textContent = Math.round(Number(inp.value) * 100) + '%';
-        });
-      });
-    }
-
-    // ⑥ 【各種設定】（復元手順＆新Gemini復元プロンプト＋HD-2D設定＋カスタムドット絵追加）
+    // ④ 【各種設定】（復元手順＆新Gemini復元プロンプト＋HD-2D設定）
     function buildGeminiRecoveryPrompt() {
       const ghUrl = getSetting('github_pages_url', 'https://debit-kawam.github.io/kawamura-legend/');
       return [
@@ -5056,7 +4281,6 @@
     function renderSettingsView(main) {
       const hidden = state.ui.hiddenHome || {};
       const courses = getSettingJson('walking_courses', [{ name: '定番コース', km: 8.6, color: '#38bdf8' }]);
-      const customs = Array.isArray(state.ui.customSprites) ? state.ui.customSprites : [];
 
       main.innerHTML = `
         <div class="card">
@@ -5112,7 +4336,7 @@
         <div class="card">
           <div class="card-title" style="margin-bottom:10px;">基本パラメータ（01_設定シートと同期）</div>
           <div class="field">
-            <label class="field-label">誕生日（ひな日記 月齢＆歳月グリッド計算）</label>
+            <label class="field-label">誕生日（ひな日記 月齢＆【記録】歳月計算）</label>
             <input type="date" id="setBirth" value="${esc(getSetting('hina_birthday', '2025-07-30'))}" />
           </div>
           <div class="field">
@@ -5127,18 +4351,6 @@
         </div>
 
         <div class="card">
-          <div class="row-between" style="margin-bottom:8px;">
-            <span class="card-title">👾 ドット絵キャラ追加（広場拡張）</span>
-            <span class="tag num">標準4＋追加${customs.length}</span>
-          </div>
-          <div class="tiny" style="margin-bottom:10px;">Geminiで作成したドット絵JSONを追加すると、ホームの川村ファミリー広場に新キャラが登場します。</div>
-          <div class="row-gap">
-            <button class="btn btn-amber btn-sm" id="btnAddSpriteModal" style="flex:1;">+ ドット絵を追加</button>
-            ${customs.length ? `<button class="btn btn-danger btn-sm" id="btnResetSprites">追加分リセット</button>` : ''}
-          </div>
-        </div>
-
-        <div class="card">
           <div class="card-title" style="margin-bottom:10px;">JSONバックアップ＆復元</div>
           <div class="row-gap">
             <button class="btn" id="btnExportJson" style="flex:1;">JSON書き出し</button>
@@ -5150,7 +4362,6 @@
           <div class="tiny" style="margin-top:9px;">※毎週日曜午前3〜4時、Googleドライブ「川村伝説_自動バックアップ」へスプレッドシート5世代＋JSON＋最新アプリ本体＋復元手順書を完全自動保存しています。</div>
         </div>
 
-        <!-- 【手順】復元方法（サイト停止時の引っ越し・新Gemini復旧ガイド） -->
         <div class="card" style="border-color:rgba(251,191,36,0.45);">
           <div class="card-title" style="margin-bottom:10px;color:var(--accent-gold-hi);">【手順】復元方法（引っ越し・緊急復旧）</div>
 
@@ -5229,18 +4440,6 @@
         showSnack('設定を保存しました');
       });
 
-      main.querySelector('#btnAddSpriteModal').addEventListener('click', () => openAddSpriteModal());
-      const rstSp = main.querySelector('#btnResetSprites');
-      if (rstSp) {
-        rstSp.addEventListener('click', () => {
-          if (!confirm('追加したカスタムドット絵をすべて削除しますか？')) return;
-          state.ui.customSprites = [];
-          saveJson(KEYS.UI, state.ui);
-          showSnack('追加キャラをリセットしました');
-          render();
-        });
-      }
-
       main.querySelector('#btnExportJson').addEventListener('click', () => {
         SFX.tap();
         const blob = new Blob([JSON.stringify({
@@ -5308,47 +4507,8 @@
       });
     }
 
-    function openAddSpriteModal() {
-      const sample = JSON.stringify({
-        name: 'スライム',
-        palette: { B: '#38bdf8', W: '#ffffff', E: '#0f172a' },
-        grid: [
-          '............','.....BB.....','....BBBB....','...BBBBBB...',
-          '..BBBBBBBB..','.BBWBBBBWBB.','.BBEBBBBEBB.','.BBBBBBBBBB.',
-          '.BBBBBBBBBB.','..BBBBBBBB..','............','............'
-        ],
-        lines: ['ぷるぷる！', '応援してるよ！']
-      }, null, 2);
-
-      openModal('カスタムドット絵を追加', `
-        <div class="tiny" style="margin-bottom:8px;">Geminiに「川村伝説ドット広場用の12×12 JSONを作って」と頼んで出たJSONを貼り付けるだけでキャラを追加できます。</div>
-        <div class="field">
-          <label class="field-label">ドット絵JSON</label>
-          <textarea id="spJsonIn" rows="9" style="min-height:190px;font-family:monospace;font-size:12px;">${esc(sample)}</textarea>
-        </div>
-        <button class="btn btn-amber btn-block" id="btnSaveSprite">広場に追加する</button>
-      `, (body) => {
-        body.querySelector('#btnSaveSprite').addEventListener('click', () => {
-          try {
-            const obj = JSON.parse(body.querySelector('#spJsonIn').value);
-            if (!obj.name || !Array.isArray(obj.grid) || !obj.palette) throw new Error('形式エラー');
-            obj.id = 'custom_' + Date.now();
-            if (!Array.isArray(state.ui.customSprites)) state.ui.customSprites = [];
-            state.ui.customSprites.push(obj);
-            saveJson(KEYS.UI, state.ui);
-            closeModal();
-            SFX.fanfare();
-            showSnack(`「${obj.name}」を広場に追加しました！`);
-            render();
-          } catch (e) {
-            showSnack('JSONの形式が正しくありません');
-          }
-        });
-      });
-    }
-
     // =========================================================================
-    // 14. Raycast / Linear風「コマンドパレット」＆ 横断クイック検索（Ctrl+K）
+    // 13. コマンドパレット ＆ 横断クイック検索（Ctrl+K）
     // =========================================================================
     function openCommandPalette() {
       SFX.tap();
@@ -5366,16 +4526,13 @@
         { kw: 'sync 同期 更新', label: '🔄 最新データと同期する', run: () => { closeModal(); syncFromServer(false); } },
         { kw: 'hina ひな 日記', label: '🩷 ひな日記を書く', run: () => { closeModal(); navigateTab('hina'); } },
         { kw: 'study 学習 クイズ', label: '📘 学習タブを開く', run: () => { closeModal(); navigateTab('study'); } },
-        { kw: 'wrapped 振り返り ストーリー', label: '✨ 川村伝説 Wrapped を再生', run: () => { closeModal(); openDrawerView('wrapped'); } },
-        { kw: 'life 歳月 グリッド 人生', label: '⏳ 【人生】歳月グリッドを開く', run: () => { closeModal(); openDrawerView('life'); } },
-        { kw: 'breath 呼吸 環境音 整う', label: '🌬 呼吸ガイド＆環境音を開く', run: () => { closeModal(); openDrawerView('wellness'); } },
-        { kw: 'sound 音 環境音 bgm', label: AmbientSynth.playing ? '🔇 環境音を停止する' : '🎧 集中環境音を再生する', run: () => { closeModal(); const on = AmbientSynth.toggle(); showSnack(on ? '環境音を再生中' : '環境音を停止'); render(); } },
+        { kw: 'life 歳月 人生 円グラフ', label: '⏳ 【記録】歳月を開く', run: () => { closeModal(); openDrawerView('life'); } },
         { kw: 'amoled 黒 テーマ', label: state.ui.amoled ? '✨ HD-2D 通常ダークへ切替' : '🌑 AMOLED 純黒モードへ切替', run: () => { closeModal(); state.ui.amoled = !state.ui.amoled; saveJson(KEYS.UI, state.ui); applyTheme(); showSnack(state.ui.amoled ? 'AMOLED純黒ON' : 'HD-2DモードON'); } },
         { kw: 'recovery 復元 引っ越し バックアップ', label: '🛟 新Gemini用復元プロンプトをコピー', run: async () => { closeModal(); try { await navigator.clipboard.writeText(buildGeminiRecoveryPrompt()); showSnack('復元プロンプトをコピーしました'); } catch (e) { openDrawerView('settings'); } } }
       ];
 
       openModal('コマンドパレット ＆ 横断検索', `
-        <input type="text" id="gsInput" placeholder="コマンド実行（例: walk / sync / 呼吸）または全データ検索" autofocus />
+        <input type="text" id="gsInput" placeholder="コマンド実行（例: walk / sync / 歳月）または全データ検索" autofocus />
         <div id="gsResults" style="margin-top:11px;"></div>
       `, (body) => {
         const inp = body.querySelector('#gsInput');
@@ -5385,7 +4542,7 @@
           const q = inp.value.trim().toLowerCase();
           const matchedCmds = q
             ? commands.filter(c => (c.kw + ' ' + c.label).toLowerCase().includes(q))
-            : commands.slice(0, 6);
+            : commands;
 
           let outHtml = '';
           if (matchedCmds.length) {
@@ -5474,7 +4631,7 @@
     });
 
     // =========================================================================
-    // 15. Share Target ＆ App Shortcuts ＆ Service Worker ＆ 起動処理
+    // 14. Share Target ＆ App Shortcuts ＆ Service Worker ＆ 起動処理
     // =========================================================================
     function handleLaunchParams() {
       const params = new URLSearchParams(window.location.search);
@@ -5540,9 +4697,7 @@
       if (state.drawerView) {
         if (state.drawerView === 'quotes') renderQuotesView(main);
         else if (state.drawerView === 'sim') renderSimView(main);
-        else if (state.drawerView === 'life') renderLifeGridView(main);
-        else if (state.drawerView === 'wrapped') renderWrappedView(main);
-        else if (state.drawerView === 'wellness') renderWellnessView(main);
+        else if (state.drawerView === 'life') renderLifeView(main);
         else if (state.drawerView === 'settings') renderSettingsView(main);
         return;
       }
