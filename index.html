@@ -305,7 +305,7 @@
       border-color: var(--sec-border, var(--border));
     }
     .sec-card[data-home-sec="quote"]   { --sec-color: #fcd34d; --sec-bg: rgba(251, 191, 36, 0.18); --sec-border: rgba(251, 191, 36, 0.42); }
-    .sec-card[data-home-sec="weather"] { --sec-color: #38bdf8; --sec-bg: rgba(56, 189, 248, 0.15); --sec-border: rgba(56, 189, 248, 0.34); }
+    .sec-card[data-home-sec="weather"] { --sec-color: #e2e8f0; --sec-bg: rgba(226, 232, 240, 0.14); --sec-border: rgba(226, 232, 240, 0.34); }
     .sec-card[data-home-sec="today"]   { --sec-color: #60a5fa; --sec-bg: rgba(96, 165, 250, 0.17); --sec-border: rgba(96, 165, 250, 0.38); }
     .sec-card[data-home-sec="albirex"] { --sec-color: #fb923c; --sec-bg: rgba(251, 146, 60, 0.20); --sec-border: rgba(251, 146, 60, 0.44); }
     .sec-card[data-home-sec="walk"]    { --sec-color: #34d399; --sec-bg: rgba(52, 211, 153, 0.16); --sec-border: rgba(52, 211, 153, 0.36); }
@@ -596,12 +596,11 @@
     .quote-box.tap-ready:active { background: rgba(251, 191, 36, 0.14); }
     .quote-text {
       font-size: 16.5px;
-      line-height: 1.72;
+      line-height: 1.65;
       color: var(--accent-gold-hi);
       font-weight: 800;
       letter-spacing: 0.02em;
       text-shadow: 0 0 14px rgba(251, 191, 36, 0.25), 0 2px 4px rgba(0, 0, 0, 0.65);
-      word-break: break-word;
     }
     .quote-src { margin-top: 8px; font-size: 13px; color: #ffffff; font-weight: 700; }
     .quote-exp {
@@ -646,15 +645,16 @@
       min-height: 60px;
       padding: 10px 6px;
       background: linear-gradient(180deg, rgba(30, 41, 59, 0.85), rgba(17, 24, 39, 0.92));
-      border: 1px solid rgba(56, 189, 248, 0.36);
+      border: 1px solid rgba(226, 232, 240, 0.32);
       border-radius: var(--radius-sm);
       color: var(--text);
       text-decoration: none;
       font-size: 13px;
       font-weight: 700;
       gap: 4px;
+      overflow: hidden;
     }
-    .weather-link .tiny { color: var(--accent-sky); font-weight: 600; }
+    .weather-link .tiny { color: #cbd5e1; font-weight: 600; }
     .weather-link:active { background: var(--surface-3); }
 
     /* 【管理】スケジュール 4列×2行（1-7日＋8つ目「dd(曜日)以降～」） */
@@ -1039,6 +1039,49 @@
       color: var(--text); font-size: 13.5px; font-weight: 700; cursor: pointer; text-align: left;
     }
     .cmd-chip:active { background: var(--surface-3); }
+
+    /* 1行自動縮小フィット（下限なし・省略記号なし・改行禁止） */
+    .fit-line {
+      white-space: nowrap !important;
+      word-break: keep-all !important;
+      overflow: hidden;
+      display: block;
+      max-width: 100%;
+    }
+    .fit-line-inline {
+      white-space: nowrap !important;
+      word-break: keep-all !important;
+      overflow: hidden;
+      display: inline-block;
+      max-width: 100%;
+      vertical-align: middle;
+    }
+    .sched-time-chip, .days-badge, .rank-score, .count-pill { flex-shrink: 0; }
+    .guide-line {
+      margin-top: 3px;
+      font-size: 13px;
+      line-height: 1.5;
+      color: #f1f5f9;
+    }
+    .date-pick-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      min-height: 44px;
+      padding: 6px 10px 6px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: rgba(15, 20, 31, 0.92);
+      cursor: pointer;
+    }
+    .mini-cal-drawer {
+      margin-top: 8px;
+      padding: 10px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      background: rgba(8, 10, 16, 0.88);
+    }
   </style>
 </head>
 <body>
@@ -1116,7 +1159,9 @@
     // =========================================================================
     // 1. 定数・ストレージキー・グローバル状態
     // =========================================================================
-    const APP_VERSION = '2.2.0';
+    const APP_VERSION = '2.2.1';
+    const WALK_COLOR_DEFAULT = '#38bdf8';
+    const WALK_COLOR_OTHER = '#fbbf24';
     const FIXED_WALK_WEIGHT_KG = 60; // 60-70kgの下限値固定（消費カロリー過大評価防止）
     const USER_BIRTHDAY = '1996-05-20';
 
@@ -1147,7 +1192,7 @@
       { id: 'quote',   label: '【格言】' },
       { id: 'weather', label: '【天気】摂津市' },
       { id: 'today',   label: '【管理】スケジュール' },
-      { id: 'albirex', label: '【日程】アルビレックス新潟' },
+      { id: 'albirex', label: '【試合日程】アルビレックス新潟' },
       { id: 'walk',    label: '【記録】ウォーキング' }
     ];
 
@@ -1179,7 +1224,7 @@
     const DEFAULT_SETTINGS = {
       hina_birthday: '2025-07-30',
       mets_value: '4.3',
-      walking_courses: JSON.stringify([{ name: '定番コース', km: 8.6, color: '#38bdf8' }]),
+      walking_courses: JSON.stringify([{ name: 'いつもの', km: 8.6, color: '#38bdf8' }]),
       exclude_today_keywords: JSON.stringify(['【試合】']),
       albirex_keyword: 'アルビレックス新潟',
       sim_defaults: JSON.stringify({ initial: 0, monthly: 50000, rate: 3, years: 20 }),
@@ -1394,6 +1439,49 @@
       const ageLabel = years > 0 ? `${years}歳${remMonths}ヶ月` : `${remMonths}ヶ月`;
       return `${ageLabel} / 生後${diffDays}日`;
     }
+
+    function getQuickCourseName(courses) {
+      const raw = (courses && courses[0] && courses[0].name) ? String(courses[0].name).trim() : 'いつもの';
+      return (!raw || raw === '定番コース') ? 'いつもの' : raw;
+    }
+
+    function getWalkDotColor(w) {
+      const p = String((w && w.place) || '').trim();
+      return (p === 'いつもの' || p === '定番コース') ? WALK_COLOR_DEFAULT : WALK_COLOR_OTHER;
+    }
+
+    // 1行自動縮小フィット（下限なし・省略なし・バッジ幅固定でテキスト側のみ縮小）
+    function fitSingleLines(root = document) {
+      if (!root || !root.querySelectorAll) return;
+      const targets = root.querySelectorAll('.fit-line, .fit-line-inline');
+      targets.forEach(el => {
+        if (!el.isConnected) return;
+        const avail = el.clientWidth;
+        if (avail <= 0) return;
+        if (!el.dataset.origFs) {
+          el.dataset.origFs = String(parseFloat(getComputedStyle(el).fontSize) || 14);
+        }
+        const origFs = parseFloat(el.dataset.origFs);
+        el.style.fontSize = origFs + 'px';
+        const sw = el.scrollWidth;
+        if (sw > avail + 0.5) {
+          let fs = origFs * (avail / sw) * 0.985;
+          el.style.fontSize = fs + 'px';
+          let guard = 0;
+          while (el.scrollWidth > el.clientWidth + 0.5 && fs > 0.5 && guard < 12) {
+            fs *= 0.96;
+            el.style.fontSize = fs + 'px';
+            guard++;
+          }
+        }
+      });
+    }
+
+    let fitResizeTimer = null;
+    window.addEventListener('resize', () => {
+      if (fitResizeTimer) clearTimeout(fitResizeTimer);
+      fitResizeTimer = setTimeout(() => fitSingleLines(document), 120);
+    });
 
     function calcWalkKcal(km) {
       const mets = Number(getSetting('mets_value', '4.3')) || 4.3;
@@ -1999,6 +2087,7 @@
       document.getElementById('modalBackdrop').classList.add('open');
       sheet.querySelector('#btnCloseModal').addEventListener('click', closeModal);
       if (onMount) onMount(sheet.querySelector('#modalBody'));
+      requestAnimationFrame(() => fitSingleLines(sheet));
     }
 
     function closeModal() {
@@ -2178,14 +2267,14 @@
       html += wrapCard('quote', '【格言】', curQuote ? `
         <div class="quote-box holo-card ${hasExp ? 'tap-ready' : ''}" id="quoteTapBox">
           <div class="holo-sheen"></div>
-          <div class="quote-text ${inkCls}">「${esc(curQuote.text)}」</div>
-          ${curQuote.source ? `<div class="quote-src ${inkCls}">— ${esc(curQuote.source)}</div>` : ''}
+          <div class="quote-text fit-line ${inkCls}">「${esc(curQuote.text)}」</div>
+          ${curQuote.source ? `<div class="quote-src fit-line ${inkCls}">— ${esc(curQuote.source)}</div>` : ''}
           ${hasExp ? `
             <div class="quote-tap-hint">${state.quoteExpanded ? '解説を閉じる ▴' : 'タップして解説を見る ▾'}</div>
             ${state.quoteExpanded ? `<div class="quote-exp">${esc(curQuote.explanation)}</div>` : ''}
           ` : ''}
         </div>
-      ` : `<div class="muted">「【記録】格言」やキャラクター台詞を登録するとランダムに表示されます</div>`, nextQuoteHeaderBtn);
+      ` : `<div class="muted fit-line">「【記録】格言」やキャラクター台詞を登録するとランダムに表示されます</div>`, nextQuoteHeaderBtn);
 
       // 2) 【天気】摂津市
       const weatherLinks = getSettingJson('weather_links', []);
@@ -2193,7 +2282,7 @@
         <div class="weather-grid">
           ${weatherLinks.map(w => `
             <a class="weather-link" href="${esc(w.url)}" target="_blank" rel="noopener noreferrer">
-              <span>${esc(w.name)}</span>
+              <span class="fit-line" style="width:100%;text-align:center;">${esc(w.name)}</span>
               <span class="tiny">開く ↗</span>
             </a>
           `).join('')}
@@ -2256,9 +2345,9 @@
                 <div class="sched-list">
                   ${g.events.map((ev, i) => `
                     <div class="sched-row ${i % 2 === 0 ? 'even' : 'odd'}">
-                      <div style="min-width:0;flex:1;">
+                      <div style="min-width:0;flex:1;overflow:hidden;">
                         ${ev.spanTag ? `<span class="tag ${ev.spanTag === '開始' ? 'tag-amber' : 'tag-pink'}" style="padding:1px 6px;font-size:10.5px;margin-bottom:3px;">${esc(ev.spanTag)}</span>` : ''}
-                        <div style="font-size:14px;font-weight:700;word-break:break-word;">${esc(ev.title)}</div>
+                        <div class="fit-line" style="font-size:14px;font-weight:700;">${esc(ev.title)}</div>
                       </div>
                       <span class="sched-time-chip num ${ev.isAllDay ? 'allday' : ''}">${esc(ev.time)}</span>
                     </div>
@@ -2281,8 +2370,8 @@
                 const rowCls = `sched-row ${i % 2 === 0 ? 'even' : 'odd'} ${isPast ? 'past' : ''}`;
                 return `
                   <div class="${rowCls}">
-                    <div style="min-width:0;flex:1;">
-                      <div style="font-size:14px;font-weight:700;word-break:break-word;">${esc(ev.title)}</div>
+                    <div style="min-width:0;flex:1;overflow:hidden;">
+                      <div class="fit-line" style="font-size:14px;font-weight:700;">${esc(ev.title)}</div>
                       ${isPast ? `<span class="tiny">終了</span>` : ''}
                     </div>
                     <span class="sched-time-chip num ${ev.isAllDay ? 'allday' : ''}">${esc(ev.time)}</span>
@@ -2307,17 +2396,17 @@
         const isH = detectAlbiHomeClient(m);
         return `
           <div class="sched-row ${idx % 2 === 0 ? 'even' : 'odd'}">
-            <div style="min-width:0;flex:1;">
-              <div class="row-gap" style="gap:6px;margin-bottom:3px;flex-wrap:wrap;">
+            <div style="min-width:0;flex:1;overflow:hidden;">
+              <div class="row-gap" style="gap:6px;margin-bottom:3px;flex-wrap:nowrap;">
                 <span class="tag ${isH ? 'tag-orange' : 'tag-blue'}" style="padding:1px 6px;font-size:10.5px;">${isH ? 'HOME' : 'AWAY'}</span>
                 ${isFirst ? `<span class="tag tag-amber" style="padding:1px 6px;font-size:10.5px;">次節</span>` : ''}
               </div>
-              <div style="font-size:13.5px;font-weight:700;word-break:break-word;">${esc(m.title)}</div>
-              <div class="row-gap" style="gap:6px;margin-top:4px;flex-wrap:wrap;">
+              <div class="fit-line" style="font-size:13.5px;font-weight:700;">${esc(m.title)}</div>
+              <div class="row-gap" style="gap:6px;margin-top:4px;flex-wrap:nowrap;">
                 <span class="sched-date-chip num">${esc(formatDateJp(m.date))}</span>
                 <span class="sched-time-chip num">${esc(m.time)}</span>
               </div>
-              ${m.location ? `<div class="tiny" style="margin-top:4px;">📍 ${esc(m.location)}</div>` : ''}
+              ${m.location ? `<div class="tiny fit-line" style="margin-top:4px;">📍 ${esc(m.location)}</div>` : ''}
             </div>
             <span class="days-badge albirex num ${m.daysLeft === 0 ? 'today' : ''}">
               ${m.daysLeft === 0 ? '当日' : `あと${m.daysLeft}日`}
@@ -2335,22 +2424,22 @@
 
         albiBody = `
           <div class="seg-bar orange">
-            <button class="seg-btn ${state.albiTab === 'near' ? 'active' : ''}" data-albitab="near">【直近】試合日程（5試合）</button>
-            <button class="seg-btn ${state.albiTab === 'later' ? 'active' : ''}" data-albitab="later">【以降】試合日程${laterMatches.length ? `（${laterMatches.length}）` : ''}</button>
+            <button class="seg-btn ${state.albiTab === 'near' ? 'active' : ''}" data-albitab="near">【直近】5試合</button>
+            <button class="seg-btn ${state.albiTab === 'later' ? 'active' : ''}" data-albitab="later">【以降】${laterMatches.length}試合</button>
           </div>
           ${state.albiTab === 'near' ? `
             <div class="albirex-box row-between">
-              <div style="min-width:0;flex:1;">
-                <div class="row-gap" style="gap:6px;margin-bottom:5px;flex-wrap:wrap;">
+              <div style="min-width:0;flex:1;overflow:hidden;">
+                <div class="row-gap" style="gap:6px;margin-bottom:5px;flex-wrap:nowrap;">
                   ${isMatchDay ? `<span class="tag tag-orange">🔥 MATCH DAY</span>` : `<span class="tag tag-amber">次節</span>`}
                   <span class="tag ${homeNext ? 'tag-orange' : 'tag-blue'}">${homeNext ? 'HOME' : 'AWAY'}</span>
                 </div>
-                <div style="font-weight:800;font-size:14.5px;color:var(--text);word-break:break-word;">${esc(albiNext.title)}</div>
-                <div class="row-gap" style="flex-wrap:wrap;gap:6px;margin-top:6px;">
+                <div class="fit-line" style="font-weight:800;font-size:14.5px;color:var(--text);">${esc(albiNext.title)}</div>
+                <div class="row-gap" style="flex-wrap:nowrap;gap:6px;margin-top:6px;">
                   <span class="sched-date-chip num">${esc(formatDateJp(albiNext.date))}</span>
                   <span class="sched-time-chip num">${esc(albiNext.time)}</span>
                 </div>
-                ${albiNext.location ? `<div class="muted" style="margin-top:5px;">📍 ${esc(albiNext.location)}</div>` : ''}
+                ${albiNext.location ? `<div class="muted fit-line" style="margin-top:5px;">📍 ${esc(albiNext.location)}</div>` : ''}
               </div>
               <span class="days-badge albirex num ${isMatchDay ? 'today' : ''}">
                 ${isMatchDay ? '当日' : `あと${albiNext.daysLeft}日`}
@@ -2372,14 +2461,15 @@
           )}
         `;
       }
-      html += wrapCard('albirex', '【日程】アルビレックス新潟', albiBody, isMatchDay ? `<span class="tag tag-orange">本日試合</span>` : '', isMatchDay ? 'matchday-glow' : '');
+      html += wrapCard('albirex', '【試合日程】アルビレックス新潟', albiBody, isMatchDay ? `<span class="tag tag-orange">本日試合</span>` : '', isMatchDay ? 'matchday-glow' : '');
 
       // 5) 【記録】ウォーキング（カレンダー＆選択日記録の下へ「累計記録」を移動・ボタン「詳細」・累計%）
       const walks = getRows('02_ウォーキング');
       const totalKm = Math.round(walks.reduce((s, r) => s + (Number(r.km) || 0), 0) * 10) / 10;
       const totalKcal = Math.round(walks.reduce((s, r) => s + (Number(r.kcal) || 0), 0));
-      const courses = getSettingJson('walking_courses', [{ name: '定番コース', km: 8.6, color: '#38bdf8' }]);
-      const defaultCourse = courses[0] || { name: '定番コース', km: 8.6, color: '#38bdf8' };
+      const courses = getSettingJson('walking_courses', [{ name: 'いつもの', km: 8.6, color: WALK_COLOR_DEFAULT }]);
+      const defaultCourse = courses[0] || { name: 'いつもの', km: 8.6, color: WALK_COLOR_DEFAULT };
+      const quickName = getQuickCourseName(courses);
       const jStat = getJourneyStatus(totalKm);
 
       const calHtml = buildWalkingCalendarHtml(walks, state.walkMonth, state.walkSelectedDate);
@@ -2394,7 +2484,7 @@
 
         <div class="row-gap" style="margin-bottom:12px;">
           <button class="btn btn-emerald" id="btnQuickWalk" style="flex:1.5;">
-            + ${esc(defaultCourse.name)}（${defaultCourse.km}km）
+            <span class="fit-line-inline">${esc(quickName)}（${defaultCourse.km}km）</span>
           </button>
           <button class="btn btn-sky" id="btnAddWalkModal" style="flex:1;">別コース</button>
         </div>
@@ -2402,31 +2492,31 @@
         ${calHtml}
 
         <div class="day-log-box">
-          <div class="muted num" style="font-weight:800;color:var(--text);margin-bottom:7px;">${esc(formatDateJp(state.walkSelectedDate))} の記録</div>
+          <div class="muted num fit-line" style="font-weight:800;color:var(--text);margin-bottom:7px;">${esc(formatDateJp(state.walkSelectedDate))} の記録</div>
           ${selectedDayWalks.length ? selectedDayWalks.map(w => `
             <div class="event-row">
-              <div class="row-gap">
-                <span class="cal-dot" style="background:${esc(w.color || '#38bdf8')};width:10px;height:10px;"></span>
-                <div>
-                  <div style="font-size:14px;font-weight:700;color:var(--text);">${esc(w.place)}</div>
-                  <div class="muted num">${w.km} km / ${w.kcal} kcal${w.memo ? '・' + esc(w.memo) : ''}</div>
+              <div class="row-gap" style="min-width:0;flex:1;overflow:hidden;">
+                <span class="cal-dot" style="background:${getWalkDotColor(w)};width:10px;height:10px;flex-shrink:0;"></span>
+                <div style="min-width:0;flex:1;overflow:hidden;">
+                  <div class="fit-line" style="font-size:14px;font-weight:700;color:var(--text);">${esc(w.place)}</div>
+                  <div class="muted num fit-line">${w.km} km / ${w.kcal} kcal${w.memo ? '・' + esc(w.memo) : ''}</div>
                 </div>
               </div>
-              <button class="btn btn-xs btn-danger" data-del-walk="${esc(w.id)}">削除</button>
+              <button class="btn btn-xs btn-danger" style="flex-shrink:0;" data-del-walk="${esc(w.id)}">削除</button>
             </div>
-          `).join('') : `<div class="muted">この日のウォーキング記録はありません</div>`}
+          `).join('') : `<div class="muted fit-line">この日のウォーキング記録はありません</div>`}
         </div>
 
-        <!-- 累計記録（カレンダー＆選択日記録の下へ移動・詳細ボタン・累計達成率%） -->
+        <!-- 累計記録 -->
         <div class="journey-box">
           <div class="row-between">
-            <div>
+            <div style="min-width:0;flex:1;overflow:hidden;">
               <div class="tiny" style="color:var(--accent-green);font-weight:700;">累計記録</div>
-              <div style="font-size:14px;font-weight:800;margin-top:2px;">
+              <div class="fit-line" style="font-size:14px;font-weight:800;margin-top:2px;">
                 ${jStat.current.icon} ${esc(jStat.current.name)} ${jStat.next ? `→ ${jStat.next.icon} ${esc(jStat.next.name)}` : '到達済'}
               </div>
             </div>
-            <button class="btn btn-xs btn-sky" id="btnOpenJourneyMap">詳細</button>
+            <button class="btn btn-xs btn-sky" style="flex-shrink:0;" id="btnOpenJourneyMap">詳細</button>
           </div>
           <div class="journey-track"><div class="journey-fill" style="width:${jStat.cumPctNum.toFixed(1)}%;"></div></div>
           <div class="row-between tiny num">
@@ -2449,7 +2539,9 @@
           const id = el.dataset.toggleSec;
           state.ui.collapsedHome[id] = !state.ui.collapsedHome[id];
           saveJson(KEYS.UI, state.ui);
-          el.closest('.card').classList.toggle('collapsed', state.ui.collapsedHome[id]);
+          const cardEl = el.closest('.card');
+          cardEl.classList.toggle('collapsed', state.ui.collapsedHome[id]);
+          if (!state.ui.collapsedHome[id]) requestAnimationFrame(() => fitSingleLines(cardEl));
         });
       });
 
@@ -2500,14 +2592,14 @@
           const kcal = calcWalkKcal(defaultCourse.km);
           const { saved } = upsertLocalAndSync('02_ウォーキング', {
             date: state.walkSelectedDate || todayStr(),
-            place: defaultCourse.name,
-            color: defaultCourse.color || '#38bdf8',
+            place: quickName,
+            color: WALK_COLOR_DEFAULT,
             km: Number(defaultCourse.km),
             weight_kg: FIXED_WALK_WEIGHT_KG,
             kcal: kcal,
             memo: ''
           });
-          showSnack(`${defaultCourse.name}（${kcal}kcal）を記録しました`, () => {
+          showSnack(`${quickName}（${kcal}kcal）を記録しました`, () => {
             deleteLocalAndSync('02_ウォーキング', saved.id);
             render();
           });
@@ -2547,7 +2639,7 @@
         <div class="card" style="margin-bottom:12px;">
           <div class="tiny" style="color:var(--accent-green);font-weight:700;">累計歩行距離</div>
           <div class="num" style="font-size:24px;font-weight:800;color:var(--accent-gold-hi);margin:3px 0;">${totalKm.toLocaleString()} km</div>
-          <div class="muted num">${jStat.next ? `次の地点「${esc(jStat.next.name)}」まで あと ${jStat.remainKm.toLocaleString()} km（${jStat.cumPctStr}%）` : '全地点到達済（100%）'}</div>
+          <div class="muted num fit-line">${jStat.next ? `次の地点「${esc(jStat.next.name)}」まで あと ${jStat.remainKm.toLocaleString()} km（${jStat.cumPctStr}%）` : '全地点到達済（100%）'}</div>
         </div>
         <div>
           ${JOURNEY_STOPS.map((stop, idx) => {
@@ -2589,7 +2681,8 @@
       walks.forEach(w => {
         const d = String(w.date).slice(0, 10);
         if (!map[d]) map[d] = [];
-        map[d].push(w.color || '#38bdf8');
+        const col = getWalkDotColor(w);
+        map[d].push(col);
       });
 
       let cells = '';
@@ -2625,47 +2718,118 @@
             ${DOW_JP.map((d, i) => `<div class="cal-dow ${i === 0 ? 'sun' : (i === 6 ? 'sat' : '')}">${d}</div>`).join('')}
             ${cells}
           </div>
+          <div class="cal-legend">
+            <span class="legend-item"><span class="cal-dot" style="background:${WALK_COLOR_DEFAULT};width:8px;height:8px;"></span>いつもの</span>
+            <span class="legend-item"><span class="cal-dot" style="background:${WALK_COLOR_OTHER};width:8px;height:8px;"></span>別コース</span>
+          </div>
         </div>
       `;
     }
 
     function openWalkModal() {
-      const courses = getSettingJson('walking_courses', [{ name: '定番コース', km: 8.6, color: '#38bdf8' }]);
-      const palette = ['#38bdf8', '#34d399', '#a78bfa', '#fbbf24', '#f472b6'];
-      openModal('ウォーキングを記録', `
+      let pickedDate = state.walkSelectedDate || todayStr();
+      let calMonth = pickedDate.slice(0, 7);
+      let calOpen = false;
+
+      // 過去に記録した別コース名を候補として抽出
+      const pastOtherPlaces = Array.from(new Set(
+        getRows('02_ウォーキング')
+          .map(w => String(w.place || '').trim())
+          .filter(p => p && p !== 'いつもの' && p !== '定番コース')
+      ));
+
+      const renderMiniCal = (wrap) => {
+        if (!calOpen) { wrap.style.display = 'none'; wrap.innerHTML = ''; return; }
+        wrap.style.display = 'block';
+        const [y, m] = calMonth.split('-').map(Number);
+        const firstDow = new Date(y, m - 1, 1).getDay();
+        const lastDay = new Date(y, m, 0).getDate();
+        const today = todayStr();
+
+        let cells = '';
+        for (let i = 0; i < firstDow; i++) cells += `<div class="cal-cell empty"></div>`;
+        for (let day = 1; day <= lastDay; day++) {
+          const dStr = `${calMonth}-${String(day).padStart(2, '0')}`;
+          const dow = (firstDow + day - 1) % 7;
+          const cls = [
+            'cal-cell', 'num',
+            dow === 0 ? 'sun' : (dow === 6 ? 'sat' : ''),
+            dStr === today ? 'today' : '',
+            dStr === pickedDate ? 'selected' : ''
+          ].filter(Boolean).join(' ');
+          cells += `<button class="${cls}" data-mcal-date="${dStr}" type="button"><span>${day}</span></button>`;
+        }
+
+        wrap.innerHTML = `
+          <div class="cal-nav">
+            <button type="button" class="btn btn-xs" id="btnMcalPrev">‹</button>
+            <div class="cal-month-label num" style="font-size:14px;">${y}年${m}月</div>
+            <button type="button" class="btn btn-xs btn-sky" id="btnMcalToday">今月</button>
+            <button type="button" class="btn btn-xs" id="btnMcalNext">›</button>
+          </div>
+          <div class="cal-grid">
+            ${DOW_JP.map((d, i) => `<div class="cal-dow ${i === 0 ? 'sun' : (i === 6 ? 'sat' : '')}">${d}</div>`).join('')}
+            ${cells}
+          </div>
+        `;
+
+        wrap.querySelector('#btnMcalPrev').addEventListener('click', () => { SFX.tap(); calMonth = shiftMonth(calMonth, -1); renderMiniCal(wrap); });
+        wrap.querySelector('#btnMcalNext').addEventListener('click', () => { SFX.tap(); calMonth = shiftMonth(calMonth, 1); renderMiniCal(wrap); });
+        wrap.querySelector('#btnMcalToday').addEventListener('click', () => { SFX.tap(); calMonth = todayStr().slice(0, 7); renderMiniCal(wrap); });
+        wrap.querySelectorAll('[data-mcal-date]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            vibrate(8); SFX.tap();
+            pickedDate = btn.dataset.mcalDate;
+            calOpen = false;
+            const lbl = document.getElementById('wkDateDisplay');
+            if (lbl) lbl.textContent = formatDateJp(pickedDate);
+            renderMiniCal(wrap);
+          });
+        });
+      };
+
+      openModal('【記録】ウォーキング/別コース', `
         <div class="field">
           <label class="field-label">日付</label>
-          <input type="date" id="wkDate" value="${esc(state.walkSelectedDate || todayStr())}" />
+          <div class="date-pick-bar" id="wkDateBar">
+            <span class="num fit-line" id="wkDateDisplay" style="font-weight:700;font-size:14.5px;">${esc(formatDateJp(pickedDate))}</span>
+            <button type="button" class="btn btn-xs btn-sky" id="btnWkCalToggle" style="flex-shrink:0;">📅 カレンダー</button>
+          </div>
+          <div class="mini-cal-drawer" id="wkMiniCal" style="display:none;"></div>
         </div>
         <div class="field">
           <label class="field-label">場所・コース名</label>
-          <input type="text" id="wkPlace" list="wkCourseList" placeholder="例：上新庄ルート" value="${esc(courses[0]?.name || '')}" />
-          <datalist id="wkCourseList">${courses.map(c => `<option value="${esc(c.name)}"></option>`).join('')}</datalist>
+          <input type="text" id="wkPlace" list="wkCourseList" placeholder="例：上新庄ルート" value="" />
+          <datalist id="wkCourseList">${pastOtherPlaces.map(p => `<option value="${esc(p)}"></option>`).join('')}</datalist>
         </div>
-        <div class="row-gap">
-          <div class="field" style="flex:1;">
-            <label class="field-label">距離 (km)</label>
-            <input type="number" step="0.1" id="wkKm" value="${courses[0]?.km || 5.0}" />
-          </div>
-          <div class="field" style="flex:1;">
-            <label class="field-label">カラー</label>
-            <select id="wkColor">
-              ${palette.map((c, i) => `<option value="${c}">カラー ${i + 1}</option>`).join('')}
-            </select>
-          </div>
+        <div class="field">
+          <label class="field-label">距離 (km)</label>
+          <input type="number" step="0.1" id="wkKm" value="5.0" />
         </div>
         <div class="field">
           <label class="field-label">メモ（任意）</label>
           <input type="text" id="wkMemo" placeholder="一言メモ" />
         </div>
-        <div class="tiny" style="margin-bottom:10px;">※消費カロリーは過大評価防止のため体重60kg・4.3METs固定で算出します。</div>
         <button class="btn btn-emerald btn-block" id="btnSaveWalk">記録する</button>
       `, (body) => {
+        const calWrap = body.querySelector('#wkMiniCal');
+        const toggleCal = () => {
+          SFX.tap();
+          calOpen = !calOpen;
+          if (calOpen) calMonth = pickedDate.slice(0, 7);
+          renderMiniCal(calWrap);
+        };
+        body.querySelector('#wkDateBar').addEventListener('click', (e) => {
+          if (e.target.closest('button')) return;
+          toggleCal();
+        });
+        body.querySelector('#btnWkCalToggle').addEventListener('click', toggleCal);
+
         body.querySelector('#btnSaveWalk').addEventListener('click', () => {
-          const date = body.querySelector('#wkDate').value || todayStr();
-          const place = body.querySelector('#wkPlace').value.trim() || 'ウォーキング';
+          const date = pickedDate || todayStr();
+          const place = body.querySelector('#wkPlace').value.trim() || '別コース';
           const km = Number(body.querySelector('#wkKm').value) || 0;
-          const color = body.querySelector('#wkColor').value;
+          const color = getWalkDotColor({ place });
           const memo = body.querySelector('#wkMemo').value.trim();
           const kcal = calcWalkKcal(km);
           vibrate(12); SFX.success();
@@ -3322,12 +3486,12 @@
             <div class="rank-card ${sc === 100 ? 'score-100 holo-card' : ''}" style="border-left-color:${sc === 100 ? 'var(--gold)' : catColor};" data-edit-eval="${esc(item.id)}">
               ${sc === 100 ? '<div class="holo-sheen"></div>' : ''}
               ${isScoreSort ? `<div class="rank-num num">${sc === 100 ? crownSvg() + ' ' : ''}${rank}位</div>` : ''}
-              <div style="flex:1;min-width:0;">
-                <div style="font-weight:700;font-size:14.5px;word-break:break-word;">${esc(item.title)}</div>
-                ${charSub ? `<div class="tiny" style="margin-top:2px;">${esc(charSub)}</div>` : ''}
-                ${!isScoreSort && item.completed_at ? `<div class="tiny num" style="margin-top:2px;">${esc(formatDateJp(item.completed_at))}</div>` : ''}
-                ${item.category === 'キャラクター' && item.quote ? `<div style="font-size:13px;color:var(--accent-gold-hi);margin-top:4px;font-weight:700;">「${esc(item.quote)}」</div>` : ''}
-                ${item.memo ? `<div class="muted" style="margin-top:4px;white-space:pre-wrap;word-break:break-word;">${esc(item.memo)}</div>` : ''}
+              <div style="flex:1;min-width:0;overflow:hidden;">
+                <div class="fit-line" style="font-weight:700;font-size:14.5px;">${esc(item.title)}</div>
+                ${charSub ? `<div class="tiny fit-line" style="margin-top:2px;">${esc(charSub)}</div>` : ''}
+                ${!isScoreSort && item.completed_at ? `<div class="tiny num fit-line" style="margin-top:2px;">${esc(formatDateJp(item.completed_at))}</div>` : ''}
+                ${item.category === 'キャラクター' && item.quote ? `<div class="fit-line" style="font-size:13px;color:var(--accent-gold-hi);margin-top:4px;font-weight:700;">「${esc(item.quote)}」</div>` : ''}
+                ${item.memo ? `<div class="muted eval-memo" style="margin-top:4px;white-space:pre-wrap;word-break:break-word;">${esc(item.memo)}</div>` : ''}
               </div>
               <div class="rank-score num">${sc}</div>
             </div>
@@ -3371,8 +3535,8 @@
                   <span class="tag">${esc(item.category)}</span>
                   <span class="tiny num">最終更新から ${elapsed}日経過</span>
                 </div>
-                <div style="font-weight:700;font-size:15px;cursor:pointer;" data-edit-eval="${esc(item.id)}">${esc(item.title)}</div>
-                ${item.memo ? `<div class="muted" style="margin-top:5px;">${esc(item.memo)}</div>` : ''}
+                <div class="fit-line" style="font-weight:700;font-size:15px;cursor:pointer;" data-edit-eval="${esc(item.id)}">${esc(item.title)}</div>
+                ${item.memo ? `<div class="muted eval-memo" style="margin-top:5px;white-space:pre-wrap;word-break:break-word;">${esc(item.memo)}</div>` : ''}
                 <div class="row-between" style="margin-top:11px;">
                   <button class="btn btn-sm" data-edit-eval="${esc(item.id)}">編集</button>
                   <button class="btn btn-primary btn-sm" data-complete-eval="${esc(item.id)}">完了して評価へ →</button>
@@ -3446,9 +3610,9 @@
               const ties = items.filter(x => Math.round(Number(x.score) || 0) === topScore);
               return `
                 <div class="event-row">
-                  <div style="min-width:0;">
+                  <div style="min-width:0;flex:1;overflow:hidden;">
                     <div class="tiny">${esc(cat)}</div>
-                    <div style="font-weight:700;margin-top:2px;">${esc(top.title)}${ties.length > 1 ? ` <span class="tiny">ほか${ties.length - 1}件</span>` : ''}</div>
+                    <div class="fit-line" style="font-weight:700;margin-top:2px;">${esc(top.title)}${ties.length > 1 ? ` ほか${ties.length - 1}件` : ''}</div>
                   </div>
                   <span class="tag num ${topScore === 100 ? 'tag-gold' : ''}">${topScore}点</span>
                 </div>
@@ -3784,8 +3948,8 @@
         ${rows.length ? rows.map(q => `
           <div class="card holo-card" style="border-left:4px solid var(--accent-gold-hi);">
             <div class="holo-sheen"></div>
-            <div class="quote-text">「${esc(q.quote)}」</div>
-            ${q.source ? `<div class="quote-src">— ${esc(q.source)}</div>` : ''}
+            <div class="quote-text fit-line">「${esc(q.quote)}」</div>
+            ${q.source ? `<div class="quote-src fit-line">— ${esc(q.source)}</div>` : ''}
             ${q.explanation ? `<div class="quote-exp">${esc(q.explanation)}</div>` : ''}
             <div class="row-between" style="margin-top:11px;padding-top:9px;border-top:1px solid var(--border);">
               <span class="tiny" style="color:#e2e8f0;">${q.explanation ? '解説あり（ホームでタップ展開）' : '解説なし'}</span>
@@ -3873,12 +4037,12 @@
             return `
               <div class="tower-floor ${cleared ? 'cleared' : (isActive ? 'active' : '')}">
                 <div class="row-between">
-                  <div>
-                    <div class="row-gap" style="gap:6px;">
-                      <span class="tag ${cleared ? 'tag-gold' : (isActive ? 'tag-blue' : '')}" style="padding:1px 7px;font-size:10.5px;">${esc(f.floor)}</span>
-                      <span style="font-weight:800;font-size:13.5px;color:${cleared ? 'var(--accent-gold-hi)' : 'var(--text)'};">${esc(f.name)}</span>
+                  <div style="min-width:0;flex:1;overflow:hidden;">
+                    <div class="row-gap" style="gap:6px;flex-wrap:nowrap;">
+                      <span class="tag ${cleared ? 'tag-gold' : (isActive ? 'tag-blue' : '')}" style="padding:1px 7px;font-size:10.5px;flex-shrink:0;">${esc(f.floor)}</span>
+                      <span class="fit-line" style="font-weight:800;font-size:13.5px;color:${cleared ? 'var(--accent-gold-hi)' : 'var(--text)'};">${esc(f.name)}</span>
                     </div>
-                    <div class="tiny" style="margin-top:3px;">BOSS: ${esc(f.boss)}（必要 ${formatYen(f.monthly)}/月）</div>
+                    <div class="tiny fit-line" style="margin-top:3px;">BOSS: ${esc(f.boss)}（必要 ${formatYen(f.monthly)}/月）</div>
                   </div>
                   <span class="tag num ${cleared ? 'tag-green' : ''}">${cleared ? '撃破 ✓' : `${pct}%`}</span>
                 </div>
@@ -3924,9 +4088,9 @@
           </div>
           ${assets.length ? assets.map(a => `
             <div class="event-row">
-              <div style="min-width:0;cursor:pointer;" data-edit-asset="${esc(a.id)}">
-                <div style="font-weight:700;font-size:14px;">${esc(a.name)}</div>
-                <div class="tiny num">積立 ${formatYen(a.monthly_amount)}/月${a.memo ? '・' + esc(a.memo) : ''}</div>
+              <div style="min-width:0;flex:1;overflow:hidden;cursor:pointer;" data-edit-asset="${esc(a.id)}">
+                <div class="fit-line" style="font-weight:700;font-size:14px;">${esc(a.name)}</div>
+                <div class="tiny num fit-line">積立 ${formatYen(a.monthly_amount)}/月${a.memo ? '・' + esc(a.memo) : ''}</div>
               </div>
               <div style="text-align:right;" class="num">
                 <div style="font-weight:800;font-size:14px;">${formatYen(a.valuation)}</div>
@@ -4299,23 +4463,23 @@
         <div class="card">
           <div class="card-title" style="margin-bottom:10px;">HD-2D演出・表示・操作設定</div>
           <div class="event-row">
-            <div><div style="font-weight:700;">完全ブラック（AMOLED）モード</div><div class="tiny">純黒 #000000 優先（粒子・背景光彩を自動OFF）</div></div>
+            <div style="min-width:0;flex:1;overflow:hidden;"><div class="fit-line" style="font-weight:700;">完全ブラック（AMOLED）モード</div><div class="tiny fit-line">純黒 #000000 優先（粒子・背景光彩を自動OFF）</div></div>
             <label class="switch"><input type="checkbox" id="swAmoled" ${state.ui.amoled ? 'checked' : ''} /><span class="slider"></span></label>
           </div>
           <div class="event-row">
-            <div><div style="font-weight:700;">HD-2D 光の粒子エフェクト</div><div class="tiny">黄金の浮遊粒子で奥行きを演出</div></div>
+            <div style="min-width:0;flex:1;overflow:hidden;"><div class="fit-line" style="font-weight:700;">HD-2D 光の粒子エフェクト</div><div class="tiny fit-line">黄金の浮遊粒子で奥行きを演出</div></div>
             <label class="switch"><input type="checkbox" id="swDust" ${state.ui.dust ? 'checked' : ''} /><span class="slider"></span></label>
           </div>
           <div class="event-row">
-            <div><div style="font-weight:700;">手触り効果音（SE）</div><div class="tiny">決定音・古書めくり・100点ファンファーレ</div></div>
+            <div style="min-width:0;flex:1;overflow:hidden;"><div class="fit-line" style="font-weight:700;">手触り効果音（SE）</div><div class="tiny fit-line">決定音・古書めくり・100点ファンファーレ</div></div>
             <label class="switch"><input type="checkbox" id="swSfx" ${state.ui.sfx ? 'checked' : ''} /><span class="slider"></span></label>
           </div>
           <div class="event-row">
-            <div><div style="font-weight:700;">3Dホログラム・レアカード</div><div class="tiny">スマホの傾きで100点＆格言カードが光沢反射</div></div>
+            <div style="min-width:0;flex:1;overflow:hidden;"><div class="fit-line" style="font-weight:700;">3Dホログラム・レアカード</div><div class="tiny fit-line">スマホの傾きで100点＆格言カードが光沢反射</div></div>
             <label class="switch"><input type="checkbox" id="swHolo" ${state.ui.holo ? 'checked' : ''} /><span class="slider"></span></label>
           </div>
           <div class="event-row">
-            <div><div style="font-weight:700;">画面スリープ防止（学習中）</div><div class="tiny">学習タブ表示中の自動消灯を防止</div></div>
+            <div style="min-width:0;flex:1;overflow:hidden;"><div class="fit-line" style="font-weight:700;">画面スリープ防止（学習中）</div><div class="tiny fit-line">学習タブ表示中の自動消灯を防止</div></div>
             <label class="switch"><input type="checkbox" id="swWake" ${state.ui.wakeLock ? 'checked' : ''} /><span class="slider"></span></label>
           </div>
         </div>
@@ -4324,7 +4488,7 @@
           <div class="card-title" style="margin-bottom:10px;">ホーム画面セクション表示 ON/OFF</div>
           ${HOME_SECTIONS.map(sec => `
             <div class="event-row">
-              <span style="font-weight:600;">${esc(sec.label)}</span>
+              <span class="fit-line" style="font-weight:600;flex:1;min-width:0;">${esc(sec.label)}</span>
               <label class="switch">
                 <input type="checkbox" data-hsec-sw="${sec.id}" ${!hidden[sec.id] ? 'checked' : ''} />
                 <span class="slider"></span>
@@ -4336,17 +4500,17 @@
         <div class="card">
           <div class="card-title" style="margin-bottom:10px;">基本パラメータ（01_設定シートと同期）</div>
           <div class="field">
-            <label class="field-label">誕生日（ひな日記 月齢＆【記録】歳月計算）</label>
+            <label class="field-label fit-line">誕生日（ひな日記 月齢＆【記録】歳月計算）</label>
             <input type="date" id="setBirth" value="${esc(getSetting('hina_birthday', '2025-07-30'))}" />
           </div>
           <div class="field">
-            <label class="field-label">定番コース名 / 距離 (km)</label>
+            <label class="field-label fit-line">いつものコース名 / 距離 (km)</label>
             <div class="row-gap">
-              <input type="text" id="setCourseName" value="${esc(courses[0]?.name || '定番コース')}" style="flex:2;" />
+              <input type="text" id="setCourseName" value="${esc(getQuickCourseName(courses))}" style="flex:2;" />
               <input type="number" step="0.1" id="setCourseKm" value="${esc(courses[0]?.km || 8.6)}" style="flex:1;" />
             </div>
           </div>
-          <div class="tiny" style="margin-bottom:10px;">※消費カロリー計算は過大評価防止のため体重60kg固定・早歩き4.3 METs固定です。</div>
+          <div class="tiny fit-line" style="margin-bottom:10px;">※消費カロリーは体重60kg・早歩き4.3 METs固定で算出します。</div>
           <button class="btn btn-sky btn-block" id="btnSaveSheetSettings">設定シートへ保存</button>
         </div>
 
@@ -4359,35 +4523,35 @@
               <input type="file" id="inImportJson" accept=".json" style="display:none;" />
             </label>
           </div>
-          <div class="tiny" style="margin-top:9px;">※毎週日曜午前3〜4時、Googleドライブ「川村伝説_自動バックアップ」へスプレッドシート5世代＋JSON＋最新アプリ本体＋復元手順書を完全自動保存しています。</div>
+          <div class="tiny fit-line" style="margin-top:9px;">※毎週日曜3〜4時にDrive「川村伝説_自動バックアップ」へ自動保存中</div>
         </div>
 
         <div class="card" style="border-color:rgba(251,191,36,0.45);">
-          <div class="card-title" style="margin-bottom:10px;color:var(--accent-gold-hi);">【手順】復元方法（引っ越し・緊急復旧）</div>
+          <div class="card-title fit-line" style="margin-bottom:10px;color:var(--accent-gold-hi);">【手順】復元方法（引っ越し・緊急復旧）</div>
 
           <div class="guide-step">
-            <div style="font-weight:800;color:var(--accent-sky);margin-bottom:4px;">① 最速30秒引っ越し：Cloudflare Pages（無料・推奨）</div>
-            1. Googleドライブ「<strong>川村伝説_自動バックアップ</strong>」内のフォルダ <code>01_最新アプリ本体_そのままアップロード用</code> をPCへDL。<br/>
-            2. <strong>Cloudflare</strong>（dash.cloudflare.com）にログイン →「Workers &amp; Pages」→「作成」→「Pages」→「アセットをアップロード」。<br/>
-            3. DLしたフォルダをドラッグ＆ドロップ → 発行された新URLをスマホで開きホーム画面へ追加。<br/>
-            4. 新アプリの【各種設定】で既存の <strong>GAS URL</strong> と <strong>秘密トークン（01_設定 B2）</strong> を入力して同期すれば全データ即復活！
+            <div class="fit-line" style="font-weight:800;color:var(--accent-sky);margin-bottom:4px;">① 最速30秒引っ越し：Cloudflare Pages（無料・推奨）</div>
+            <div class="guide-line fit-line">1. Drive「川村伝説_自動バックアップ」の「01_最新アプリ本体_そのままアップロード用」をPCへDL</div>
+            <div class="guide-line fit-line">2. Cloudflare（dash.cloudflare.com）＞ Workers &amp; Pages ＞ 作成 ＞ Pages ＞ アセットをアップロード</div>
+            <div class="guide-line fit-line">3. DLしたフォルダをドラッグ＆ドロップ → 発行された新URLをスマホで開きホーム画面へ追加</div>
+            <div class="guide-line fit-line">4. 【各種設定】へ既存のGAS URLと秘密トークン（01_設定 B2）を入力し同期で全データ即復活</div>
           </div>
 
           <div class="guide-step">
-            <div style="font-weight:800;color:var(--accent-green);margin-bottom:4px;">② 第2候補：別アカウントの GitHub Pages（無料）</div>
-            1. 新規Publicリポジトリを作成し、上記フォルダ内のファイル一式（＋アイコン画像）をルートへ配置。<br/>
-            2. Settings ＞ Pages ＞ Branch: main / (root) を保存して新URLを発行。<br/>
-            3. 【各種設定】で GAS URL と 秘密トークンを再入力して同期。
+            <div class="fit-line" style="font-weight:800;color:var(--accent-green);margin-bottom:4px;">② 第2候補：別アカウントの GitHub Pages（無料）</div>
+            <div class="guide-line fit-line">1. 新規Publicリポジトリを作成し、上記フォルダ内のファイル一式（＋アイコン画像）をルート配置</div>
+            <div class="guide-line fit-line">2. Settings ＞ Pages ＞ Branch: main / (root) を保存して新URLを発行</div>
+            <div class="guide-line fit-line">3. 【各種設定】でGAS URLと秘密トークンを再入力して同期</div>
           </div>
 
           <div class="guide-step">
-            <div style="font-weight:800;color:var(--accent-amber);margin-bottom:4px;">③ サイトも元チャットも消えた時（新Geminiへ引き継ぐ）</div>
-            Googleドライブの <code>00_復元手順_まずこれを読む.txt</code>（または下の保存テキスト）を新しいGeminiチャットへ貼るだけで、誰でもゼロから復旧ガイドを受けられます。
+            <div class="fit-line" style="font-weight:800;color:var(--accent-amber);margin-bottom:4px;">③ サイトも元チャットも消えた時（新Geminiへ引き継ぐ）</div>
+            <div class="guide-line fit-line">Driveの「00_復元手順_まずこれを読む.txt」か下の保存テキストを新Geminiへ貼ればゼロから復旧可能</div>
           </div>
 
           <div class="row-gap" style="margin-top:10px;">
-            <button class="btn btn-amber btn-sm" id="btnCopyRecoveryPrompt" style="flex:1;">📋 復元プロンプトをコピー</button>
-            <button class="btn btn-sky btn-sm" id="btnDownloadRecoveryTxt" style="flex:1;">⬇ 手順書(.txt)保存</button>
+            <button class="btn btn-amber btn-sm" id="btnCopyRecoveryPrompt" style="flex:1;"><span class="fit-line-inline">📋 復元プロンプトをコピー</span></button>
+            <button class="btn btn-sky btn-sm" id="btnDownloadRecoveryTxt" style="flex:1;"><span class="fit-line-inline">⬇ 手順書(.txt)保存</span></button>
           </div>
         </div>
       `;
@@ -4429,7 +4593,7 @@
         vibrate(10); SFX.success();
         const nextCourses = [...courses];
         nextCourses[0] = {
-          name: main.querySelector('#setCourseName').value.trim() || '定番コース',
+          name: main.querySelector('#setCourseName').value.trim() || 'いつもの',
           km: Number(main.querySelector('#setCourseKm').value) || 8.6,
           color: courses[0]?.color || '#38bdf8'
         };
@@ -4512,15 +4676,16 @@
     // =========================================================================
     function openCommandPalette() {
       SFX.tap();
-      const courses = getSettingJson('walking_courses', [{ name: '定番コース', km: 8.6, color: '#38bdf8' }]);
-      const defC = courses[0] || { name: '定番コース', km: 8.6, color: '#38bdf8' };
+      const courses = getSettingJson('walking_courses', [{ name: 'いつもの', km: 8.6, color: WALK_COLOR_DEFAULT }]);
+      const defC = courses[0] || { name: 'いつもの', km: 8.6, color: WALK_COLOR_DEFAULT };
+      const qName = getQuickCourseName(courses);
 
       const commands = [
-        { kw: 'walk 定番 ウォーキング 歩く', label: `🏃 ${defC.name}（${defC.km}km）を今すぐ記録`, run: () => {
+        { kw: 'walk いつもの 定番 ウォーキング 歩く', label: `🏃 ${qName}（${defC.km}km）を今すぐ記録`, run: () => {
           closeModal(); vibrate(12); SFX.success();
           const kcal = calcWalkKcal(defC.km);
-          upsertLocalAndSync('02_ウォーキング', { date: todayStr(), place: defC.name, color: defC.color || '#38bdf8', km: Number(defC.km), weight_kg: FIXED_WALK_WEIGHT_KG, kcal, memo: '' });
-          showSnack(`${defC.name}（${kcal}kcal）を記録しました`);
+          upsertLocalAndSync('02_ウォーキング', { date: todayStr(), place: qName, color: WALK_COLOR_DEFAULT, km: Number(defC.km), weight_kg: FIXED_WALK_WEIGHT_KG, kcal, memo: '' });
+          showSnack(`${qName}（${kcal}kcal）を記録しました`);
           render();
         }},
         { kw: 'sync 同期 更新', label: '🔄 最新データと同期する', run: () => { closeModal(); syncFromServer(false); } },
@@ -4699,6 +4864,7 @@
         else if (state.drawerView === 'sim') renderSimView(main);
         else if (state.drawerView === 'life') renderLifeView(main);
         else if (state.drawerView === 'settings') renderSettingsView(main);
+        requestAnimationFrame(() => fitSingleLines(main));
         return;
       }
 
@@ -4707,6 +4873,10 @@
       else if (state.tab === 'study') renderStudy(main);
       else if (state.tab === 'eval') renderEval(main);
       else if (state.tab === 'memo') renderMemo(main);
+
+      if (state.tab !== 'hina' && state.tab !== 'study' && state.tab !== 'memo') {
+        requestAnimationFrame(() => fitSingleLines(main));
+      }
     }
 
     handleLaunchParams();
