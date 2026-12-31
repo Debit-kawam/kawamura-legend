@@ -1082,12 +1082,138 @@
       border: 1px solid var(--border-strong);
       background: rgba(8, 10, 16, 0.88);
     }
+
+    /* v2.3.0 背景＆前景ドット絵キャンバス（PCでも中央480px枠内のみ） */
+    #bgPixelStage, #fgPixelStage {
+      position: fixed;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 480px;
+      height: 100dvh;
+      pointer-events: none;
+      display: none;
+      image-rendering: pixelated;
+    }
+    #bgPixelStage { z-index: 1; }
+    #fgPixelStage { z-index: 25; }
+    body.pixel-bg-on:not(.amoled):not(.study-focus) #bgPixelStage,
+    body.pixel-bg-on:not(.amoled):not(.study-focus) #fgPixelStage { display: block; }
+
+    /* 視認性重視・やや濃いめすりガラス透過（回答①-1 A） */
+    body.pixel-bg-on:not(.amoled):not(.study-focus) .app-shell {
+      background: transparent;
+    }
+    body.pixel-bg-on:not(.amoled):not(.study-focus) .app-header {
+      background: linear-gradient(180deg, rgba(14, 18, 28, 0.88), rgba(10, 13, 21, 0.84));
+    }
+    body.pixel-bg-on:not(.amoled):not(.study-focus) .bottom-nav {
+      background: linear-gradient(180deg, rgba(12, 16, 26, 0.90), rgba(8, 10, 16, 0.94));
+    }
+    body.pixel-bg-on:not(.amoled):not(.study-focus) .card,
+    body.pixel-bg-on:not(.amoled):not(.study-focus) .memo-card,
+    body.pixel-bg-on:not(.amoled):not(.study-focus) .rank-card:not(.score-100),
+    body.pixel-bg-on:not(.amoled):not(.study-focus) .accordion-item {
+      background: linear-gradient(165deg, rgba(18, 24, 38, 0.80) 0%, rgba(12, 17, 28, 0.84) 60%, rgba(10, 14, 23, 0.87) 100%);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+    }
+    body.pixel-bg-on:not(.amoled):not(.study-focus) .rank-card.score-100 {
+      background: linear-gradient(135deg, rgba(229, 193, 88, 0.24), rgba(18, 23, 36, 0.82) 60%);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+    }
+    body.pixel-bg-on:not(.amoled):not(.study-focus) .page-banner {
+      background: linear-gradient(95deg, rgba(96, 165, 250, 0.18), rgba(14, 19, 30, 0.82) 85%);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
+    }
+
+    /* 背景シアターモード（余白ダブルタップでUI退避＋隅に現在シーン名＆ハイチーズボタン） */
+    .app-header, .app-main, .bottom-nav { transition: opacity 0.32s ease; }
+    body.theater-mode .app-header,
+    body.theater-mode .app-main,
+    body.theater-mode .bottom-nav {
+      opacity: 0;
+      pointer-events: none;
+    }
+    .theater-hud {
+      position: fixed;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 480px;
+      height: 100dvh;
+      z-index: 50;
+      pointer-events: none;
+      display: none;
+    }
+    body.theater-mode .theater-hud { display: block; }
+    .theater-scene-badge {
+      position: absolute;
+      top: calc(14px + env(safe-area-inset-top, 0px));
+      left: 14px;
+      max-width: calc(100% - 28px);
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(10, 14, 24, 0.78);
+      border: 1px solid var(--brass-bright);
+      color: #fef3c7;
+      font-size: 12px;
+      font-weight: 800;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.45);
+    }
+    .theater-controls {
+      position: absolute;
+      right: 14px;
+      bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+      display: flex;
+      gap: 8px;
+      pointer-events: auto;
+    }
+
+    /* ドット絵図鑑タイル */
+    .gal-tile {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 6px 3px 5px;
+      border-radius: 9px;
+      border: 1px solid rgba(212, 175, 95, 0.22);
+      background: rgba(14, 19, 31, 0.9);
+      color: var(--text);
+      cursor: pointer;
+    }
+    .gal-tile:active { background: var(--surface-3); border-color: var(--brass-bright); }
+    .mini-pixel-strip {
+      width: 100%;
+      height: 68px;
+      display: block;
+      border-radius: 10px;
+      border: 1px solid rgba(212, 175, 95, 0.28);
+      background: #0b101e;
+      image-rendering: pixelated;
+    }
   </style>
 </head>
 <body>
   <canvas id="hd2dDustCanvas" aria-hidden="true"></canvas>
 
   <div class="app-shell">
+    <canvas id="bgPixelStage" aria-hidden="true"></canvas>
+    <canvas id="fgPixelStage" aria-hidden="true"></canvas>
+    <div class="theater-hud" id="theaterHud">
+      <div class="theater-scene-badge fit-line-inline" id="theaterSceneBadge"></div>
+      <div class="theater-controls">
+        <button type="button" class="btn btn-xs btn-amber" id="btnTheaterPhoto">📸 ハイチーズ</button>
+        <button type="button" class="btn btn-xs btn-ghost" id="btnTheaterExit">✕ 戻る</button>
+      </div>
+    </div>
     <header class="app-header">
       <div class="row-gap" style="min-width:0;">
         <button class="icon-btn" id="btnMenu" aria-label="メニュー">
@@ -1159,7 +1285,7 @@
     // =========================================================================
     // 1. 定数・ストレージキー・グローバル状態
     // =========================================================================
-    const APP_VERSION = '2.2.1';
+    const APP_VERSION = '2.3.0';
     const WALK_COLOR_DEFAULT = '#38bdf8';
     const WALK_COLOR_OTHER = '#fbbf24';
     const FIXED_WALK_WEIGHT_KG = 60; // 60-70kgの下限値固定（消費カロリー過大評価防止）
@@ -1254,6 +1380,7 @@
       queue: loadJson(KEYS.QUEUE, []),
       ui: loadJson(KEYS.UI, {
         amoled: false,
+        pixelBg: true,
         dust: true,
         sfx: true,
         holo: true,
@@ -1790,6 +1917,1675 @@
       else body.classList.add('amb-night');
     }
 
+
+    // =========================================================================
+    // 4B. HD-2D 4キャラ(49枚) 背景アニメーション＆全機能連動エンジン (PixelWorld v2.3.0)
+    // =========================================================================
+    const SPRITE_SHEET_DATA_URI = "data:image/png;base64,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";
+
+    const CHAR_DEFS = [
+      { id: 0, key: 'kawamura', name: '川村', row: 0, poses: 9 },
+      { id: 1, key: 'chisato',  name: '知里', row: 1, poses: 9 },
+      { id: 2, key: 'hina',     name: '陽菜', row: 2, poses: 9 },
+      { id: 3, key: 'una',      name: 'うな', row: 3, poses: 10 }
+    ];
+    const POSE_NAMES = ['正面', '歩き', '後面', '横立ち', '喜', '怒', '哀', '楽', '睡眠', '香箱座り'];
+    const POSE = { FRONT: 0, WALK: 1, BACK: 2, SIDE: 3, HAPPY: 4, ANGRY: 5, SAD: 6, FUN: 7, SLEEP: 8, LOAF: 9 };
+    const EMOTE_NAMES = ['音符', 'ハート', 'びっくり', 'はてな', '怒り', '涙', '汗', 'キラキラ', '三点リーダー', 'ぐるぐる', '睡眠', 'ひらめき'];
+    const EMOTE = { NOTE: 0, HEART: 1, EXCLAM: 2, QUESTION: 3, ANGER: 4, TEAR: 5, SWEAT: 6, SPARKLE: 7, DOTS: 8, DIZZY: 9, SLEEP: 10, BULB: 11 };
+
+    // 10種ジオラマ × 10種行動 = 100シーンバリエーション
+    const DIORAMAS = [
+      { id: 'living',   name: 'リビング',         skyTop: '#0d1426', skyBot: '#182238', floorA: '#201b24', floorB: '#1a161e', rim: '#fde68a', lx: 0.28, ly: 0.25 },
+      { id: 'washitsu', name: '和室',             skyTop: '#13161e', skyBot: '#1d222d', floorA: '#222b23', floorB: '#1c241d', rim: '#fcd34d', lx: 0.72, ly: 0.28 },
+      { id: 'garden',   name: '夜の庭',           skyTop: '#070e22', skyBot: '#11213e', floorA: '#132a22', floorB: '#0f231c', rim: '#a7f3d0', lx: 0.80, ly: 0.16 },
+      { id: 'campfire', name: '焚き火キャンプ',   skyTop: '#080b18', skyBot: '#181420', floorA: '#1a1b22', floorB: '#15161c', rim: '#fb923c', lx: 0.50, ly: 0.62 },
+      { id: 'starry',   name: '満天の星空',       skyTop: '#040715', skyBot: '#0f1734', floorA: '#11182c', floorB: '#0d1324', rim: '#bae6fd', lx: 0.50, ly: 0.14 },
+      { id: 'sakura',   name: '桜並木',           skyTop: '#150f22', skyBot: '#291a30', floorA: '#221b26', floorB: '#1b161f', rim: '#fbcfe8', lx: 0.75, ly: 0.18 },
+      { id: 'rain',     name: '雨の窓辺',         skyTop: '#08111e', skyBot: '#122236', floorA: '#181d28', floorB: '#131822', rim: '#7dd3fc', lx: 0.24, ly: 0.22 },
+      { id: 'beach',    name: '夕暮れの海辺',     skyTop: '#1d1228', skyBot: '#422229', floorA: '#2c2420', floorB: '#251e1b', rim: '#fdba74', lx: 0.50, ly: 0.36 },
+      { id: 'snow',     name: '雪の夜',           skyTop: '#091224', skyBot: '#162540', floorA: '#202b3d', floorB: '#1a2434', rim: '#e0f2fe', lx: 0.30, ly: 0.15 },
+      { id: 'stadium',  name: 'ビッグスワン遠景', skyTop: '#080e20', skyBot: '#291815', floorA: '#142c22', floorB: '#10241c', rim: '#fb923c', lx: 0.50, ly: 0.24 }
+    ];
+    const BEHAVIORS = [
+      { id: 'stroll',  name: '自由散歩' },
+      { id: 'tag',     name: '本気鬼ごっこ' },
+      { id: 'hide',    name: '立体的かくれんぼ' },
+      { id: 'game',    name: 'テレビゲーム大会' },
+      { id: 'sleep',   name: '家族川の字おやすみ' },
+      { id: 'skit',    name: '無声ミニコント' },
+      { id: 'view4',   name: '四季の後ろ姿鑑賞' },
+      { id: 'zoomies', name: 'うな夜の運動会' },
+      { id: 'rail',    name: 'カード真鍮枠探検' },
+      { id: 'tea',     name: 'のんびりお茶会' }
+    ];
+
+    const PixelWorld = (() => {
+      const sheetImg = new Image();
+      let sheetReady = false;
+      const rimCache = new Map();
+
+      sheetImg.onload = () => {
+        sheetReady = true;
+        renderMiniCanvases();
+      };
+      sheetImg.src = SPRITE_SHEET_DATA_URI;
+
+      // 1px逆光リムライト用ミニオフスクリーン生成＆キャッシュ
+      function getRimSprite(charIdx, poseIdx, flip, rimColor) {
+        const key = `${charIdx}_${poseIdx}_${flip ? 1 : 0}_${rimColor}`;
+        if (rimCache.has(key)) return rimCache.get(key);
+        const c = document.createElement('canvas');
+        c.width = 18;
+        c.height = 22;
+        const g = c.getContext('2d');
+        g.imageSmoothingEnabled = false;
+        const sx = poseIdx * 16;
+        const sy = charIdx * 20;
+
+        // 1px 4方向へシルエットを描いてから色を塗る
+        const drawAt = (ox, oy) => {
+          g.save();
+          if (flip) {
+            g.translate(18, 0);
+            g.scale(-1, 1);
+            g.drawImage(sheetImg, sx, sy, 16, 20, 1 - ox, 1 + oy, 16, 20);
+          } else {
+            g.drawImage(sheetImg, sx, sy, 16, 20, 1 + ox, 1 + oy, 16, 20);
+          }
+          g.restore();
+        };
+        drawAt(-1, 0); drawAt(1, 0); drawAt(0, -1); drawAt(0, 1);
+        g.globalCompositeOperation = 'source-in';
+        g.fillStyle = rimColor;
+        g.fillRect(0, 0, 18, 22);
+        if (rimCache.size > 260) rimCache.clear();
+        rimCache.set(key, c);
+        return c;
+      }
+
+      // 共通スプライト描画（任意のCanvasから利用可能・整数倍率・ドットにじみゼロ）
+      function drawChar(ctx, charIdx, poseIdx, cx, bottomY, scale = 3, flip = false, rimColor = null, shadowDirX = 0, alpha = 1) {
+        if (!sheetReady) return;
+        const def = CHAR_DEFS[charIdx] || CHAR_DEFS[0];
+        const safePose = Math.max(0, Math.min(def.poses - 1, poseIdx));
+        const sx = safePose * 16;
+        const sy = def.row * 20;
+        const dw = 16 * scale;
+        const dh = 20 * scale;
+        const dx = Math.round(cx - dw / 2);
+        const dy = Math.round(bottomY - dh);
+
+        ctx.save();
+        ctx.imageSmoothingEnabled = false;
+        ctx.globalAlpha = alpha;
+
+        // HD-2D 伸縮環境影（光源反対側へ微細に伸びる）
+        if (safePose !== POSE.SLEEP) {
+          const shW = Math.round(dw * 0.56);
+          const shH = Math.max(4, Math.round(scale * 2.2));
+          const shOff = Math.round(shadowDirX * scale * 2.2);
+          ctx.fillStyle = 'rgba(0, 0, 0, 0.44)';
+          ctx.beginPath();
+          ctx.ellipse(Math.round(cx + shOff), Math.round(bottomY - scale * 0.6), shW / 2, shH / 2, 0, 0, Math.PI * 2);
+          ctx.fill();
+        }
+
+        // HD-2D 1px逆光リムライト（黒衣装でも背景でくっきり浮かび上がる）
+        if (rimColor) {
+          const rimCv = getRimSprite(def.row, safePose, flip, rimColor);
+          ctx.save();
+          ctx.globalAlpha = alpha * 0.62;
+          ctx.drawImage(rimCv, 0, 0, 18, 22, dx - scale, dy - scale, 18 * scale, 22 * scale);
+          ctx.restore();
+        }
+
+        // 本体描画（右向き素材を左向き時に反転）
+        if (flip) {
+          ctx.translate(dx + dw, dy);
+          ctx.scale(-1, 1);
+          ctx.drawImage(sheetImg, sx, sy, 16, 20, 0, 0, dw, dh);
+        } else {
+          ctx.drawImage(sheetImg, sx, sy, 16, 20, dx, dy, dw, dh);
+        }
+        ctx.restore();
+      }
+
+      function drawEmote(ctx, emoteIdx, cx, topY, scale = 2, alpha = 1) {
+        if (!sheetReady || emoteIdx == null || emoteIdx < 0 || emoteIdx > 11) return;
+        const r = emoteIdx < 10 ? 4 : 5;
+        const c = emoteIdx < 10 ? emoteIdx : (emoteIdx - 10);
+        const sx = c * 16;
+        const sy = r * 20;
+        const size = 10 * scale;
+        ctx.save();
+        ctx.imageSmoothingEnabled = false;
+        ctx.globalAlpha = alpha;
+        ctx.drawImage(sheetImg, sx, sy, 10, 10, Math.round(cx - size / 2), Math.round(topY - size), size, size);
+        ctx.restore();
+      }
+
+      // 内部ワールド状態
+      let rafId = null;
+      let lastFrameTime = 0;
+      let frameTick = 0;
+      let W = 480, H = 800;
+      const SCALE = 3; // 回答③-1 A：48x60px
+
+      let curDioramaIdx = 0;
+      let nextDioramaIdx = 0;
+      let curBehaviorIdx = 0;
+      let nextBehaviorIdx = 0;
+      let scenePhase = 'play'; // 'play' | 'exit' | 'fade' | 'enter'
+      let phaseTimer = 0;
+      let fadeAlpha = 0;
+      let skitStep = 0;
+      let tagCooldown = 0;
+      let specialEvent = null; // { type, timer, payload }
+      let photoFreeze = false;
+      let lastCalAlertKey = '';
+
+      let cardRails = []; // カード真鍮枠の上端座標キャッシュ
+      let railScanTick = 0;
+      const ripples = [];   // タップ波紋
+      const dustPuffs = []; // 足元砂埃
+      const confetti = [];  // 紙吹雪（誕生日・100点・お祝い）
+      const envParticles = []; // 四季＆天候粒子（桜・雨・雪・ホタル・花火）
+
+      const actors = CHAR_DEFS.map((d, i) => ({
+        id: d.id,
+        name: d.name,
+        x: 90 + i * 95,
+        y: 520 + (i % 2) * 32,
+        tx: 90 + i * 95,
+        ty: 520 + (i % 2) * 32,
+        vx: 0,
+        vy: 0,
+        dir: 'front', // 'front' | 'back' | 'left' | 'right'
+        pose: POSE.FRONT,
+        overridePose: null,
+        overrideTimer: 0,
+        emote: -1,
+        emoteTimer: 0,
+        layer: 'bg', // 'bg' | 'fg'
+        onRail: null,
+        walkPhase: i * 1.4,
+        isIt: i === 3,
+        tapStreak: 0,
+        lastTapMs: 0,
+        chainCooldown: 0
+      }));
+
+      function getCurrentSeason() {
+        const m = new Date().getMonth() + 1;
+        if (m >= 3 && m <= 5) return 'spring';
+        if (m >= 6 && m <= 8) return 'summer';
+        if (m >= 9 && m <= 11) return 'autumn';
+        return 'winter';
+      }
+
+      function checkSpecialDate() {
+        const d = new Date();
+        const md = `${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+        const hinaMd = String(getSetting('hina_birthday', '2025-07-30')).slice(5, 10);
+        if (md === '05-20') return '川村さん誕生日お祝い';
+        if (md === hinaMd) return 'ひなちゃん誕生日お祝い';
+        if (md === '01-01' || md === '01-02' || md === '01-03') return 'お正月スペシャル';
+        if (md === '07-07') return '七夕の星空お祝い';
+        if (md === '12-24' || md === '12-25') return 'クリスマスお祝い';
+        return null;
+      }
+
+      function getCalendarContext() {
+        const today = todayStr();
+        const map = getWeekEventsMap();
+        const evs = map[today] || [];
+        const nowMin = new Date().getHours() * 60 + new Date().getMinutes();
+        let imminent = null;
+        let justEnded = false;
+        let activeTag = null;
+
+        evs.forEach(ev => {
+          const t = String(ev.title || '');
+          if (t.includes('【食事】')) activeTag = 'eat';
+          else if (t.includes('【配信】')) activeTag = 'stream';
+          else if (t.includes('テレワーク') || t.includes('【フレックス】')) activeTag = 'work';
+          else if (t.includes('【イベント】')) activeTag = activeTag || 'event';
+
+          if (!ev.isAllDay && ev.startHHmm) {
+            const [sh, sm] = ev.startHHmm.split(':').map(Number);
+            const sMin = sh * 60 + sm;
+            const diff = sMin - nowMin;
+            if (diff > 0 && diff <= 15) imminent = ev.title;
+            if (ev.endHHmm) {
+              const [eh, em] = ev.endHHmm.split(':').map(Number);
+              const eMin = eh * 60 + em;
+              if (nowMin >= eMin && nowMin - eMin <= 10) justEnded = true;
+            }
+          }
+        });
+        const albi = state.cache.calendar && state.cache.calendar.albirexNext;
+        const isMatchDay = Boolean(albi && Number(albi.daysLeft) === 0);
+        return { imminent, justEnded, activeTag, isMatchDay };
+      }
+
+      function getWalkLandmarkIdx() {
+        const walks = getRows('02_ウォーキング');
+        const totalKm = walks.reduce((s, r) => s + (Number(r.km) || 0), 0);
+        return getJourneyStatus(totalKm).curIdx; // 0..7
+      }
+
+      function pickNextScene(initial = false) {
+        const h = new Date().getHours();
+        const season = getCurrentSeason();
+        const calCtx = getCalendarContext();
+        const specialDay = checkSpecialDate();
+
+        // アルビ試合当日はビッグスワン＋後ろ姿見上げを優先
+        if (calCtx.isMatchDay && (initial || Math.random() < 0.55)) {
+          return { d: 9, b: 6 }; // stadium + view4
+        }
+
+        // 24時間タイムテーブル＋四季重み付け（100通りすべて自然に出現）
+        let dPool = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
+        let bPool = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
+
+        if (h >= 23 || h < 6) {
+          dPool = [0, 1, 3, 4, 6, 8, 4, 0];
+          bPool = [4, 4, 6, 7, 0, 5]; // 深夜は川の字睡眠・星空鑑賞・うな運動会が多め
+        } else if (h >= 6 && h < 11) {
+          dPool = [0, 1, 5, 7, 2, 6];
+          bPool = [0, 8, 9, 5, 1];
+        } else if (h >= 11 && h < 17) {
+          dPool = [0, 1, 2, 5, 6, 7, 9];
+          bPool = [0, 1, 2, 5, 8, 9, 3];
+        } else {
+          dPool = [0, 1, 2, 3, 4, 7, 8, 9];
+          bPool = [3, 1, 2, 5, 6, 7, 8, 9, 0];
+        }
+
+        if (season === 'spring') dPool.push(5, 5);
+        if (season === 'winter') dPool.push(8, 8);
+        if (calCtx.activeTag === 'stream') bPool.push(3, 3);
+        if (calCtx.activeTag === 'eat') bPool.push(9, 9);
+        if (specialDay) bPool.push(6, 9, 0);
+
+        let d = dPool[Math.floor(Math.random() * dPool.length)];
+        let b = bPool[Math.floor(Math.random() * bPool.length)];
+        if (!initial && d === curDioramaIdx && b === curBehaviorIdx) {
+          b = (b + 1 + Math.floor(Math.random() * 8)) % BEHAVIORS.length;
+        }
+        return { d, b };
+      }
+
+      function getSceneTitle() {
+        if (photoFreeze) return '📸 ハイチーズ！家族記念ポーズ';
+        if (specialEvent) {
+          const map = {
+            welcome: '✨ おかえりなさい！初回起動お出迎え',
+            walk_dash: '🏃 ウォーキング達成ダッシュ！',
+            hina_celebrate: '🩷 ひなちゃん成長お祝いハグ！',
+            eval_100: '👑 100点殿堂入り・凱旋パレード！',
+            eval_high: '✨ 高評価お祝い！',
+            eval_low: '💦 辛口評価に共感中…',
+            quote_think: '💡 格言にひらめき！',
+            memo_catch: '💡 メモをひらめきキャッチ！',
+            imminent: '⏰ もうすぐ予定の時間！'
+          };
+          if (map[specialEvent.type]) return map[specialEvent.type];
+        }
+        const spDay = checkSpecialDate();
+        const dName = DIORAMAS[curDioramaIdx].name;
+        const bName = BEHAVIORS[curBehaviorIdx].name;
+        return spDay ? `🎉 ${spDay}｜${dName}` : `${dName}・${bName}`;
+      }
+
+      function updateTheaterLabel() {
+        const el = document.getElementById('theaterSceneBadge');
+        if (el) el.textContent = getSceneTitle();
+      }
+
+      function setEmote(actor, emoteIdx, dur = 110, chain = true) {
+        actor.emote = emoteIdx;
+        actor.emoteTimer = dur;
+        // 感情連鎖リアクション（エモーショナル・チェーン）
+        if (chain && actor.chainCooldown <= 0) {
+          actor.chainCooldown = 140;
+          const chainMap = {
+            [EMOTE.NOTE]: EMOTE.HEART,
+            [EMOTE.HEART]: EMOTE.NOTE,
+            [EMOTE.EXCLAM]: EMOTE.QUESTION,
+            [EMOTE.SPARKLE]: EMOTE.HEART,
+            [EMOTE.BULB]: EMOTE.EXCLAM,
+            [EMOTE.TEAR]: EMOTE.SWEAT
+          };
+          const reactEmote = chainMap[emoteIdx];
+          if (reactEmote !== undefined) {
+            actors.forEach(other => {
+              if (other.id === actor.id || other.emoteTimer > 20) return;
+              if (Math.hypot(other.x - actor.x, other.y - actor.y) < 135) {
+                setTimeout(() => {
+                  if (other.emoteTimer <= 0) {
+                    other.emote = reactEmote;
+                    other.emoteTimer = 80;
+                    other.dir = actor.x < other.x ? 'left' : 'right';
+                  }
+                }, 260 + Math.random() * 350);
+              }
+            });
+          }
+        }
+      }
+
+      function spawnConfetti(count = 36, goldOnly = false) {
+        const cols = goldOnly ? ['#fcd34d', '#f59e0b', '#fef08a', '#ffffff'] : ['#fcd34d', '#f472b6', '#60a5fa', '#34d399', '#fb923c', '#ffffff'];
+        for (let i = 0; i < count; i++) {
+          confetti.push({
+            x: Math.random() * W,
+            y: -10 - Math.random() * 140,
+            vx: (Math.random() - 0.5) * 1.6,
+            vy: 1.4 + Math.random() * 2.1,
+            size: 3 + Math.floor(Math.random() * 4),
+            col: cols[Math.floor(Math.random() * cols.length)],
+            life: 160 + Math.floor(Math.random() * 90)
+          });
+        }
+      }
+
+      function spawnDust(x, y) {
+        if (dustPuffs.length > 26) return;
+        dustPuffs.push({ x, y: y - 2, vx: (Math.random() - 0.5) * 0.5, vy: -0.25 - Math.random() * 0.3, life: 22, max: 22 });
+      }
+
+      function scanCardRails() {
+        const main = document.getElementById('appMain');
+        const shell = document.querySelector('.app-shell');
+        if (!main || !shell || document.body.classList.contains('theater-mode')) {
+          cardRails = [];
+          return;
+        }
+        const sRect = shell.getBoundingClientRect();
+        const cards = main.querySelectorAll('.card.sec-card:not(.collapsed), .card:not(.sec-card)');
+        const rails = [];
+        cards.forEach(c => {
+          const r = c.getBoundingClientRect();
+          if (r.top > 95 && r.top < H - 120 && r.width > 180) {
+            rails.push({
+              left: Math.max(26, r.left - sRect.left + 20),
+              right: Math.min(W - 26, r.right - sRect.left - 20),
+              y: r.top + 3
+            });
+          }
+        });
+        cardRails = rails;
+      }
+
+      function placeActorsForBehavior(bId, enterFromLeft = false) {
+        const groundTop = Math.round(H * 0.44);
+        const groundBot = H - 96;
+        const midY = Math.round((groundTop + groundBot) * 0.55);
+
+        actors.forEach((a, i) => {
+          a.onRail = null;
+          a.layer = 'bg';
+          a.overridePose = null;
+          a.overrideTimer = 0;
+          if (bId === 'sleep') {
+            // 回答②-1：睡眠ポーズは必ず地面エリア定位置に川の字で並べる
+            a.tx = Math.round(W * 0.20 + i * (W * 0.20));
+            a.ty = Math.round(H * 0.64);
+          } else if (bId === 'view4') {
+            a.tx = Math.round(W * 0.22 + i * (W * 0.19));
+            a.ty = Math.round(H * 0.62);
+          } else if (bId === 'game') {
+            const xs = [0.22, 0.40, 0.60, 0.78];
+            const ys = [0.64, 0.67, 0.67, 0.64];
+            a.tx = Math.round(W * xs[i]);
+            a.ty = Math.round(H * ys[i]);
+          } else if (bId === 'tea') {
+            const xs = [0.22, 0.40, 0.60, 0.78];
+            const ys = [0.60, 0.65, 0.65, 0.60];
+            a.tx = Math.round(W * xs[i]);
+            a.ty = Math.round(H * ys[i]);
+          } else if (bId === 'rail' && cardRails.length > 0 && i < 3) {
+            const rail = cardRails[i % cardRails.length];
+            a.onRail = rail;
+            a.layer = 'fg';
+            a.tx = rail.left + 20 + Math.random() * Math.max(20, rail.right - rail.left - 40);
+            a.ty = rail.y;
+          } else {
+            a.tx = 60 + Math.random() * (W - 120);
+            a.ty = groundTop + 30 + Math.random() * Math.max(40, groundBot - groundTop - 50);
+          }
+
+          if (enterFromLeft) {
+            a.x = -36 - i * 44;
+            a.y = a.ty;
+            a.dir = 'right';
+          }
+        });
+        skitStep = 0;
+      }
+
+      // 外部トリガー（アプリ各操作からリアルタイム連動）
+      function trigger(type, payload = {}) {
+        if (!isEnabled()) return;
+
+        if (type === 'quote_next') {
+          const a = actors[Math.floor(Math.random() * 3)];
+          setEmote(a, EMOTE.DOTS, 45, false);
+          setTimeout(() => {
+            setEmote(a, Math.random() < 0.55 ? EMOTE.BULB : EMOTE.SPARKLE, 95, true);
+            a.overridePose = POSE.HAPPY;
+            a.overrideTimer = 55;
+          }, 550);
+          return;
+        }
+        if (type === 'sync_start') {
+          actors.forEach((a, i) => {
+            if (i === 0 || i === 3) setEmote(a, EMOTE.DIZZY, 65, false);
+          });
+          return;
+        }
+        if (type === 'sync_ok') {
+          actors.forEach(a => setEmote(a, EMOTE.SPARKLE, 75, false));
+          return;
+        }
+        if (type === 'offline') {
+          setEmote(actors[0], EMOTE.QUESTION, 110, true);
+          return;
+        }
+        if (type === 'memo_save') {
+          const k = actors[0];
+          k.overridePose = POSE.HAPPY;
+          k.overrideTimer = 65;
+          setEmote(k, EMOTE.BULB, 110, true);
+          return;
+        }
+        if (type === 'walk_dash') {
+          specialEvent = { type: 'walk_dash', timer: 135, payload };
+          actors.forEach((a, i) => {
+            a.onRail = null;
+            a.layer = 'fg';
+            a.x = -40 - i * 48;
+            a.y = Math.round(H * 0.58 + (i % 2) * 16);
+            a.tx = W + 90;
+            a.ty = a.y;
+            a.dir = 'right';
+            setEmote(a, i === 0 ? EMOTE.SPARKLE : EMOTE.NOTE, 120, false);
+          });
+          updateTheaterLabel();
+          return;
+        }
+        if (type === 'hina_celebrate') {
+          const tag = payload.tag || '通常日記';
+          specialEvent = { type: 'hina_celebrate', timer: 180, payload };
+          const cx = W * 0.5, cy = H * 0.54;
+          const h = actors[2];
+          h.layer = 'fg'; h.onRail = null; h.tx = cx; h.ty = cy; h.overridePose = POSE.HAPPY; h.overrideTimer = 170;
+          actors[0].layer = 'fg'; actors[0].onRail = null; actors[0].tx = cx - 48; actors[0].ty = cy;
+          actors[1].layer = 'fg'; actors[1].onRail = null; actors[1].tx = cx + 48; actors[1].ty = cy;
+          actors[3].layer = 'fg'; actors[3].onRail = null; actors[3].tx = cx + 92; actors[3].ty = cy + 6;
+          spawnConfetti(26, false);
+          if (tag === '出来た') {
+            actors.forEach(a => { a.overridePose = POSE.HAPPY; a.overrideTimer = 160; setEmote(a, EMOTE.SPARKLE, 150, false); });
+          } else if (tag === '言葉') {
+            setEmote(actors[0], EMOTE.EXCLAM, 140, false);
+            setEmote(actors[1], EMOTE.HEART, 150, false);
+            setEmote(actors[2], EMOTE.NOTE, 150, false);
+            setEmote(actors[3], EMOTE.HEART, 140, false);
+          } else if (tag === '出来事') {
+            actors.forEach((a, i) => setEmote(a, i % 2 === 0 ? EMOTE.BULB : EMOTE.NOTE, 145, false));
+          } else {
+            actors.forEach(a => setEmote(a, EMOTE.HEART, 140, false));
+          }
+          updateTheaterLabel();
+          return;
+        }
+        if (type === 'eval_react') {
+          const sc = Number(payload.score) || 0;
+          if (sc >= 100) {
+            specialEvent = { type: 'eval_100', timer: 210, payload };
+            spawnConfetti(55, true);
+            actors.forEach((a, i) => {
+              a.onRail = null; a.layer = 'fg';
+              a.x = -40 - i * 54;
+              a.y = Math.round(H * 0.56);
+              a.tx = Math.round(W * 0.22 + i * (W * 0.19));
+              a.ty = a.y;
+              setEmote(a, i % 2 === 0 ? EMOTE.SPARKLE : EMOTE.HEART, 200, false);
+            });
+          } else if (sc >= 90) {
+            specialEvent = { type: 'eval_high', timer: 120, payload };
+            actors.forEach(a => { a.overridePose = POSE.HAPPY; a.overrideTimer = 110; setEmote(a, EMOTE.SPARKLE, 110, false); });
+          } else if (sc < 70) {
+            specialEvent = { type: 'eval_low', timer: 110, payload };
+            actors.forEach((a, i) => { a.overridePose = POSE.SAD; a.overrideTimer = 100; setEmote(a, i % 2 === 0 ? EMOTE.SWEAT : EMOTE.TEAR, 100, false); });
+          }
+          updateTheaterLabel();
+          return;
+        }
+        if (type === 'welcome') {
+          specialEvent = { type: 'welcome', timer: 165, payload };
+          actors.forEach((a, i) => {
+            a.onRail = null; a.layer = 'fg';
+            a.x = Math.round(W * 0.22 + i * (W * 0.19));
+            a.y = Math.round(H * 0.52);
+            a.tx = a.x; a.ty = a.y;
+            a.overridePose = i % 2 === 0 ? POSE.HAPPY : POSE.FUN;
+            a.overrideTimer = 155;
+            setEmote(a, i % 2 === 0 ? EMOTE.NOTE : EMOTE.HEART, 155, false);
+          });
+          updateTheaterLabel();
+        }
+      }
+
+      // 余白タップ（なでなで＆連続タップ反応 OR 4方向ルート散歩）
+      function handleTap(clientX, clientY) {
+        if (!isEnabled() || photoFreeze) return;
+        const shell = document.querySelector('.app-shell');
+        if (!shell) return;
+        const rect = shell.getBoundingClientRect();
+        const x = clientX - rect.left;
+        const y = clientY - rect.top;
+        if (x < 0 || x > W || y < 0 || y > H) return;
+
+        // キャラ直接ヒット判定
+        let hit = null, minD = 42;
+        actors.forEach(a => {
+          const d = Math.hypot(a.x - x, (a.y - 26) - y);
+          if (d < minD) { minD = d; hit = a; }
+        });
+
+        if (hit) {
+          vibrate(10); SFX.tap();
+          const now = Date.now();
+          if (now - hit.lastTapMs < 1800) hit.tapStreak++;
+          else hit.tapStreak = 1;
+          hit.lastTapMs = now;
+
+          if (hit.tapStreak === 1) {
+            hit.overridePose = POSE.HAPPY;
+            hit.overrideTimer = 75;
+            setEmote(hit, EMOTE.HEART, 85, true);
+          } else if (hit.tapStreak === 2) {
+            hit.overridePose = POSE.FUN;
+            hit.overrideTimer = 75;
+            setEmote(hit, EMOTE.EXCLAM, 85, true);
+          } else if (hit.tapStreak === 3) {
+            hit.overridePose = POSE.ANGRY;
+            hit.overrideTimer = 85;
+            setEmote(hit, EMOTE.ANGER, 95, true);
+          } else {
+            hit.overridePose = POSE.SAD;
+            hit.overrideTimer = 95;
+            setEmote(hit, EMOTE.DIZZY, 100, true);
+            hit.tapStreak = 0;
+          }
+          return;
+        }
+
+        // 空き座標タップ → 光の波紋＋4方向ルート散歩
+        ripples.push({ x, y, r: 4, maxR: 34, alpha: 0.9 });
+        const clampedY = Math.max(120, Math.min(H - 84, y));
+        const clampedX = Math.max(32, Math.min(W - 32, x));
+        const mover = actors[Math.floor(Math.random() * actors.length)];
+        mover.onRail = null;
+        mover.tx = clampedX;
+        mover.ty = clampedY;
+        mover.overridePose = null;
+        mover.overrideTimer = 0;
+        setEmote(mover, EMOTE.NOTE, 60, false);
+      }
+
+      // ジオラマ背景描画（HD-2D光彩＋10種ジオラマ＋ウォーキング現在地ランドマーク）
+      function drawDiorama(ctx, dIdx, alpha) {
+        if (alpha <= 0.01) return;
+        const d = DIORAMAS[dIdx] || DIORAMAS[0];
+        const horizon = Math.round(H * 0.42);
+        const season = getCurrentSeason();
+
+        ctx.save();
+        ctx.globalAlpha = alpha;
+
+        // 空・壁グラデーション
+        const skyGrad = ctx.createLinearGradient(0, 0, 0, horizon);
+        skyGrad.addColorStop(0, d.skyTop);
+        skyGrad.addColorStop(1, d.skyBot);
+        ctx.fillStyle = skyGrad;
+        ctx.fillRect(0, 0, W, horizon);
+
+        // 床・地面タイル（控えめドット市松）
+        ctx.fillStyle = d.floorA;
+        ctx.fillRect(0, horizon, W, H - horizon);
+        const tileW = 32, tileH = 22;
+        ctx.fillStyle = d.floorB;
+        for (let gy = horizon; gy < H; gy += tileH) {
+          for (let gx = 0; gx < W; gx += tileW) {
+            if (((Math.floor(gx / tileW) + Math.floor((gy - horizon) / tileH)) % 2) === 0) {
+              ctx.fillRect(gx, gy, tileW, tileH);
+            }
+          }
+        }
+        ctx.fillStyle = 'rgba(212, 175, 95, 0.22)';
+        ctx.fillRect(0, horizon, W, 2);
+
+        // ジオラマ固有の遠景＆小道具
+        const cx = Math.round(W * 0.5);
+        if (d.id === 'living' || d.id === 'washitsu' || d.id === 'rain') {
+          // 夜の窓
+          const wx = 34, wy = 110, ww = 124, wh = 94;
+          ctx.fillStyle = '#0a142c';
+          ctx.fillRect(wx, wy, ww, wh);
+          ctx.strokeStyle = d.id === 'washitsu' ? '#5c4b37' : '#4a3d35';
+          ctx.lineWidth = 4;
+          ctx.strokeRect(wx, wy, ww, wh);
+          ctx.beginPath();
+          ctx.moveTo(wx + ww / 2, wy); ctx.lineTo(wx + ww / 2, wy + wh);
+          ctx.moveTo(wx, wy + wh / 2); ctx.lineTo(wx + ww, wy + wh / 2);
+          ctx.stroke();
+          // 窓の月
+          ctx.fillStyle = 'rgba(253, 230, 138, 0.72)';
+          ctx.beginPath(); ctx.arc(wx + 92, wy + 26, 9, 0, Math.PI * 2); ctx.fill();
+          // リビング用ラグ
+          ctx.fillStyle = d.id === 'washitsu' ? 'rgba(52, 78, 56, 0.35)' : 'rgba(42, 54, 84, 0.38)';
+          ctx.fillRect(36, Math.round(H * 0.52), W - 72, Math.round(H * 0.24));
+        }
+
+        if (d.id === 'starry' || d.id === 'garden' || d.id === 'campfire' || d.id === 'snow' || d.id === 'sakura') {
+          // 星空
+          for (let i = 0; i < 36; i++) {
+            const sx = (i * 73 + 19) % (W - 20) + 10;
+            const sy = (i * 41 + 65) % (horizon - 70) + 55;
+            const tw = 0.4 + 0.55 * Math.sin(frameTick * 0.05 + i);
+            ctx.fillStyle = `rgba(254, 243, 199, ${tw.toFixed(2)})`;
+            ctx.fillRect(sx, sy, (i % 3 === 0) ? 3 : 2, (i % 3 === 0) ? 3 : 2);
+          }
+          // 月
+          ctx.fillStyle = 'rgba(254, 240, 165, 0.85)';
+          ctx.beginPath(); ctx.arc(W - 76, 118, 20, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = d.skyTop;
+          ctx.beginPath(); ctx.arc(W - 67, 113, 18, 0, Math.PI * 2); ctx.fill();
+        }
+
+        if (d.id === 'campfire') {
+          // 遠山＆テント＆焚き火
+          ctx.fillStyle = '#121626';
+          ctx.beginPath();
+          ctx.moveTo(0, horizon); ctx.lineTo(100, horizon - 62); ctx.lineTo(220, horizon - 14);
+          ctx.lineTo(350, horizon - 74); ctx.lineTo(W, horizon - 18); ctx.lineTo(W, horizon); ctx.fill();
+          // テント
+          ctx.fillStyle = '#2c4c56';
+          ctx.beginPath(); ctx.moveTo(32, horizon + 44); ctx.lineTo(94, horizon - 26); ctx.lineTo(156, horizon + 44); ctx.fill();
+          ctx.fillStyle = '#101521';
+          ctx.beginPath(); ctx.moveTo(78, horizon + 44); ctx.lineTo(94, horizon + 4); ctx.lineTo(110, horizon + 44); ctx.fill();
+          // 焚き火（ゆらめきアニメ）
+          const fy = Math.round(H * 0.60);
+          const fl = Math.sin(frameTick * 0.22) * 3;
+          ctx.fillStyle = '#5c3620';
+          ctx.fillRect(cx - 18, fy + 4, 36, 9);
+          ctx.fillStyle = '#f97316';
+          ctx.fillRect(cx - 12, fy - 12 - fl, 24, 18 + fl);
+          ctx.fillStyle = '#fbbf24';
+          ctx.fillRect(cx - 7, fy - 20 - fl, 14, 18 + fl);
+          ctx.fillStyle = '#fef9c3';
+          ctx.fillRect(cx - 3, fy - 10, 6, 10);
+        }
+
+        if (d.id === 'beach') {
+          // 夕日＆波
+          ctx.fillStyle = 'rgba(251, 146, 60, 0.72)';
+          ctx.beginPath(); ctx.arc(cx, horizon - 8, 34, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#182b46';
+          ctx.fillRect(0, horizon, W, 56);
+          ctx.fillStyle = 'rgba(253, 186, 116, 0.35)';
+          const waveShift = Math.sin(frameTick * 0.06) * 10;
+          ctx.fillRect(cx - 50 + waveShift, horizon + 12, 100, 4);
+          ctx.fillRect(cx - 36 - waveShift, horizon + 26, 72, 3);
+        }
+
+        if (d.id === 'stadium') {
+          // デンカビッグスワン風アーチ＆オレンジ照明
+          ctx.strokeStyle = 'rgba(251, 146, 60, 0.65)';
+          ctx.lineWidth = 4;
+          ctx.beginPath();
+          ctx.arc(cx, horizon + 16, 128, Math.PI * 1.12, Math.PI * 1.88);
+          ctx.stroke();
+          ctx.fillStyle = 'rgba(251, 146, 60, 0.25)';
+          ctx.fillRect(cx - 105, horizon - 20, 210, 20);
+          // 照明灯
+          ctx.fillStyle = '#fef3c7';
+          ctx.fillRect(cx - 118, horizon - 54, 16, 8);
+          ctx.fillRect(cx + 102, horizon - 54, 16, 8);
+        }
+
+        // ウォーキング累計記録の現在地ランドマークを遠景右端へさりげなく同期
+        const lm = getWalkLandmarkIdx();
+        const lx = W - 64, ly = horizon;
+        ctx.save();
+        ctx.globalAlpha = alpha * 0.55;
+        if (lm === 1) { // 京都：鳥居
+          ctx.fillStyle = '#ef4444';
+          ctx.fillRect(lx - 20, ly - 32, 40, 5); ctx.fillRect(lx - 16, ly - 24, 32, 3);
+          ctx.fillRect(lx - 12, ly - 28, 4, 28); ctx.fillRect(lx + 8, ly - 28, 4, 28);
+        } else if (lm === 2) { // 名古屋：城シルエット
+          ctx.fillStyle = '#94a3b8';
+          ctx.fillRect(lx - 18, ly - 16, 36, 16); ctx.fillRect(lx - 12, ly - 28, 24, 12);
+          ctx.fillStyle = '#fcd34d'; ctx.fillRect(lx - 8, ly - 33, 4, 5); ctx.fillRect(lx + 4, ly - 33, 4, 5);
+        } else if (lm === 3) { // 東京：タワー
+          ctx.fillStyle = '#fb923c';
+          ctx.beginPath(); ctx.moveTo(lx, ly - 52); ctx.lineTo(lx - 12, ly); ctx.lineTo(lx + 12, ly); ctx.fill();
+        } else if (lm === 5) { // ハワイ：ヤシの木
+          ctx.fillStyle = '#78350f'; ctx.fillRect(lx - 2, ly - 34, 4, 34);
+          ctx.fillStyle = '#22c55e'; ctx.fillRect(lx - 16, ly - 36, 32, 6);
+        } else if (lm === 6) { // 北極：オーロラ帯
+          const ag = ctx.createLinearGradient(0, 70, W, 160);
+          ag.addColorStop(0, 'rgba(52, 211, 153, 0)'); ag.addColorStop(0.5, 'rgba(52, 211, 153, 0.25)'); ag.addColorStop(1, 'rgba(167, 139, 250, 0)');
+          ctx.fillStyle = ag; ctx.fillRect(0, 70, W, 90);
+        } else if (lm === 7) { // 月：クレーター
+          ctx.strokeStyle = 'rgba(226, 232, 240, 0.35)'; ctx.lineWidth = 2;
+          ctx.beginPath(); ctx.ellipse(lx, ly + 40, 26, 9, 0, 0, Math.PI * 2); ctx.stroke();
+        }
+        ctx.restore();
+
+        // テレビゲーム行動時はレトロTVを設置
+        if (BEHAVIORS[curBehaviorIdx].id === 'game') {
+          const tvX = cx - 44, tvY = Math.round(H * 0.48);
+          ctx.fillStyle = '#3c2a21'; ctx.fillRect(tvX - 6, tvY + 42, 100, 20);
+          ctx.fillStyle = '#2c364c'; ctx.fillRect(tvX, tvY, 88, 46);
+          ctx.fillStyle = (Math.floor(frameTick / 16) % 2 === 0) ? '#2563eb' : '#0284c7';
+          ctx.fillRect(tvX + 7, tvY + 6, 74, 34);
+          ctx.fillStyle = '#fcd34d';
+          ctx.fillRect(tvX + 16 + (Math.floor(frameTick / 5) % 44), tvY + 18, 8, 8);
+          ctx.fillStyle = '#f472b6';
+          ctx.fillRect(tvX + 54, tvY + 14 + (Math.floor(frameTick / 8) % 10), 8, 8);
+        }
+
+        // のんびりお茶会時はちゃぶ台＆お茶
+        if (BEHAVIORS[curBehaviorIdx].id === 'tea') {
+          const ty = Math.round(H * 0.62);
+          ctx.fillStyle = '#5c3c24';
+          ctx.fillRect(cx - 38, ty - 14, 76, 24);
+          ctx.fillStyle = '#86efac';
+          ctx.fillRect(cx - 20, ty - 10, 8, 6); ctx.fillRect(cx + 12, ty - 10, 8, 6);
+        }
+
+        // HD-2D 全体光源グロー（逆光＆雰囲気作り）
+        const glow = ctx.createRadialGradient(W * d.lx, H * d.ly, 10, W * d.lx, H * d.ly, W * 0.72);
+        glow.addColorStop(0, d.rim + '33');
+        glow.addColorStop(1, 'rgba(0,0,0,0)');
+        ctx.fillStyle = glow;
+        ctx.fillRect(0, 0, W, H);
+
+        // 四季・天候パーティクル（桜・雪・雨・夏花火）
+        if (d.id === 'sakura' || (BEHAVIORS[curBehaviorIdx].id === 'view4' && season === 'spring')) {
+          ctx.fillStyle = 'rgba(251, 207, 232, 0.75)';
+          for (let i = 0; i < 16; i++) {
+            const px = ((i * 59 + frameTick * 0.9) % (W + 40)) - 20;
+            const py = ((i * 83 + frameTick * 1.1) % H);
+            ctx.fillRect(Math.round(px), Math.round(py), 4, 3);
+          }
+        } else if (d.id === 'snow' || (BEHAVIORS[curBehaviorIdx].id === 'view4' && season === 'winter')) {
+          ctx.fillStyle = 'rgba(224, 242, 254, 0.8)';
+          for (let i = 0; i < 24; i++) {
+            const px = ((i * 47 + Math.sin(frameTick * 0.03 + i) * 18) % W + W) % W;
+            const py = ((i * 67 + frameTick * 0.85) % H);
+            ctx.fillRect(Math.round(px), Math.round(py), 3, 3);
+          }
+        } else if (d.id === 'rain') {
+          ctx.strokeStyle = 'rgba(125, 211, 252, 0.32)';
+          ctx.lineWidth = 1.2;
+          for (let i = 0; i < 20; i++) {
+            const px = (i * 37 + frameTick * 1.5) % W;
+            const py = (i * 71 + frameTick * 5.2) % H;
+            ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(px - 3, py + 12); ctx.stroke();
+          }
+        } else if (BEHAVIORS[curBehaviorIdx].id === 'view4' && season === 'summer') {
+          // 夏の花火ドット演出
+          const cycle = frameTick % 90;
+          if (cycle < 45) {
+            const fx = (Math.floor(frameTick / 90) % 2 === 0) ? W * 0.32 : W * 0.68;
+            const fy = 155;
+            const rad = cycle * 1.3;
+            ctx.fillStyle = (Math.floor(frameTick / 90) % 2 === 0) ? `rgba(252, 211, 77, ${(1 - cycle / 45).toFixed(2)})` : `rgba(244, 114, 182, ${(1 - cycle / 45).toFixed(2)})`;
+            for (let k = 0; k < 12; k++) {
+              const ang = (k / 12) * Math.PI * 2;
+              ctx.fillRect(Math.round(fx + Math.cos(ang) * rad), Math.round(fy + Math.sin(ang) * rad), 4, 4);
+            }
+          }
+        }
+
+        ctx.restore();
+      }
+
+      // 行動AI更新
+      function updateWorld() {
+        frameTick++;
+        if (tagCooldown > 0) tagCooldown--;
+
+        railScanTick++;
+        if (railScanTick % 45 === 0) scanCardRails();
+
+        // 1分ごとに予定開始15分前アラート＆終了後リラックスを自動チェック
+        if (frameTick % 1200 === 60 && !specialEvent) {
+          const calCtx = getCalendarContext();
+          if (calCtx.imminent && lastCalAlertKey !== calCtx.imminent) {
+            lastCalAlertKey = calCtx.imminent;
+            const k = actors[0];
+            k.overridePose = POSE.ANGRY;
+            k.overrideTimer = 110;
+            setEmote(k, EMOTE.EXCLAM, 110, true);
+            setTimeout(() => setEmote(k, EMOTE.SWEAT, 110, false), 1400);
+          } else if (calCtx.justEnded) {
+            actors[0].overridePose = POSE.FUN;
+            actors[0].overrideTimer = 100;
+            setEmote(actors[0], EMOTE.NOTE, 100, true);
+          }
+        }
+
+        if (photoFreeze) return;
+
+        // 特別イベント（お出迎え・ダッシュ・ハグ・パレード等）の優先処理
+        if (specialEvent) {
+          specialEvent.timer--;
+          if (specialEvent.type === 'walk_dash') {
+            actors.forEach(a => {
+              a.x += 5.2;
+              a.dir = 'right';
+              a.walkPhase += 0.35;
+              if (frameTick % 6 === 0) spawnDust(a.x - 12, a.y);
+            });
+          } else if (specialEvent.type === 'eval_100') {
+            actors.forEach(a => {
+              const dx = a.tx - a.x;
+              if (Math.abs(dx) > 3) {
+                a.x += Math.sign(dx) * 3.1;
+                a.dir = 'right';
+                a.walkPhase += 0.25;
+              } else {
+                a.dir = 'front';
+                a.overridePose = POSE.HAPPY;
+                a.overrideTimer = 30;
+              }
+            });
+          } else if (specialEvent.type === 'hina_celebrate') {
+            actors.forEach(a => {
+              a.x += (a.tx - a.x) * 0.1;
+              a.y += (a.ty - a.y) * 0.1;
+              a.dir = 'front';
+            });
+          }
+          if (specialEvent.timer <= 0) {
+            specialEvent = null;
+            actors.forEach(a => { a.layer = 'bg'; a.overridePose = null; a.overrideTimer = 0; });
+            placeActorsForBehavior(BEHAVIORS[curBehaviorIdx].id, false);
+            updateTheaterLabel();
+          }
+          updateParticles();
+          return;
+        }
+
+        // RPGマップ切替風・画面端フレームアウト遷移（約38秒ごとにシームレス移行）
+        phaseTimer++;
+        if (scenePhase === 'play' && phaseTimer > 1150) {
+          const picked = pickNextScene(false);
+          nextDioramaIdx = picked.d;
+          nextBehaviorIdx = picked.b;
+          scenePhase = 'exit';
+          phaseTimer = 0;
+          actors.forEach(a => { a.onRail = null; a.layer = 'bg'; a.tx = W + 70; a.ty = Math.min(H - 96, Math.max(H * 0.48, a.y)); });
+        } else if (scenePhase === 'exit') {
+          let allOut = true;
+          actors.forEach(a => {
+            a.x += 3.2;
+            a.dir = 'right';
+            a.walkPhase += 0.24;
+            if (a.x < W + 45) allOut = false;
+          });
+          if (allOut || phaseTimer > 95) {
+            scenePhase = 'fade';
+            phaseTimer = 0;
+            fadeAlpha = 0;
+          }
+          updateParticles();
+          return;
+        } else if (scenePhase === 'fade') {
+          fadeAlpha = Math.min(1, phaseTimer / 85); // 約2.8秒クロスフェード
+          if (fadeAlpha >= 1) {
+            curDioramaIdx = nextDioramaIdx;
+            curBehaviorIdx = nextBehaviorIdx;
+            fadeAlpha = 0;
+            scenePhase = 'enter';
+            phaseTimer = 0;
+            placeActorsForBehavior(BEHAVIORS[curBehaviorIdx].id, true);
+            updateTheaterLabel();
+          }
+          updateParticles();
+          return;
+        } else if (scenePhase === 'enter') {
+          let allArrived = true;
+          actors.forEach(a => {
+            const dx = a.tx - a.x, dy = a.ty - a.y;
+            const dist = Math.hypot(dx, dy);
+            if (dist > 4) {
+              a.x += (dx / dist) * 2.8;
+              a.y += (dy / dist) * 2.0;
+              a.dir = Math.abs(dx) >= Math.abs(dy) ? (dx >= 0 ? 'right' : 'left') : (dy >= 0 ? 'front' : 'back');
+              a.walkPhase += 0.22;
+              allArrived = false;
+            }
+          });
+          if (allArrived || phaseTimer > 110) {
+            scenePhase = 'play';
+            phaseTimer = 0;
+          }
+          updateParticles();
+          return;
+        }
+
+        // 通常プレイ中（10種行動AI）
+        const bId = BEHAVIORS[curBehaviorIdx].id;
+        const groundTop = Math.round(H * 0.44);
+        const groundBot = H - 96;
+
+        // 4コマ無声ミニコント（サイレント・スキット）タイムライン
+        if (bId === 'skit') {
+          const step = Math.floor((phaseTimer % 360) / 90);
+          if (step !== skitStep) {
+            skitStep = step;
+            const [k, c, h, u] = actors;
+            if (step === 0) { // コマ1：陽菜がうなを発見して近づく
+              h.tx = W * 0.48; h.ty = H * 0.62; u.tx = W * 0.66; u.ty = H * 0.62;
+              k.tx = W * 0.24; k.ty = H * 0.60; c.tx = W * 0.34; c.ty = H * 0.60;
+              setEmote(h, EMOTE.HEART, 80, false); setEmote(u, EMOTE.QUESTION, 75, false);
+            } else if (step === 1) { // コマ2：うながびっくりダッシュ逃走
+              u.tx = W * 0.85; u.ty = H * 0.54;
+              setEmote(u, EMOTE.EXCLAM, 80, false);
+              u.overridePose = POSE.ANGRY; u.overrideTimer = 50;
+            } else if (step === 2) { // コマ3：陽菜が哀＋涙、両親が汗で駆け寄り
+              h.overridePose = POSE.SAD; h.overrideTimer = 80; setEmote(h, EMOTE.TEAR, 80, false);
+              k.tx = h.x - 42; k.ty = h.y; c.tx = h.x + 42; c.ty = h.y;
+              setEmote(k, EMOTE.SWEAT, 80, false); setEmote(c, EMOTE.SWEAT, 80, false);
+            } else { // コマ4：うなが戻って香箱座り→全員喜＋音符
+              u.tx = h.x; u.ty = h.y + 22;
+              setTimeout(() => {
+                actors.forEach(a => { a.overridePose = a.id === 3 ? POSE.LOAF : POSE.HAPPY; a.overrideTimer = 75; setEmote(a, EMOTE.NOTE, 75, false); });
+              }, 600);
+            }
+          }
+        }
+
+        // うな専用「神出鬼没・香箱座りAI」＆突発「夜の運動会」
+        const una = actors[3];
+        if (bId !== 'sleep' && bId !== 'skit' && bId !== 'tag' && bId !== 'zoomies') {
+          if (frameTick % 260 === 120) {
+            if (cardRails.length > 0 && Math.random() < 0.55) {
+              // カードの真鍮枠の上で香箱座り（回答②-2）
+              const rail = cardRails[Math.floor(Math.random() * cardRails.length)];
+              una.onRail = rail;
+              una.layer = 'fg';
+              una.tx = rail.left + 28 + Math.random() * Math.max(20, rail.right - rail.left - 56);
+              una.ty = rail.y;
+            } else {
+              una.onRail = null;
+              una.layer = 'bg';
+            }
+          }
+          if (Math.hypot(una.tx - una.x, una.ty - una.y) < 5 && una.overrideTimer <= 0 && Math.random() < 0.012) {
+            una.overridePose = POSE.LOAF;
+            una.overrideTimer = 140;
+            setEmote(una, Math.random() < 0.5 ? EMOTE.DOTS : EMOTE.NOTE, 95, false);
+          }
+        }
+
+        const itActor = actors.find(a => a.isIt) || actors[3];
+
+        actors.forEach((a, i) => {
+          if (a.overrideTimer > 0) a.overrideTimer--;
+          else a.overridePose = null;
+          if (a.emoteTimer > 0) a.emoteTimer--;
+          else a.emote = -1;
+          if (a.chainCooldown > 0) a.chainCooldown--;
+
+          if (bId === 'sleep') {
+            a.x += (a.tx - a.x) * 0.06;
+            a.y += (a.ty - a.y) * 0.06;
+            a.pose = POSE.SLEEP;
+            if (frameTick % 120 === i * 28 && a.emoteTimer <= 0) setEmote(a, EMOTE.SLEEP, 75, false);
+            return;
+          }
+
+          if (bId === 'view4') {
+            a.x += (a.tx - a.x) * 0.07;
+            a.y += (a.ty - a.y) * 0.07;
+            a.dir = 'back';
+            a.pose = a.overridePose !== null ? a.overridePose : POSE.BACK;
+            if (Math.random() < 0.004 && a.emoteTimer <= 0) {
+              setEmote(a, Math.random() < 0.5 ? EMOTE.SPARKLE : EMOTE.NOTE, 90, true);
+            }
+            return;
+          }
+
+          if (bId === 'game' || bId === 'tea') {
+            const dx = a.tx - a.x, dy = a.ty - a.y;
+            if (Math.hypot(dx, dy) > 4) {
+              a.x += dx * 0.07; a.y += dy * 0.07;
+              a.walkPhase += 0.18;
+              a.dir = dx >= 0 ? 'right' : 'left';
+            } else {
+              a.dir = bId === 'game' ? 'back' : 'front';
+              if (a.overridePose !== null) a.pose = a.overridePose;
+              else if (a.id === 3 && Math.floor(frameTick / 160) % 2 === 0) a.pose = POSE.LOAF;
+              else a.pose = bId === 'game' ? (Math.floor(frameTick / 55 + i) % 3 === 0 ? POSE.FUN : POSE.BACK) : (Math.floor(frameTick / 70 + i) % 2 === 0 ? POSE.HAPPY : POSE.FRONT);
+              if (Math.random() < 0.006 && a.emoteTimer <= 0) {
+                setEmote(a, bId === 'game' ? (Math.random() < 0.5 ? EMOTE.EXCLAM : EMOTE.NOTE) : EMOTE.HEART, 80, true);
+              }
+            }
+            return;
+          }
+
+          if (bId === 'zoomies') {
+            if (a.id === 3) {
+              // うなが猛ダッシュ運動会！
+              a.layer = 'fg';
+              if (Math.hypot(a.tx - a.x, a.ty - a.y) < 18) {
+                a.tx = 38 + Math.random() * (W - 76);
+                a.ty = groundTop + Math.random() * Math.max(40, groundBot - groundTop);
+                setEmote(a, Math.random() < 0.5 ? EMOTE.EXCLAM : EMOTE.ANGER, 70, false);
+              }
+              const ang = Math.atan2(a.ty - a.y, a.tx - a.x);
+              a.x += Math.cos(ang) * 4.4;
+              a.y += Math.sin(ang) * 3.0;
+              a.dir = Math.cos(ang) >= 0 ? 'right' : 'left';
+              a.walkPhase += 0.38;
+              if (frameTick % 5 === 0) spawnDust(a.x, a.y);
+            } else {
+              // 家族3人はあきれ顔＆はてなで見守る
+              a.dir = una.x >= a.x ? 'right' : 'left';
+              a.pose = a.overridePose !== null ? a.overridePose : POSE.SIDE;
+              if (Math.random() < 0.008 && a.emoteTimer <= 0) {
+                setEmote(a, [EMOTE.QUESTION, EMOTE.SWEAT, EMOTE.DIZZY][a.id % 3], 90, false);
+              }
+            }
+            return;
+          }
+
+          if (bId === 'tag') {
+            if (a.isIt) {
+              let nearest = null, best = 9999;
+              actors.forEach(o => {
+                if (o.id === a.id) return;
+                const d = Math.hypot(o.x - a.x, o.y - a.y);
+                if (d < best) { best = d; nearest = o; }
+              });
+              if (nearest) {
+                const ang = Math.atan2(nearest.y - a.y, nearest.x - a.x);
+                a.vx = Math.cos(ang) * 1.95; a.vy = Math.sin(ang) * 1.35;
+                if (best < 26 && tagCooldown === 0) {
+                  a.isIt = false; nearest.isIt = true; tagCooldown = 75;
+                  nearest.overridePose = POSE.ANGRY; nearest.overrideTimer = 40;
+                  setEmote(nearest, EMOTE.EXCLAM, 75, false);
+                  setEmote(a, EMOTE.NOTE, 75, false);
+                }
+              }
+            } else {
+              const dx = a.x - itActor.x, dy = a.y - itActor.y;
+              const dist = Math.max(1, Math.hypot(dx, dy));
+              a.vx += (dx / dist) * 0.14 + (Math.random() - 0.5) * 0.22;
+              a.vy += (dy / dist) * 0.10 + (Math.random() - 0.5) * 0.18;
+              const sp = Math.hypot(a.vx, a.vy);
+              if (sp > 1.85) { a.vx = (a.vx / sp) * 1.85; a.vy = (a.vy / sp) * 1.85; }
+              if (dist < 62 && a.emoteTimer <= 0) setEmote(a, EMOTE.SWEAT, 55, false);
+            }
+            a.x = Math.max(30, Math.min(W - 30, a.x + a.vx));
+            a.y = Math.max(groundTop, Math.min(groundBot, a.y + a.vy));
+            if (a.x <= 32 || a.x >= W - 32) a.vx *= -1;
+            if (a.y <= groundTop + 2 || a.y >= groundBot - 2) a.vy *= -1;
+            a.dir = Math.abs(a.vx) >= Math.abs(a.vy) ? (a.vx >= 0 ? 'right' : 'left') : (a.vy >= 0 ? 'front' : 'back');
+            a.walkPhase += 0.26;
+            if (frameTick % 12 === i * 3) spawnDust(a.x, a.y);
+            return;
+          }
+
+          if (bId === 'hide' && cardRails.length > 0) {
+            // 立体的かくれんぼ：カード裏へ後ろ姿で隠れて正面チラ見
+            const rail = cardRails[i % cardRails.length];
+            const phase = Math.floor((frameTick + i * 55) / 110) % 3;
+            if (phase === 0) { // カード裏へ後ろ姿で隠れる
+              a.layer = 'bg';
+              a.tx = (rail.left + rail.right) * 0.5 + (i - 1.5) * 28;
+              a.ty = rail.y + 42;
+            } else if (phase === 1) { // カード上端からひょっこり正面チラ見
+              a.layer = 'fg';
+              a.tx = rail.left + 32 + ((i * 75) % Math.max(40, rail.right - rail.left - 64));
+              a.ty = rail.y;
+              if (Math.hypot(a.tx - a.x, a.ty - a.y) < 6 && a.emoteTimer <= 0) setEmote(a, EMOTE.QUESTION, 65, false);
+            } else { // 見つかった！
+              a.layer = 'fg';
+              if (a.emoteTimer <= 0) { setEmote(a, EMOTE.EXCLAM, 70, true); a.overridePose = POSE.HAPPY; a.overrideTimer = 55; }
+            }
+          }
+
+          // カード真鍮枠ウォーク＆裏回り（railモード or 通常散歩で時折カード上端へ）
+          if (bId === 'rail' && cardRails.length > 0 && !a.onRail && Math.random() < 0.025) {
+            const rail = cardRails[Math.floor(Math.random() * cardRails.length)];
+            a.onRail = rail;
+            a.layer = 'fg';
+            a.tx = rail.left + 12;
+            a.ty = rail.y;
+          }
+
+          if (a.onRail) {
+            const dx = a.tx - a.x, dy = a.ty - a.y;
+            const dist = Math.hypot(dx, dy);
+            if (dist > 3) {
+              a.x += (dx / dist) * 1.45;
+              a.y += (dy / dist) * 1.45;
+              a.dir = dx >= 0 ? 'right' : 'left';
+              a.walkPhase += 0.2;
+            } else {
+              // 端に着いたら反対側へ歩くか、後ろ姿でカード裏へ回り込む
+              if (a.x <= a.onRail.left + 20) {
+                a.tx = a.onRail.right - 12;
+              } else if (a.x >= a.onRail.right - 20) {
+                if (Math.random() < 0.45) {
+                  a.dir = 'back';
+                  a.layer = 'bg';
+                  a.ty = a.onRail.y + 52;
+                  a.onRail = null;
+                } else {
+                  a.tx = a.onRail.left + 12;
+                }
+              } else if (Math.random() < 0.015) {
+                a.tx = Math.random() < 0.5 ? a.onRail.left + 12 : a.onRail.right - 12;
+              }
+            }
+            return;
+          }
+
+          // 通常4方向ルート散歩（目標地点へ歩く）
+          const dx = a.tx - a.x, dy = a.ty - a.y;
+          const dist = Math.hypot(dx, dy);
+          if (dist > 4) {
+            const sp = a.id === 2 ? 1.15 : 1.45;
+            a.x += (dx / dist) * sp;
+            a.y += (dy / dist) * sp;
+            a.dir = Math.abs(dx) >= Math.abs(dy) ? (dx >= 0 ? 'right' : 'left') : (dy >= 0 ? 'front' : 'back');
+            a.walkPhase += 0.2;
+            if (frameTick % 18 === i * 4) spawnDust(a.x, a.y);
+          } else {
+            if (bId !== 'skit' && bId !== 'hide' && Math.random() < 0.012) {
+              a.tx = 42 + Math.random() * (W - 84);
+              a.ty = groundTop + 20 + Math.random() * Math.max(40, groundBot - groundTop - 30);
+            } else if (Math.random() < 0.008) {
+              a.dir = ['front', 'left', 'right', 'back'][Math.floor(Math.random() * 4)];
+            }
+          }
+        });
+
+        // 誕生日・祝日は定期的に紙吹雪＆喜ぶ
+        if (checkSpecialDate() && frameTick % 150 === 0) {
+          spawnConfetti(14, false);
+          const lucky = actors[Math.floor(Math.random() * actors.length)];
+          setEmote(lucky, EMOTE.HEART, 90, true);
+        }
+
+        updateParticles();
+      }
+
+      function updateParticles() {
+        for (let i = ripples.length - 1; i >= 0; i--) {
+          ripples[i].r += 1.5;
+          ripples[i].alpha -= 0.04;
+          if (ripples[i].alpha <= 0) ripples.splice(i, 1);
+        }
+        for (let i = dustPuffs.length - 1; i >= 0; i--) {
+          dustPuffs[i].x += dustPuffs[i].vx;
+          dustPuffs[i].y += dustPuffs[i].vy;
+          dustPuffs[i].life--;
+          if (dustPuffs[i].life <= 0) dustPuffs.splice(i, 1);
+        }
+        for (let i = confetti.length - 1; i >= 0; i--) {
+          confetti[i].x += confetti[i].vx + Math.sin(frameTick * 0.1 + i) * 0.5;
+          confetti[i].y += confetti[i].vy;
+          confetti[i].life--;
+          if (confetti[i].life <= 0 || confetti[i].y > H + 20) confetti.splice(i, 1);
+        }
+      }
+
+      function resolveActorPoseAndFlip(a) {
+        if (photoFreeze) {
+          const poses = [POSE.HAPPY, POSE.FUN, POSE.HAPPY, POSE.LOAF];
+          return { pose: poses[a.id % 4], flip: false, bob: 0 };
+        }
+        if (a.overridePose !== null) return { pose: a.overridePose, flip: a.dir === 'left', bob: 0 };
+        if (a.pose === POSE.SLEEP || a.pose === POSE.LOAF) return { pose: a.pose, flip: false, bob: 0 };
+
+        const moving = Math.hypot(a.tx - a.x, a.ty - a.y) > 4 || scenePhase === 'exit' || (specialEvent && specialEvent.type === 'walk_dash') || BEHAVIORS[curBehaviorIdx].id === 'tag' || (BEHAVIORS[curBehaviorIdx].id === 'zoomies' && a.id === 3);
+        if (a.dir === 'back') return { pose: POSE.BACK, flip: false, bob: moving ? Math.round(Math.abs(Math.sin(a.walkPhase)) * 2) : 0 };
+        if (a.dir === 'front') {
+          const breath = Math.sin(frameTick * 0.06 + a.id) > 0.7 ? 1 : 0;
+          return { pose: POSE.FRONT, flip: false, bob: moving ? Math.round(Math.abs(Math.sin(a.walkPhase)) * 2) : breath };
+        }
+        // 横立ち ⇄ 歩き 2コマ本格歩行アニメ！
+        const flip = a.dir === 'left';
+        const frame2 = moving ? (Math.floor(a.walkPhase * 1.4) % 2 === 0 ? POSE.WALK : POSE.SIDE) : POSE.SIDE;
+        const bob = moving && frame2 === POSE.WALK ? 2 : 0;
+        return { pose: frame2, flip, bob };
+      }
+
+      function drawWorld() {
+        const bgCv = document.getElementById('bgPixelStage');
+        const fgCv = document.getElementById('fgPixelStage');
+        if (!bgCv || !fgCv) return;
+        const bgCtx = bgCv.getContext('2d');
+        const fgCtx = fgCv.getContext('2d');
+        bgCtx.clearRect(0, 0, W, H);
+        fgCtx.clearRect(0, 0, W, H);
+
+        // 1) ジオラマ描画（クロスフェード対応）
+        drawDiorama(bgCtx, curDioramaIdx, 1);
+        if (scenePhase === 'fade' && fadeAlpha > 0) {
+          drawDiorama(bgCtx, nextDioramaIdx, fadeAlpha);
+        }
+
+        // タップ波紋
+        ripples.forEach(rp => {
+          bgCtx.save();
+          bgCtx.strokeStyle = `rgba(252, 211, 77, ${rp.alpha.toFixed(2)})`;
+          bgCtx.lineWidth = 2;
+          bgCtx.beginPath();
+          bgCtx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
+          bgCtx.stroke();
+          bgCtx.restore();
+        });
+
+        // 足元砂埃
+        dustPuffs.forEach(dp => {
+          bgCtx.fillStyle = `rgba(226, 232, 240, ${(dp.life / dp.max * 0.45).toFixed(2)})`;
+          bgCtx.fillRect(Math.round(dp.x), Math.round(dp.y), 4, 4);
+        });
+
+        // 2) 4キャラを奥行き（Y座標）順に描画（bgレイヤー vs fgレイヤー）
+        const d = DIORAMAS[curDioramaIdx];
+        const isTheater = document.body.classList.contains('theater-mode');
+        const sorted = [...actors].sort((a, b) => a.y - b.y);
+
+        sorted.forEach(a => {
+          const targetCtx = (isTheater || a.layer === 'fg') ? fgCtx : bgCtx;
+          const { pose, flip, bob } = resolveActorPoseAndFlip(a);
+          const shadowDirX = (a.x / W - d.lx) * 1.4;
+          drawChar(targetCtx, a.id, pose, a.x, a.y - bob, SCALE, flip, d.rim, shadowDirX, 1);
+
+          // 鬼マーク
+          if (BEHAVIORS[curBehaviorIdx].id === 'tag' && a.isIt && !photoFreeze && !specialEvent) {
+            targetCtx.fillStyle = 'rgba(220, 38, 38, 0.88)';
+            targetCtx.fillRect(Math.round(a.x - 9), Math.round(a.y - 68), 18, 14);
+            targetCtx.fillStyle = '#ffffff';
+            targetCtx.font = 'bold 10px sans-serif';
+            targetCtx.textAlign = 'center';
+            targetCtx.fillText('鬼', Math.round(a.x), Math.round(a.y - 57));
+          }
+
+          // エモート描画（10x10ドットを2倍=20x20pxでキャラ頭上に浮かせる）
+          const em = photoFreeze ? (a.id % 2 === 0 ? EMOTE.SPARKLE : EMOTE.HEART) : a.emote;
+          if (em >= 0) {
+            const floatY = Math.round(Math.sin(frameTick * 0.14 + a.id) * 3);
+            const headOffset = a.id === 3 ? 38 : (a.id === 2 ? 48 : 62);
+            drawEmote(targetCtx, em, a.x, a.y - headOffset + floatY, 2, 1);
+          }
+        });
+
+        // 3) 紙吹雪（前景）
+        confetti.forEach(cf => {
+          fgCtx.fillStyle = cf.col;
+          fgCtx.fillRect(Math.round(cf.x), Math.round(cf.y), cf.size, cf.size);
+        });
+      }
+
+      function isEnabled() {
+        const isStudy = !state.drawerView && state.tab === 'study';
+        return Boolean(state.ui.pixelBg) && !state.ui.amoled && !isStudy;
+      }
+
+      function resize() {
+        const shell = document.querySelector('.app-shell');
+        const bgCv = document.getElementById('bgPixelStage');
+        const fgCv = document.getElementById('fgPixelStage');
+        if (!shell || !bgCv || !fgCv) return;
+        W = Math.round(shell.getBoundingClientRect().width) || Math.min(window.innerWidth, 480);
+        H = window.innerHeight;
+        bgCv.width = fgCv.width = W;
+        bgCv.height = fgCv.height = H;
+        scanCardRails();
+      }
+
+      function loop(ts) {
+        if (!isEnabled() || document.hidden) {
+          rafId = null;
+          return;
+        }
+        // 約30fpsに制御してスマホ発熱＆バッテリー消費を最小化
+        if (ts - lastFrameTime >= 32) {
+          lastFrameTime = ts;
+          updateWorld();
+          drawWorld();
+        }
+        rafId = requestAnimationFrame(loop);
+      }
+
+      function syncRunningState() {
+        const active = isEnabled();
+        document.body.classList.toggle('pixel-bg-on', active);
+        if (!active) {
+          if (rafId) { cancelAnimationFrame(rafId); rafId = null; }
+          if (document.body.classList.contains('theater-mode')) exitTheater();
+          return;
+        }
+        resize();
+        if (!rafId && !document.hidden) {
+          lastFrameTime = 0;
+          rafId = requestAnimationFrame(loop);
+        }
+      }
+
+      function toggleTheater() {
+        if (!isEnabled()) return;
+        const on = !document.body.classList.contains('theater-mode');
+        document.body.classList.toggle('theater-mode', on);
+        if (!on) photoFreeze = false;
+        const btn = document.getElementById('btnTheaterPhoto');
+        if (btn) btn.textContent = photoFreeze ? '▶ 動きを再開' : '📸 ハイチーズ';
+        vibrate(10); SFX.tap();
+        updateTheaterLabel();
+      }
+
+      function exitTheater() {
+        document.body.classList.remove('theater-mode');
+        photoFreeze = false;
+      }
+
+      function togglePhotoFreeze() {
+        photoFreeze = !photoFreeze;
+        vibrate(12);
+        if (photoFreeze) {
+          SFX.fanfare();
+          spawnConfetti(32, false);
+          actors.forEach((a, i) => {
+            a.onRail = null; a.layer = 'fg';
+            a.x = Math.round(W * 0.22 + i * (W * 0.19));
+            a.y = Math.round(H * 0.62);
+            a.tx = a.x; a.ty = a.y;
+          });
+        } else {
+          SFX.tap();
+        }
+        const btn = document.getElementById('btnTheaterPhoto');
+        if (btn) btn.textContent = photoFreeze ? '▶ 動きを再開' : '📸 ハイチーズ';
+        updateTheaterLabel();
+      }
+
+      function init() {
+        resize();
+        const picked = pickNextScene(true);
+        curDioramaIdx = picked.d;
+        curBehaviorIdx = picked.b;
+        placeActorsForBehavior(BEHAVIORS[curBehaviorIdx].id, false);
+        updateTheaterLabel();
+
+        // 1日1回「初回起動お出迎え演出」
+        try {
+          const lastW = localStorage.getItem('kl_welcome_date_v1');
+          const today = todayStr();
+          if (lastW !== today) {
+            localStorage.setItem('kl_welcome_date_v1', today);
+            setTimeout(() => trigger('welcome'), 450);
+          }
+        } catch (e) {}
+
+        window.addEventListener('resize', resize);
+        window.addEventListener('scroll', () => { railScanTick = 40; }, { passive: true });
+        document.addEventListener('visibilitychange', () => { syncRunningState(); });
+
+        // 余白シングルタップ（4方向散歩＆なでなで）＆余白ダブルタップ（背景シアターモード）
+        let lastBgTapTime = 0;
+        let singleTapTimer = null;
+        document.addEventListener('click', (e) => {
+          if (!isEnabled()) return;
+          if (e.target.closest('button, a, input, select, textarea, label, .modal-sheet, .drawer-panel, .card-header, .sched-row, .rank-card, .memo-card, .cal-cell, .week-btn, .seg-btn, .pill, .unit-chip, .quote-box, .weather-link, .tower-floor, .journey-box')) {
+            return;
+          }
+          // シアターモード中 or カード外余白のタップ
+          const inTheater = document.body.classList.contains('theater-mode');
+          const inCard = Boolean(e.target.closest('.card, .app-header, .bottom-nav'));
+          if (!inTheater && inCard) return;
+
+          const now = Date.now();
+          if (now - lastBgTapTime < 310) {
+            if (singleTapTimer) { clearTimeout(singleTapTimer); singleTapTimer = null; }
+            lastBgTapTime = 0;
+            toggleTheater();
+          } else {
+            lastBgTapTime = now;
+            const cx = e.clientX, cy = e.clientY;
+            singleTapTimer = setTimeout(() => {
+              singleTapTimer = null;
+              handleTap(cx, cy);
+            }, 220);
+          }
+        });
+
+        const photoBtn = document.getElementById('btnTheaterPhoto');
+        if (photoBtn) photoBtn.addEventListener('click', (e) => { e.stopPropagation(); togglePhotoFreeze(); });
+        const exitBtn = document.getElementById('btnTheaterExit');
+        if (exitBtn) exitBtn.addEventListener('click', (e) => { e.stopPropagation(); toggleTheater(); });
+
+        syncRunningState();
+      }
+
+      // 画面専用ミニキャンバス（【記録】積立 RPGタワー登頂 ＆ 【記録】歳月 人生の道）
+      let miniRaf = null;
+      let miniTick = 0;
+
+      function renderMiniCanvases() {
+        if (miniRaf) { cancelAnimationFrame(miniRaf); miniRaf = null; }
+        const lifeCv = document.getElementById('lifeRoadCanvas');
+        const towerCv = document.getElementById('towerHeroCanvas');
+        if (!lifeCv && !towerCv) return;
+
+        const stepMini = () => {
+          const lCv = document.getElementById('lifeRoadCanvas');
+          const tCv = document.getElementById('towerHeroCanvas');
+          if (!lCv && !tCv) { miniRaf = null; return; }
+          miniTick++;
+
+          // ① 【記録】歳月：人生の道・後ろ姿ウォーク＆ひなちゃん主役交代
+          if (lCv && sheetReady) {
+            const g = lCv.getContext('2d');
+            const w = lCv.width, h = lCv.height;
+            g.clearRect(0, 0, w, h);
+            const pct = Number(lCv.dataset.pct || 0) / 100;
+            const isHina = lCv.dataset.mode === 'hina';
+
+            // 夜空＆光の道
+            const bg = g.createLinearGradient(0, 0, 0, h);
+            bg.addColorStop(0, '#0a1020'); bg.addColorStop(1, '#161e32');
+            g.fillStyle = bg; g.fillRect(0, 0, w, h);
+            const roadY = h - 20;
+            g.fillStyle = 'rgba(148, 163, 184, 0.22)';
+            g.fillRect(18, roadY, w - 36, 6);
+            const curX = Math.round(24 + (w - 48) * Math.max(0.06, Math.min(0.94, pct)));
+            const rGrad = g.createLinearGradient(18, 0, curX, 0);
+            rGrad.addColorStop(0, isHina ? '#f472b6' : '#60a5fa');
+            rGrad.addColorStop(1, '#fcd34d');
+            g.fillStyle = rGrad;
+            g.fillRect(18, roadY, Math.max(8, curX - 18), 6);
+
+            // 歩いたり立ち止まって後ろ姿で未来を見つめるサイクル
+            const lookFuture = Math.floor(miniTick / 90) % 3 === 2;
+            const walkPose = lookFuture ? POSE.BACK : (Math.floor(miniTick / 12) % 2 === 0 ? POSE.WALK : POSE.SIDE);
+
+            if (!isHina) {
+              drawChar(g, 0, walkPose, curX, roadY + 2, 2, false, '#fcd34d', 0, 1);
+              if (lookFuture) drawEmote(g, EMOTE.SPARKLE, curX, roadY - 40, 1.5, 0.9);
+            } else {
+              // ひなちゃんモード：主役が陽菜へ交代し、少し後ろから川村・知里・うなが見守り歩く
+              drawChar(g, 2, walkPose, curX, roadY + 2, 2, false, '#fbcfe8', 0, 1);
+              drawChar(g, 1, walkPose, Math.max(24, curX - 34), roadY + 2, 2, false, '#fde68a', 0, 0.92);
+              drawChar(g, 0, walkPose, Math.max(16, curX - 64), roadY + 2, 2, false, '#bae6fd', 0, 0.88);
+              drawChar(g, 3, walkPose, Math.max(12, curX - 92), roadY + 2, 2, false, '#fde68a', 0, 0.88);
+              if (lookFuture) drawEmote(g, EMOTE.HEART, curX, roadY - 34, 1.5, 0.95);
+            }
+          }
+
+          // ② 【記録】積立：RPGタワー リアルタイム登頂＆評価損益プラス／マイナス連動演技
+          if (tCv && sheetReady) {
+            const g = tCv.getContext('2d');
+            const w = tCv.width, h = tCv.height;
+            g.clearRect(0, 0, w, h);
+            const cleared = Number(tCv.dataset.cleared || 0);
+            const pl = Number(tCv.dataset.pl || 0);
+            const climbed = tCv.dataset.climbed === '1';
+
+            // 階段ステージ
+            g.fillStyle = '#0c111f'; g.fillRect(0, 0, w, h);
+            for (let s = 0; s < 6; s++) {
+              const sx = 18 + s * 56;
+              const sy = h - 14 - s * 7;
+              g.fillStyle = s < cleared ? 'rgba(229, 193, 88, 0.5)' : 'rgba(148, 163, 184, 0.22)';
+              g.fillRect(sx, sy, 48, 6);
+            }
+            const stepIdx = Math.min(5, cleared);
+            const hx = 42 + stepIdx * 56;
+            const hy = h - 14 - stepIdx * 7;
+            const p = climbed ? POSE.HAPPY : (pl < 0 ? POSE.SAD : (Math.floor(miniTick / 14) % 2 === 0 ? POSE.WALK : POSE.SIDE));
+            drawChar(g, 0, p, hx, hy + 1, 2, false, pl >= 0 ? '#fcd34d' : '#94a3b8', 0, 1);
+            drawChar(g, 3, pl >= 0 ? POSE.HAPPY : POSE.LOAF, Math.max(24, hx - 30), hy + 3, 2, false, '#fde68a', 0, 0.92);
+            const em = climbed ? EMOTE.SPARKLE : (pl > 0 ? EMOTE.SPARKLE : (pl < 0 ? EMOTE.SWEAT : EMOTE.DOTS));
+            drawEmote(g, em, hx, hy - 40, 1.5, 0.95);
+          }
+
+          miniRaf = requestAnimationFrame(stepMini);
+        };
+        miniRaf = requestAnimationFrame(stepMini);
+      }
+
+      // ドット絵図鑑（全49枚ギャラリー＋組み合わせプレビュー）
+      function openGalleryModal() {
+        SFX.page();
+        let pvChar = 0, pvPose = 0, pvEmote = 0, pvWalkAnim = true;
+        let pvRaf = null, pvTick = 0;
+
+        openModal('ドット絵図鑑（全49枚ギャラリー）', `
+          <div class="card" style="margin-bottom:12px;padding:12px;">
+            <div class="row-between" style="margin-bottom:8px;">
+              <span class="tiny" style="color:var(--accent-gold-hi);font-weight:800;">ライブプレビュー（2コマ歩行＆エモート確認）</span>
+              <button type="button" class="btn btn-xs ${pvWalkAnim ? 'btn-amber' : 'btn-ghost'}" id="btnPvWalk">2コマ歩行: ON</button>
+            </div>
+            <div style="display:flex;align-items:center;gap:12px;">
+              <canvas id="galleryPreviewCv" width="110" height="110" style="border-radius:10px;border:1px solid var(--brass);background:#0c1222;flex-shrink:0;"></canvas>
+              <div style="flex:1;min-width:0;">
+                <div class="field" style="margin-bottom:7px;">
+                  <select id="pvCharSel" style="min-height:36px;padding:6px 10px;font-size:13px;">
+                    ${CHAR_DEFS.map(c => `<option value="${c.id}">${esc(c.name)}（${c.poses}ポーズ）</option>`).join('')}
+                  </select>
+                </div>
+                <div class="field" style="margin-bottom:7px;">
+                  <select id="pvPoseSel" style="min-height:36px;padding:6px 10px;font-size:13px;"></select>
+                </div>
+                <div class="field" style="margin-bottom:0;">
+                  <select id="pvEmoteSel" style="min-height:36px;padding:6px 10px;font-size:13px;">
+                    <option value="-1">エモートなし</option>
+                    ${EMOTE_NAMES.map((nm, i) => `<option value="${i}" ${i === 0 ? 'selected' : ''}>${i + 1}. ${esc(nm)}</option>`).join('')}
+                  </select>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="tiny" style="margin-bottom:6px;font-weight:700;color:var(--accent-sky);">キャラクター全37ポーズ（タップで上に拡大）</div>
+          <div id="galCharsGrid" style="display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:13px;"></div>
+
+          <div class="tiny" style="margin-bottom:6px;font-weight:700;color:var(--accent-gold-hi);">エモート全12種（タップで上に反映）</div>
+          <div id="galEmotesGrid" style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;"></div>
+        `, (body) => {
+          const charSel = body.querySelector('#pvCharSel');
+          const poseSel = body.querySelector('#pvPoseSel');
+          const emoteSel = body.querySelector('#pvEmoteSel');
+          const walkBtn = body.querySelector('#btnPvWalk');
+          const pvCv = body.querySelector('#galleryPreviewCv');
+
+          const syncPoseOptions = () => {
+            const c = CHAR_DEFS[pvChar];
+            poseSel.innerHTML = Array.from({ length: c.poses }, (_, i) => `<option value="${i}" ${i === pvPose ? 'selected' : ''}>${esc(POSE_NAMES[i])}</option>`).join('');
+          };
+          syncPoseOptions();
+
+          // 37キャラポーズ描画
+          const cGrid = body.querySelector('#galCharsGrid');
+          CHAR_DEFS.forEach(c => {
+            for (let p = 0; p < c.poses; p++) {
+              const btn = document.createElement('button');
+              btn.type = 'button';
+              btn.className = 'gal-tile';
+              btn.innerHTML = `<canvas width="48" height="60" style="width:40px;height:50px;display:block;margin:0 auto;"></canvas><span class="tiny fit-line" style="font-size:10px;margin-top:2px;">${esc(c.name)}・${esc(POSE_NAMES[p])}</span>`;
+              const g = btn.querySelector('canvas').getContext('2d');
+              drawChar(g, c.id, p, 24, 58, 3, false, '#fcd34d', 0, 1);
+              btn.addEventListener('click', () => {
+                SFX.tap(); pvChar = c.id; pvPose = p; pvWalkAnim = false;
+                charSel.value = String(c.id); syncPoseOptions(); poseSel.value = String(p);
+                walkBtn.textContent = '2コマ歩行: OFF'; walkBtn.className = 'btn btn-xs btn-ghost';
+              });
+              cGrid.appendChild(btn);
+            }
+          });
+
+          // 12エモート描画
+          const eGrid = body.querySelector('#galEmotesGrid');
+          EMOTE_NAMES.forEach((nm, i) => {
+            const btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'gal-tile';
+            btn.innerHTML = `<canvas width="36" height="36" style="width:30px;height:30px;display:block;margin:2px auto;"></canvas><span class="tiny fit-line" style="font-size:10px;">${esc(nm)}</span>`;
+            const g = btn.querySelector('canvas').getContext('2d');
+            drawEmote(g, i, 18, 32, 3, 1);
+            btn.addEventListener('click', () => {
+              SFX.tap(); pvEmote = i; emoteSel.value = String(i);
+            });
+            eGrid.appendChild(btn);
+          });
+
+          charSel.addEventListener('change', () => { pvChar = Number(charSel.value); pvPose = 0; syncPoseOptions(); });
+          poseSel.addEventListener('change', () => { pvPose = Number(poseSel.value); pvWalkAnim = false; walkBtn.textContent = '2コマ歩行: OFF'; walkBtn.className = 'btn btn-xs btn-ghost'; });
+          emoteSel.addEventListener('change', () => { pvEmote = Number(emoteSel.value); });
+          walkBtn.addEventListener('click', () => {
+            SFX.tap(); pvWalkAnim = !pvWalkAnim;
+            walkBtn.textContent = pvWalkAnim ? '2コマ歩行: ON' : '2コマ歩行: OFF';
+            walkBtn.className = 'btn btn-xs ' + (pvWalkAnim ? 'btn-amber' : 'btn-ghost');
+          });
+
+          const drawPv = () => {
+            if (!pvCv.isConnected) { pvRaf = null; return; }
+            pvTick++;
+            const g = pvCv.getContext('2d');
+            g.clearRect(0, 0, 110, 110);
+            const p = pvWalkAnim ? (Math.floor(pvTick / 14) % 2 === 0 ? POSE.WALK : POSE.SIDE) : pvPose;
+            const bob = pvWalkAnim && p === POSE.WALK ? 2 : 0;
+            drawChar(g, pvChar, p, 55, 102 - bob, 3, false, '#fcd34d', 0, 1);
+            if (pvEmote >= 0) {
+              const fy = Math.round(Math.sin(pvTick * 0.14) * 3);
+              drawEmote(g, pvEmote, 55, 34 + fy, 2, 1);
+            }
+            pvRaf = requestAnimationFrame(drawPv);
+          };
+          pvRaf = requestAnimationFrame(drawPv);
+        });
+      }
+
+      return { init, syncRunningState, trigger, renderMiniCanvases, openGalleryModal, toggleTheater, exitTheater };
+    })();
+
+
     // =========================================================================
     // 5. API同期・オフラインキュー・Undoスナックバー
     // =========================================================================
@@ -1842,6 +3638,7 @@
       if (!isConnected()) { updateSyncIndicator(); return false; }
       if (!navigator.onLine) {
         updateSyncIndicator();
+        PixelWorld.trigger('offline');
         if (!silent) showSnack('オフラインのため端末キャッシュを表示中');
         return false;
       }
@@ -1849,6 +3646,7 @@
       state.syncing = true;
       state.syncError = false;
       updateSyncIndicator();
+      PixelWorld.trigger('sync_start');
 
       try {
         if (state.queue.length > 0) {
@@ -1874,6 +3672,7 @@
         state.initialLoading = false;
         updateSyncIndicator();
         render();
+        PixelWorld.trigger('sync_ok');
         if (!silent) { SFX.success(); showSnack('最新データと同期しました'); }
         return true;
       } catch (err) {
@@ -1954,6 +3753,7 @@
       document.body.classList.toggle('study-focus', !state.drawerView && state.tab === 'study');
       applyAmbientTheme();
       startDustParticles();
+      PixelWorld.syncRunningState();
 
       const accentMap = {
         quotes: '#fcd34d', sim: '#60a5fa', life: '#fbbf24', settings: '#94a3b8',
@@ -2562,6 +4362,7 @@
           state.quoteIdx = pickRandomQuoteIdx(pool.length, state.quoteIdx);
           state.quoteExpanded = false;
           state.quoteJustChanged = true;
+          PixelWorld.trigger('quote_next');
           render();
         });
       }
@@ -2599,6 +4400,7 @@
             kcal: kcal,
             memo: ''
           });
+          PixelWorld.trigger('walk_dash', { place: quickName, km: defaultCourse.km });
           showSnack(`${quickName}（${kcal}kcal）を記録しました`, () => {
             deleteLocalAndSync('02_ウォーキング', saved.id);
             render();
@@ -2837,6 +4639,7 @@
           state.walkSelectedDate = date;
           state.walkMonth = date.slice(0, 7);
           closeModal();
+          PixelWorld.trigger('walk_dash', { place, km });
           showSnack(`${place}（${kcal}kcal）を記録しました`);
           render();
         });
@@ -3058,8 +4861,10 @@
           body: text,
           is_milestone: false
         });
+        const savedTag = isDiary ? '通常日記' : state.hinaGrowthTag;
         setDraft('hina_full', '');
         state.hinaCalMonth = date.slice(0, 7);
+        PixelWorld.trigger('hina_celebrate', { tag: savedTag });
         showSnack('ひな日記を記録しました');
         render();
       });
@@ -3785,6 +5590,7 @@
           if (draftKey) setDraft(draftKey, '');
           state.evalCat = ct;
           closeModal();
+          if (st === '評価済') PixelWorld.trigger('eval_react', { score });
           showSnack(score === 100 ? '殿堂入り100点を登録しました！' : (isCompleting ? '評価へ移行しました' : '保存しました'));
           render();
         });
@@ -3887,6 +5693,7 @@
         vibrate(10); SFX.success();
         upsertLocalAndSync('08_メモ', { created_at: nowIso(), tag, body: bodyText, url, pinned: false });
         setDraft('memo_quick', '');
+        PixelWorld.trigger('memo_save');
         showSnack(`「${tag}」として保存しました`);
         render();
       });
@@ -4016,12 +5823,17 @@
     }
 
     // ② 【記録】積立（保有銘柄＋複利シミュレーター＋生活費攻略RPGタワー）
-    function buildRpgTowerHtml(baseCapital, ratePct) {
+    let lastTowerCleared = -1;
+    function buildRpgTowerHtml(baseCapital, ratePct, totalPL = 0) {
       const monthlyYield = Math.round((baseCapital * (ratePct / 100)) / 12);
       const clearedCount = TOWER_FLOORS.filter(f => monthlyYield >= f.monthly).length;
       const nextFloorIdx = TOWER_FLOORS.findIndex(f => monthlyYield < f.monthly);
+      const climbedNow = lastTowerCleared >= 0 && clearedCount > lastTowerCleared;
+      if (climbedNow) SFX.fanfare();
+      lastTowerCleared = clearedCount;
 
       return `
+        <canvas id="towerHeroCanvas" class="mini-pixel-strip" width="380" height="68" data-cleared="${clearedCount}" data-pl="${Math.round(totalPL)}" data-climbed="${climbedNow ? '1' : '0'}" style="margin-bottom:10px;"></canvas>
         <div class="row-between" style="margin-bottom:8px;">
           <div>
             <div class="tiny">想定 月間不労所得（年利 ${Number(ratePct).toFixed(1)}%換算）</div>
@@ -4138,7 +5950,7 @@
             <button class="seg-btn ${state.towerSource === 'sim' ? 'active' : ''}" data-tsrc="sim">${years}年後シミュレーション</button>
             <button class="seg-btn ${state.towerSource === 'current' ? 'active' : ''}" data-tsrc="current">現在の保有評価額</button>
           </div>
-          <div id="rpgTowerBody">${buildRpgTowerHtml(towerCap, rate)}</div>
+          <div id="rpgTowerBody">${buildRpgTowerHtml(towerCap, rate, totalPL)}</div>
         </div>
       `;
 
@@ -4186,7 +5998,8 @@
           <div class="chart-wrap" style="margin-bottom:12px;">${buildSimChartSvg(pts)}</div>
         `;
         const nextCap = state.towerSource === 'current' ? totalVal : fp.total;
-        main.querySelector('#rpgTowerBody').innerHTML = buildRpgTowerHtml(nextCap, s.rate);
+        main.querySelector('#rpgTowerBody').innerHTML = buildRpgTowerHtml(nextCap, s.rate, totalPL);
+        PixelWorld.renderMiniCanvases();
       };
       const bindSlider = (id, key) => {
         main.querySelector('#' + id).addEventListener('input', e => { state.sim[key] = Number(e.target.value); updateSimOutput(); });
@@ -4373,6 +6186,10 @@
               <span><span style="color:#64748b;">●</span> 残り ${remainYears.toFixed(1)}年（${remainDays.toLocaleString()}日）</span>
             </div>
           </div>
+          <div style="margin-top:11px;">
+            <div class="tiny fit-line" style="margin-bottom:5px;color:var(--accent-gold-hi);font-weight:700;">${isSelf ? '人生の道（現在地から未来を見つめる）' : '陽菜の成長の道（家族みんなで見守りウォーク）'}</div>
+            <canvas id="lifeRoadCanvas" class="mini-pixel-strip" width="380" height="68" data-pct="${pctNum.toFixed(1)}" data-mode="${isSelf ? 'self' : 'hina'}"></canvas>
+          </div>
         </div>
 
         <div class="kpi-grid-3">
@@ -4467,6 +6284,10 @@
             <label class="switch"><input type="checkbox" id="swAmoled" ${state.ui.amoled ? 'checked' : ''} /><span class="slider"></span></label>
           </div>
           <div class="event-row">
+            <div style="min-width:0;flex:1;overflow:hidden;"><div class="fit-line" style="font-weight:700;">背景ドット絵アニメーション</div><div class="tiny fit-line">全49枚・自動100シーン（学習中/AMOLED時は自動OFF）</div></div>
+            <label class="switch"><input type="checkbox" id="swPixelBg" ${state.ui.pixelBg ? 'checked' : ''} /><span class="slider"></span></label>
+          </div>
+          <div class="event-row">
             <div style="min-width:0;flex:1;overflow:hidden;"><div class="fit-line" style="font-weight:700;">HD-2D 光の粒子エフェクト</div><div class="tiny fit-line">黄金の浮遊粒子で奥行きを演出</div></div>
             <label class="switch"><input type="checkbox" id="swDust" ${state.ui.dust ? 'checked' : ''} /><span class="slider"></span></label>
           </div>
@@ -4482,6 +6303,7 @@
             <div style="min-width:0;flex:1;overflow:hidden;"><div class="fit-line" style="font-weight:700;">画面スリープ防止（学習中）</div><div class="tiny fit-line">学習タブ表示中の自動消灯を防止</div></div>
             <label class="switch"><input type="checkbox" id="swWake" ${state.ui.wakeLock ? 'checked' : ''} /><span class="slider"></span></label>
           </div>
+          <button type="button" class="btn btn-amber btn-sm btn-block" id="btnOpenPixelGallery" style="margin-top:10px;">📖 ドット絵図鑑（全49枚ギャラリー）</button>
         </div>
 
         <div class="card">
@@ -4577,7 +6399,9 @@
         });
       };
       bindUiSw('swAmoled', 'amoled');
+      bindUiSw('swPixelBg', 'pixelBg');
       bindUiSw('swDust', 'dust');
+      main.querySelector('#btnOpenPixelGallery').addEventListener('click', () => PixelWorld.openGalleryModal());
       bindUiSw('swSfx', 'sfx');
       bindUiSw('swHolo', 'holo');
       bindUiSw('swWake', 'wakeLock');
@@ -4692,6 +6516,7 @@
         { kw: 'hina ひな 日記', label: '🩷 ひな日記を書く', run: () => { closeModal(); navigateTab('hina'); } },
         { kw: 'study 学習 クイズ', label: '📘 学習タブを開く', run: () => { closeModal(); navigateTab('study'); } },
         { kw: 'life 歳月 人生 円グラフ', label: '⏳ 【記録】歳月を開く', run: () => { closeModal(); openDrawerView('life'); } },
+        { kw: 'gallery 図鑑 ドット絵 49', label: '📖 ドット絵図鑑（全49枚）を開く', run: () => { closeModal(); PixelWorld.openGalleryModal(); } },
         { kw: 'amoled 黒 テーマ', label: state.ui.amoled ? '✨ HD-2D 通常ダークへ切替' : '🌑 AMOLED 純黒モードへ切替', run: () => { closeModal(); state.ui.amoled = !state.ui.amoled; saveJson(KEYS.UI, state.ui); applyTheme(); showSnack(state.ui.amoled ? 'AMOLED純黒ON' : 'HD-2DモードON'); } },
         { kw: 'recovery 復元 引っ越し バックアップ', label: '🛟 新Gemini用復元プロンプトをコピー', run: async () => { closeModal(); try { await navigator.clipboard.writeText(buildGeminiRecoveryPrompt()); showSnack('復元プロンプトをコピーしました'); } catch (e) { openDrawerView('settings'); } } }
       ];
@@ -4864,7 +6689,7 @@
         else if (state.drawerView === 'sim') renderSimView(main);
         else if (state.drawerView === 'life') renderLifeView(main);
         else if (state.drawerView === 'settings') renderSettingsView(main);
-        requestAnimationFrame(() => fitSingleLines(main));
+        requestAnimationFrame(() => { fitSingleLines(main); PixelWorld.renderMiniCanvases(); });
         return;
       }
 
@@ -4882,6 +6707,7 @@
     handleLaunchParams();
     registerSW();
     initHoloSensor();
+    PixelWorld.init();
     applyTheme();
     manageWakeLock();
     if (isConnected() && !state.cache.lastSync) state.initialLoading = true;
