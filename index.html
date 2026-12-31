@@ -1101,37 +1101,27 @@
     body.pixel-bg-on:not(.amoled):not(.study-focus) #bgPixelStage,
     body.pixel-bg-on:not(.amoled):not(.study-focus) #fgPixelStage { display: block; }
 
-    /* 背景投影型・視認性＆ドット絵両立すりガラス（落ち着いた10種ジオラマ背景＋くっきり文字影） */
+    /* 背景投影型 v2.5.1：v2.2準拠のくっきり読みやすいダークUI ＋ ぼかし撤去 ＋ 前景くっきり4キャラ投影 */
     body.pixel-bg-on:not(.amoled):not(.study-focus) .app-shell {
       background: transparent;
     }
     body.pixel-bg-on:not(.amoled):not(.study-focus) .app-header {
-      background: linear-gradient(180deg, rgba(14, 18, 28, 0.78), rgba(10, 13, 21, 0.72));
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
+      background: linear-gradient(180deg, rgba(14, 18, 28, 0.90), rgba(10, 13, 21, 0.86));
     }
     body.pixel-bg-on:not(.amoled):not(.study-focus) .bottom-nav {
-      background: linear-gradient(180deg, rgba(12, 16, 26, 0.82), rgba(8, 10, 16, 0.88));
-      backdrop-filter: blur(6px);
-      -webkit-backdrop-filter: blur(6px);
+      background: linear-gradient(180deg, rgba(12, 16, 26, 0.92), rgba(8, 10, 16, 0.95));
     }
     body.pixel-bg-on:not(.amoled):not(.study-focus) .card,
     body.pixel-bg-on:not(.amoled):not(.study-focus) .memo-card,
     body.pixel-bg-on:not(.amoled):not(.study-focus) .rank-card:not(.score-100),
     body.pixel-bg-on:not(.amoled):not(.study-focus) .accordion-item {
-      background: linear-gradient(165deg, rgba(16, 22, 36, 0.62) 0%, rgba(11, 16, 27, 0.66) 60%, rgba(9, 13, 22, 0.70) 100%);
-      backdrop-filter: blur(2.2px);
-      -webkit-backdrop-filter: blur(2.2px);
+      background: linear-gradient(165deg, rgba(18, 24, 38, 0.72) 0%, rgba(12, 17, 29, 0.76) 60%, rgba(10, 14, 24, 0.78) 100%);
     }
     body.pixel-bg-on:not(.amoled):not(.study-focus) .rank-card.score-100 {
-      background: linear-gradient(135deg, rgba(229, 193, 88, 0.24), rgba(16, 21, 34, 0.66) 60%);
-      backdrop-filter: blur(2.2px);
-      -webkit-backdrop-filter: blur(2.2px);
+      background: linear-gradient(135deg, rgba(229, 193, 88, 0.24), rgba(16, 21, 34, 0.74) 60%);
     }
     body.pixel-bg-on:not(.amoled):not(.study-focus) .page-banner {
-      background: linear-gradient(95deg, rgba(96, 165, 250, 0.20), rgba(12, 17, 28, 0.66) 85%);
-      backdrop-filter: blur(2.2px);
-      -webkit-backdrop-filter: blur(2.2px);
+      background: linear-gradient(95deg, rgba(96, 165, 250, 0.20), rgba(12, 17, 28, 0.76) 85%);
     }
     body.pixel-bg-on:not(.amoled):not(.study-focus) .quote-box,
     body.pixel-bg-on:not(.amoled):not(.study-focus) .weather-link,
@@ -1144,13 +1134,10 @@
     body.pixel-bg-on:not(.amoled):not(.study-focus) .tower-floor:not(.cleared):not(.active),
     body.pixel-bg-on:not(.amoled):not(.study-focus) .guide-step,
     body.pixel-bg-on:not(.amoled):not(.study-focus) .seg-bar {
-      background: rgba(12, 17, 28, 0.44);
+      background: rgba(12, 17, 28, 0.36);
     }
     body.pixel-bg-on:not(.amoled):not(.study-focus) .cal-cell:not(.selected):not(.empty) {
-      background: rgba(15, 21, 34, 0.46);
-    }
-    body.pixel-bg-on:not(.amoled):not(.study-focus) .app-main {
-      text-shadow: 0 1px 2px rgba(0, 0, 0, 0.88);
+      background: rgba(15, 21, 34, 0.42);
     }
 
     /* ドロワー最上部の【ホーム】ボタン */
@@ -1326,7 +1313,7 @@
     // =========================================================================
     // 1. 定数・ストレージキー・グローバル状態
     // =========================================================================
-    const APP_VERSION = '2.5.0';
+    const APP_VERSION = '2.5.1';
     const WALK_COLOR_DEFAULT = '#38bdf8';
     const WALK_COLOR_OTHER = '#fbbf24';
     const FIXED_WALK_WEIGHT_KG = 60; // 60-70kgの下限値固定（消費カロリー過大評価防止）
@@ -2072,11 +2059,11 @@
           ctx.fill();
         }
 
-        // HD-2D 1px逆光リムライト（黒衣装でも背景でくっきり浮かび上がる）
+        // HD-2D 1px逆光リムライト（オールブラック衣装もダーク画面上でくっきり際立つ）
         if (rimColor) {
           const rimCv = getRimSprite(def.row, safePose, flip, rimColor);
           ctx.save();
-          ctx.globalAlpha = alpha * 0.62;
+          ctx.globalAlpha = alpha * 0.82;
           ctx.drawImage(rimCv, 0, 0, 18, 22, dx - scale, dy - scale, 18 * scale, 22 * scale);
           ctx.restore();
         }
@@ -2148,7 +2135,7 @@
         overrideTimer: 0,
         emote: -1,
         emoteTimer: 0,
-        layer: 'bg', // 'bg' | 'fg'
+        layer: 'fg', // 'bg' | 'fg'（常時くっきり表示・かくれんぼ隠れ時のみbgへ潜る）
         onRail: null,
         walkPhase: i * 1.4,
         isIt: i === 3,
@@ -2362,22 +2349,21 @@
       }
 
       function placeActorsForBehavior(bId, enterFromLeft = false) {
-        const groundTop = Math.round(H * 0.44);
-        const groundBot = H - 96;
-        const midY = Math.round((groundTop + groundBot) * 0.55);
+        const groundTop = 128;
+        const groundBot = H - 82;
 
         actors.forEach((a, i) => {
           a.onRail = null;
-          a.layer = 'bg';
+          a.layer = 'fg';
           a.overridePose = null;
           a.overrideTimer = 0;
           if (bId === 'sleep') {
-            // 回答②-1：睡眠ポーズは必ず地面エリア定位置に川の字で並べる
-            a.tx = Math.round(W * 0.20 + i * (W * 0.20));
-            a.ty = Math.round(H * 0.64);
+            // 回答②-1：睡眠ポーズは必ず地面エリア定位置（画面下部）に川の字でくっきり並べる
+            a.tx = Math.round(W * 0.18 + i * (W * 0.21));
+            a.ty = Math.round(H - 86);
           } else if (bId === 'view4') {
-            a.tx = Math.round(W * 0.22 + i * (W * 0.19));
-            a.ty = Math.round(H * 0.62);
+            a.tx = Math.round(W * 0.18 + i * (W * 0.21));
+            a.ty = Math.round(H - 88);
           } else if (bId === 'game') {
             const xs = [0.22, 0.40, 0.60, 0.78];
             const ys = [0.64, 0.67, 0.67, 0.64];
@@ -2858,7 +2844,7 @@
           }
           if (specialEvent.timer <= 0) {
             specialEvent = null;
-            actors.forEach(a => { a.layer = 'bg'; a.overridePose = null; a.overrideTimer = 0; });
+            actors.forEach(a => { a.layer = 'fg'; a.overridePose = null; a.overrideTimer = 0; });
             placeActorsForBehavior(BEHAVIORS[curBehaviorIdx].id, false);
             updateTheaterLabel();
           }
@@ -2874,7 +2860,7 @@
           nextBehaviorIdx = picked.b;
           scenePhase = 'exit';
           phaseTimer = 0;
-          actors.forEach(a => { a.onRail = null; a.layer = 'bg'; a.tx = W + 70; a.ty = Math.min(H - 96, Math.max(H * 0.48, a.y)); });
+          actors.forEach(a => { a.onRail = null; a.layer = 'fg'; a.tx = W + 70; a.ty = Math.min(H - 84, Math.max(140, a.y)); });
         } else if (scenePhase === 'exit') {
           let allOut = true;
           actors.forEach(a => {
@@ -2926,8 +2912,8 @@
 
         // 通常プレイ中（10種行動AI）
         const bId = BEHAVIORS[curBehaviorIdx].id;
-        const groundTop = Math.round(H * 0.44);
-        const groundBot = H - 96;
+        const groundTop = 128;
+        const groundBot = H - 82;
 
         // 4コマ無声ミニコント（サイレント・スキット）タイムライン
         if (bId === 'skit') {
@@ -2969,7 +2955,7 @@
               una.ty = rail.y;
             } else {
               una.onRail = null;
-              una.layer = 'bg';
+              una.layer = 'fg';
             }
           }
           if (Math.hypot(una.tx - una.x, una.ty - una.y) < 5 && una.overrideTimer <= 0 && Math.random() < 0.012) {
@@ -3131,8 +3117,8 @@
               } else if (a.x >= a.onRail.right - 20) {
                 if (Math.random() < 0.45) {
                   a.dir = 'back';
-                  a.layer = 'bg';
-                  a.ty = a.onRail.y + 52;
+                  a.layer = 'fg';
+                  a.ty = Math.min(H - 84, a.onRail.y + 72);
                   a.onRail = null;
                 } else {
                   a.tx = a.onRail.left + 12;
@@ -3256,7 +3242,8 @@
           const targetCtx = (isTheater || a.layer === 'fg') ? fgCtx : bgCtx;
           const { pose, flip, bob } = resolveActorPoseAndFlip(a);
           const shadowDirX = (a.x / W - d.lx) * 1.4;
-          drawChar(targetCtx, a.id, pose, a.x, a.y - bob, SCALE, flip, d.rim, shadowDirX, 1);
+          const charAlpha = (isTheater || specialEvent || a.onRail || a.y > H - 105) ? 1.0 : 0.92;
+          drawChar(targetCtx, a.id, pose, a.x, a.y - bob, SCALE, flip, d.rim, shadowDirX, charAlpha);
 
           // 鬼マーク
           if (BEHAVIORS[curBehaviorIdx].id === 'tag' && a.isIt && !photoFreeze && !specialEvent) {
@@ -3396,10 +3383,19 @@
           if (e.target.closest('button, a, input, select, textarea, label, .modal-sheet, .drawer-panel, .card-header, .sched-row, .rank-card, .memo-card, .cal-cell, .week-btn, .seg-btn, .pill, .unit-chip, .quote-box, .weather-link, .tower-floor, .journey-box')) {
             return;
           }
-          // シアターモード中 or カード外余白のタップ
+          // シアターモード中 or カード外余白のタップ（キャラ直接タップはカード上でも反応）
           const inTheater = document.body.classList.contains('theater-mode');
           const inCard = Boolean(e.target.closest('.card, .app-header, .bottom-nav'));
-          if (!inTheater && inCard) return;
+          if (!inTheater && inCard) {
+            const shell = document.querySelector('.app-shell');
+            if (shell) {
+              const rect = shell.getBoundingClientRect();
+              const tx = e.clientX - rect.left, ty = e.clientY - rect.top;
+              const hitChar = actors.some(a => Math.hypot(a.x - tx, (a.y - 26) - ty) < 36);
+              if (hitChar) { handleTap(e.clientX, e.clientY); }
+            }
+            return;
+          }
 
           const now = Date.now();
           if (now - lastBgTapTime < 310) {
