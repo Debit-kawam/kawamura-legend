@@ -1,16 +1,15 @@
 /**
- * Debit_kawam（川村伝説） - Backend API & Setup Script (v2.1.0)
+ * Debit_kawam（川村伝説） - Backend API & Setup Script (v2.2.0)
  * コンテナバインドスクリプト（スプレッドシートの「拡張機能 > Apps Script」に配置）
  *
- * 【v2.1.0 主な変更点】
- * - 03_体重体脂肪 シートをスキーマから削除（setupAll実行時にシートも自動削除）
- * - カレンダー取得を拡張：今日含む7日間の予定（weekEvents・複数日イベント対応）＆アルビレックス直近5試合（HOME/AWAY判定）
- * - 毎週日曜の自動バックアップを完全自律化：
- *   スプレッドシート5世代コピー＋JSONデータ保存＋GitHub最新ソース取得＋新Gemini用「00_復元手順_まずこれを読む.txt」自動生成
+ * 【v2.2.0 主な変更点】
+ * - カレンダー取得範囲を400日先（約1年1ヶ月先）まで拡張し、アルビレックス新潟の全登録試合を取得
+ * - 【管理】スケジュール用に 8つ目ボタン用データ（monthAfterEvents：7日後〜31日後・予定がある日のみ・複数日予定は開始日と最終日のみ表示）を生成
+ * - 不要となった【一覧】スケジュール用（countdownEvents）の生成を廃止しレスポンス軽量化
  */
 
 const TZ = 'Asia/Tokyo';
-const API_VERSION = '2.1.0';
+const API_VERSION = '2.2.0';
 
 // シート定義（03_体重体脂肪を削除済・既存シートに不足列があれば末尾へ安全に自動追加）
 const SHEET_SCHEMAS = {
@@ -27,7 +26,7 @@ const SHEET_SCHEMAS = {
 const DATA_SHEETS = Object.keys(SHEET_SCHEMAS).filter(name => name !== '01_設定');
 
 // ============================================================================
-// 1. セットアップ / マイグレーション関数（既存データを保持しつつ v2.1.0 へ更新）
+// 1. セットアップ / マイグレーション関数（既存データを保持しつつ v2.2.0 へ更新）
 // ============================================================================
 function setupAll() {
   const ss = SpreadsheetApp.getActiveSpreadsheet();
@@ -42,7 +41,7 @@ function setupAll() {
     ensureSheetHeaders_(sheet, sheetName, required);
   });
 
-  // 不要となった「03_体重体脂肪」シートを自動削除
+  // 不要シート「03_体重体脂肪」があれば削除
   const weightSheet = ss.getSheetByName('03_体重体脂肪');
   if (weightSheet && ss.getSheets().length > 1) {
     ss.deleteSheet(weightSheet);
@@ -60,7 +59,7 @@ function setupAll() {
 
   const token = getSettingMap_(ss)['api_token'];
   Logger.log('===============================================');
-  Logger.log('【セットアップ / v2.1.0 更新完了】既存データを保持したまま構成を更新しました。');
+  Logger.log('【セットアップ / v2.2.0 更新完了】既存データを保持したまま構成を更新しました。');
   Logger.log('秘密トークン (api_token): ' + token);
   Logger.log('===============================================');
 }
@@ -115,13 +114,13 @@ function initSettings_(ss, now) {
 
   const defaults = [
     ['api_token', generateToken_(32), 'PWA接続用の秘密トークン（第三者に非公開）'],
-    ['hina_birthday', '2025-07-30', '誕生日(YYYY-MM-DD) ひな日記の月齢計算＆歳月グリッドに使用'],
+    ['hina_birthday', '2025-07-30', '誕生日(YYYY-MM-DD) ひな日記の月齢計算＆【記録】歳月に使用'],
     ['mets_value', '4.3', '早歩きMETs係数（消費カロリー計算固定値・体重60kg固定）'],
     ['walking_courses', JSON.stringify([
       { name: '定番コース', km: 8.6, color: '#38bdf8' }
     ]), 'ウォーキング定番コースJSON（name, km, color）'],
     ['exclude_today_keywords', JSON.stringify(['【試合】']), 'スケジュールから除外するキーワード'],
-    ['albirex_keyword', 'アルビレックス新潟', 'ホーム次節カード抽出キーワード'],
+    ['albirex_keyword', 'アルビレックス新潟', 'ホーム試合日程カード抽出キーワード'],
     ['sim_defaults', JSON.stringify({ initial: 0, monthly: 50000, rate: 3, years: 20 }), '複利シミュレーター初期値'],
     ['weather_links', JSON.stringify([
       { name: '気象庁', url: 'https://www.jma.go.jp/bosai/forecast/#area_type=offices&area_code=270000' },
@@ -398,7 +397,7 @@ function doPost(e) {
 }
 
 // ============================================================================
-// 4. データ取得・カレンダー読み取り（週間7日分展開＋180日一覧＋アルビ直近5試合）
+// 4. データ取得・カレンダー読み取り（7日間全日＋7〜31日後開始/最終日＋アルビ400日全試合）
 // ============================================================================
 function buildSyncPayload_(ss, settings) {
   const data = {};
@@ -427,7 +426,7 @@ function readMainCalendar_(settings) {
   const result = {
     todayEvents: [],
     weekEvents: {},
-    countdownEvents: [],
+    monthAfterEvents: [],
     albirexNext: null,
     albirexUpcoming: []
   };
@@ -444,7 +443,7 @@ function readMainCalendar_(settings) {
     const todayStart = new Date(todayStr + 'T00:00:00+09:00');
     const dayMs = 24 * 60 * 60 * 1000;
 
-    // 7日分のキーを事前初期化
+    // 1〜7つ目ボタン用：今日〜6日後（7日分・全日展開）
     const weekDays = [];
     for (let d = 0; d < 7; d++) {
       const dayStart = new Date(todayStart.getTime() + d * dayMs);
@@ -454,12 +453,18 @@ function readMainCalendar_(settings) {
       weekDays.push({ dateStr: dStr, startMs: dayStart.getTime(), endMs: dayEnd.getTime() });
     }
 
-    // 複数日またぎの予定も漏らさないよう、少し前（7日前）〜181日先まで取得
-    const fetchStart = new Date(todayStart.getTime() - 7 * dayMs);
-    const futureEnd = new Date(todayStart.getTime() + 181 * dayMs);
+    // 8つ目ボタン用：7日後〜31日後（今後1ヶ月分・開始日と最終日のみ）
+    const afterStartStr = Utilities.formatDate(new Date(todayStart.getTime() + 7 * dayMs), TZ, 'yyyy-MM-dd');
+    const afterEndStr = Utilities.formatDate(new Date(todayStart.getTime() + 31 * dayMs), TZ, 'yyyy-MM-dd');
+    const afterMap = {};
+    const seenAfter = {};
+
+    // アルビレックス全試合を網羅するため 400日先まで取得（複数日またぎの開始取得用に14日前から）
+    const fetchStart = new Date(todayStart.getTime() - 14 * dayMs);
+    const futureEnd = new Date(todayStart.getTime() + 401 * dayMs);
     const events = cal.getEvents(fetchStart, futureEnd);
-    const seenSchedule = {};
     const seenWeek = {};
+    const seenAlbi = {};
 
     events.forEach(ev => {
       const title = ev.getTitle() || '';
@@ -469,6 +474,11 @@ function readMainCalendar_(settings) {
       const startMs = start.getTime();
       const endMs = end.getTime();
       const startDateStr = Utilities.formatDate(start, TZ, 'yyyy-MM-dd');
+
+      // 終了日の実日付（終日イベントおよび00:00ちょうど終了は1秒引いて実最終日を算出）
+      const inclusiveEndDate = (endMs > startMs) ? new Date(endMs - 1000) : start;
+      const endDateStr = Utilities.formatDate(inclusiveEndDate, TZ, 'yyyy-MM-dd');
+      const isMultiDay = endDateStr > startDateStr;
 
       const evDayStart = new Date(startDateStr + 'T00:00:00+09:00');
       const daysLeft = Math.round((evDayStart.getTime() - todayStart.getTime()) / dayMs);
@@ -480,81 +490,91 @@ function readMainCalendar_(settings) {
 
       const isExcluded = excludeKeywords.some(kw => kw && title.indexOf(kw) !== -1);
 
-      // ① アルビレックス新潟 直近試合（【試合】除外判定より先に抽出）
+      // ① 【日程】アルビレックス新潟（400日先までの全試合を抽出・制限なし）
       if (daysLeft >= 0 && albirexKey && title.indexOf(albirexKey) !== -1) {
-        result.albirexUpcoming.push({
-          title: title,
-          date: startDateStr,
-          time: timeLabel,
-          location: loc,
-          daysLeft: daysLeft,
-          isHome: detectAlbirexHome_(title, loc),
-        });
-      }
-
-      // ② 【週間】スケジュール（今日〜6日後の各日へ展開・複数日またぎ対応・【試合】除外）
-      if (!isExcluded) {
-        weekDays.forEach(wd => {
-          const overlapsDay = isAllDay
-            ? (startMs < wd.endMs && endMs > wd.startMs)
-            : (
-                startDateStr === wd.dateStr ||
-                (startMs < wd.endMs && endMs > wd.startMs && (endMs - startMs) >= 12 * 60 * 60 * 1000)
-              );
-          if (overlapsDay) {
-            const wKey = wd.dateStr + '__' + timeLabel + '__' + title;
-            if (!seenWeek[wKey]) {
-              seenWeek[wKey] = true;
-              result.weekEvents[wd.dateStr].push({
-                title: title,
-                time: timeLabel,
-                startHHmm: startHHmm,
-                endHHmm: endHHmm,
-                isAllDay: isAllDay,
-                isMultiDayStart: startDateStr === wd.dateStr,
-              });
-            }
-          }
-        });
-      }
-
-      // ③ 【一覧】スケジュール（今日〜180日先・【試合】を除く全予定）
-      if (daysLeft >= 0 && !isExcluded) {
-        const dedupeKey = startDateStr + '__' + timeLabel + '__' + title;
-        if (!seenSchedule[dedupeKey]) {
-          seenSchedule[dedupeKey] = true;
-          result.countdownEvents.push({
+        const aKey = startDateStr + '__' + timeLabel + '__' + title;
+        if (!seenAlbi[aKey]) {
+          seenAlbi[aKey] = true;
+          result.albirexUpcoming.push({
             title: title,
             date: startDateStr,
             time: timeLabel,
-            startHHmm: startHHmm,
-            endHHmm: endHHmm,
-            isAllDay: isAllDay,
+            location: loc,
             daysLeft: daysLeft,
+            isHome: detectAlbirexHome_(title, loc),
           });
         }
       }
+
+      if (isExcluded) return;
+
+      // ② 【管理】スケジュール 1〜7つ目（今日〜6日後・現状通り複数日予定も毎日表示）
+      weekDays.forEach(wd => {
+        const overlapsDay = isAllDay
+          ? (startMs < wd.endMs && endMs > wd.startMs)
+          : (
+              startDateStr === wd.dateStr ||
+              (startMs < wd.endMs && endMs > wd.startMs && (endMs - startMs) >= 12 * 60 * 60 * 1000)
+            );
+        if (overlapsDay) {
+          const wKey = wd.dateStr + '__' + timeLabel + '__' + title;
+          if (!seenWeek[wKey]) {
+            seenWeek[wKey] = true;
+            result.weekEvents[wd.dateStr].push({
+              title: title,
+              time: timeLabel,
+              startHHmm: startHHmm,
+              endHHmm: endHHmm,
+              isAllDay: isAllDay,
+            });
+          }
+        }
+      });
+
+      // ③ 【管理】スケジュール 8つ目（7日後〜31日後・複数日予定は開始日と最終日のみ表示）
+      const pushAfter = (targetDateStr, spanTag) => {
+        if (targetDateStr < afterStartStr || targetDateStr > afterEndStr) return;
+        const k = targetDateStr + '__' + timeLabel + '__' + title + '__' + spanTag;
+        if (seenAfter[k]) return;
+        seenAfter[k] = true;
+        if (!afterMap[targetDateStr]) afterMap[targetDateStr] = [];
+        afterMap[targetDateStr].push({
+          title: title,
+          time: timeLabel,
+          startHHmm: startHHmm,
+          endHHmm: endHHmm,
+          isAllDay: isAllDay,
+          spanTag: spanTag,
+        });
+      };
+
+      if (!isMultiDay) {
+        pushAfter(startDateStr, '');
+      } else {
+        pushAfter(startDateStr, '開始');
+        pushAfter(endDateStr, '最終日');
+      }
     });
 
-    // 各日の予定をソート（終日先頭 → 時刻順）
-    weekDays.forEach(wd => {
-      result.weekEvents[wd.dateStr].sort((a, b) => {
+    // 1〜7日目のソート
+    const sortDayEvents = (list) => {
+      list.sort((a, b) => {
         if (a.isAllDay !== b.isAllDay) return a.isAllDay ? -1 : 1;
         return String(a.startHHmm).localeCompare(String(b.startHHmm)) || a.title.localeCompare(b.title);
       });
-    });
+    };
+
+    weekDays.forEach(wd => sortDayEvents(result.weekEvents[wd.dateStr]));
     result.todayEvents = result.weekEvents[todayStr] || [];
 
-    // 一覧スケジュール：残り日数昇順 → 終日先頭 → 時刻順
-    result.countdownEvents.sort((a, b) => {
-      if (a.daysLeft !== b.daysLeft) return a.daysLeft - b.daysLeft;
-      if (a.isAllDay !== b.isAllDay) return a.isAllDay ? -1 : 1;
-      return String(a.startHHmm).localeCompare(String(b.startHHmm)) || a.title.localeCompare(b.title);
+    // 8つ目（7日後〜31日後・予定がある日のみ日付昇順）
+    Object.keys(afterMap).sort().forEach(dStr => {
+      sortDayEvents(afterMap[dStr]);
+      result.monthAfterEvents.push({ date: dStr, events: afterMap[dStr] });
     });
 
-    // アルビレックス新潟：直近5試合まで返却
-    result.albirexUpcoming.sort((a, b) => a.daysLeft - b.daysLeft);
-    result.albirexUpcoming = result.albirexUpcoming.slice(0, 5);
+    // アルビレックス新潟：全試合を日付昇順で返却
+    result.albirexUpcoming.sort((a, b) => a.daysLeft - b.daysLeft || String(a.time).localeCompare(String(b.time)));
     result.albirexNext = result.albirexUpcoming.length > 0 ? result.albirexUpcoming[0] : null;
   } catch (err) {
     result.error = err.message;
@@ -570,7 +590,6 @@ function detectAlbirexHome_(title, location) {
   if (txt.indexOf('アウェイ') !== -1 || txt.indexOf('アウェー') !== -1 || txt.indexOf('(a)') !== -1 || txt.indexOf('away') !== -1) {
     return false;
   }
-  // 「アルビレックス新潟 vs 〇〇」形式なら先頭がホーム
   const m = String(title || '').match(/アルビレックス新潟\s*(vs|VS|対|×|-)/);
   if (m) return true;
   return false;
@@ -687,7 +706,7 @@ function applyMutation_(ss, op) {
 }
 
 // ============================================================================
-// 6. ユーティリティ関数（コピペ行の自動ID補完・動的列対応）
+// 6. ユーティリティ関数
 // ============================================================================
 function readSheetObjects_(ss, sheetName) {
   const sheet = ss.getSheetByName(sheetName);
