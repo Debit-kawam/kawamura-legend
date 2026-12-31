@@ -1083,7 +1083,7 @@
       background: rgba(8, 10, 16, 0.88);
     }
 
-    /* v2.3.0 背景＆前景ドット絵キャンバス（PCでも中央480px枠内のみ） */
+    /* v2.4.0 背景＆前景ドット絵キャンバス（PCでも中央480px枠内のみ） */
     #bgPixelStage, #fgPixelStage {
       position: fixed;
       top: 0;
@@ -1101,34 +1101,95 @@
     body.pixel-bg-on:not(.amoled):not(.study-focus) #bgPixelStage,
     body.pixel-bg-on:not(.amoled):not(.study-focus) #fgPixelStage { display: block; }
 
-    /* 視認性重視・やや濃いめすりガラス透過（回答①-1 A） */
+    /* クリア透過（回答①-1 A & ①-2：学習タブ・AMOLED以外すべて透過／内部パーツはさらに低不透明度＋文字黒影で視認性確保） */
     body.pixel-bg-on:not(.amoled):not(.study-focus) .app-shell {
       background: transparent;
     }
     body.pixel-bg-on:not(.amoled):not(.study-focus) .app-header {
-      background: linear-gradient(180deg, rgba(14, 18, 28, 0.88), rgba(10, 13, 21, 0.84));
+      background: rgba(10, 14, 24, 0.56);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
     }
     body.pixel-bg-on:not(.amoled):not(.study-focus) .bottom-nav {
-      background: linear-gradient(180deg, rgba(12, 16, 26, 0.90), rgba(8, 10, 16, 0.94));
+      background: rgba(8, 12, 20, 0.62);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
     }
     body.pixel-bg-on:not(.amoled):not(.study-focus) .card,
     body.pixel-bg-on:not(.amoled):not(.study-focus) .memo-card,
     body.pixel-bg-on:not(.amoled):not(.study-focus) .rank-card:not(.score-100),
     body.pixel-bg-on:not(.amoled):not(.study-focus) .accordion-item {
-      background: linear-gradient(165deg, rgba(18, 24, 38, 0.80) 0%, rgba(12, 17, 28, 0.84) 60%, rgba(10, 14, 23, 0.87) 100%);
-      backdrop-filter: blur(5px);
-      -webkit-backdrop-filter: blur(5px);
+      background: rgba(10, 14, 24, 0.36);
+      backdrop-filter: blur(1.2px);
+      -webkit-backdrop-filter: blur(1.2px);
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.32);
     }
     body.pixel-bg-on:not(.amoled):not(.study-focus) .rank-card.score-100 {
-      background: linear-gradient(135deg, rgba(229, 193, 88, 0.24), rgba(18, 23, 36, 0.82) 60%);
-      backdrop-filter: blur(5px);
-      -webkit-backdrop-filter: blur(5px);
+      background: linear-gradient(135deg, rgba(229, 193, 88, 0.22), rgba(14, 18, 30, 0.38) 62%);
+      backdrop-filter: blur(1.2px);
+      -webkit-backdrop-filter: blur(1.2px);
     }
     body.pixel-bg-on:not(.amoled):not(.study-focus) .page-banner {
-      background: linear-gradient(95deg, rgba(96, 165, 250, 0.18), rgba(14, 19, 30, 0.82) 85%);
-      backdrop-filter: blur(5px);
-      -webkit-backdrop-filter: blur(5px);
+      background: rgba(10, 14, 24, 0.40);
+      backdrop-filter: blur(1.5px);
+      -webkit-backdrop-filter: blur(1.5px);
     }
+    body.pixel-bg-on:not(.amoled):not(.study-focus) .sec-card .card-header {
+      background: linear-gradient(90deg, var(--sec-bg, rgba(96, 165, 250, 0.14)), rgba(10, 14, 24, 0.18) 92%);
+    }
+
+    /* 内部パーツはカード本体よりさらに不透過率を抑えて背景の家と4キャラをはっきり表示 */
+    body.pixel-bg-on:not(.amoled):not(.study-focus) .quote-box,
+    body.pixel-bg-on:not(.amoled):not(.study-focus) .weather-link,
+    body.pixel-bg-on:not(.amoled):not(.study-focus) .week-btn:not(.active),
+    body.pixel-bg-on:not(.amoled):not(.study-focus) .albirex-box,
+    body.pixel-bg-on:not(.amoled):not(.study-focus) .kpi-box,
+    body.pixel-bg-on:not(.amoled):not(.study-focus) .cal-wrap,
+    body.pixel-bg-on:not(.amoled):not(.study-focus) .day-log-box,
+    body.pixel-bg-on:not(.amoled):not(.study-focus) .journey-box,
+    body.pixel-bg-on:not(.amoled):not(.study-focus) .tower-floor:not(.cleared):not(.active),
+    body.pixel-bg-on:not(.amoled):not(.study-focus) .guide-step,
+    body.pixel-bg-on:not(.amoled):not(.study-focus) .seg-bar {
+      background: rgba(10, 14, 24, 0.22);
+    }
+    body.pixel-bg-on:not(.amoled):not(.study-focus) .cal-cell:not(.selected):not(.empty) {
+      background: rgba(14, 20, 32, 0.24);
+    }
+    body.pixel-bg-on:not(.amoled):not(.study-focus) .sched-row.even { background: rgba(255, 255, 255, 0.03); }
+    body.pixel-bg-on:not(.amoled):not(.study-focus) .sched-row.odd  { background: rgba(96, 165, 250, 0.09); }
+    body.pixel-bg-on:not(.amoled):not(.study-focus) .btn:not(.btn-primary):not(.btn-emerald):not(.btn-pink) {
+      background: rgba(16, 22, 36, 0.34);
+    }
+    body.pixel-bg-on:not(.amoled):not(.study-focus) input[type="text"],
+    body.pixel-bg-on:not(.amoled):not(.study-focus) input[type="number"],
+    body.pixel-bg-on:not(.amoled):not(.study-focus) input[type="date"],
+    body.pixel-bg-on:not(.amoled):not(.study-focus) input[type="url"],
+    body.pixel-bg-on:not(.amoled):not(.study-focus) select,
+    body.pixel-bg-on:not(.amoled):not(.study-focus) textarea {
+      background: rgba(10, 14, 24, 0.36);
+    }
+    /* クリア透過時の文字視認性を高める黒シャドウ */
+    body.pixel-bg-on:not(.amoled):not(.study-focus) .app-main {
+      text-shadow: 0 1px 3px rgba(0, 0, 0, 0.94), 0 0 6px rgba(0, 0, 0, 0.72);
+    }
+
+    /* ドロワー最上部の【ホーム】ボタン */
+    .drawer-home-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px 4px 6px;
+      margin: -4px 0 2px -6px;
+      border-radius: 9px;
+      border: 1px solid rgba(252, 211, 77, 0.45);
+      background: rgba(251, 191, 36, 0.12);
+      color: var(--accent-gold-hi);
+      font-size: 16.5px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+    }
+    .drawer-home-btn:active { background: rgba(251, 191, 36, 0.24); }
 
     /* 背景シアターモード（余白ダブルタップでUI退避＋隅に現在シーン名＆ハイチーズボタン） */
     .app-header, .app-main, .bottom-nav { transition: opacity 0.32s ease; }
@@ -1285,7 +1346,7 @@
     // =========================================================================
     // 1. 定数・ストレージキー・グローバル状態
     // =========================================================================
-    const APP_VERSION = '2.3.0';
+    const APP_VERSION = '2.4.0';
     const WALK_COLOR_DEFAULT = '#38bdf8';
     const WALK_COLOR_OTHER = '#fbbf24';
     const FIXED_WALK_WEIGHT_KG = 60; // 60-70kgの下限値固定（消費カロリー過大評価防止）
@@ -1919,7 +1980,7 @@
 
 
     // =========================================================================
-    // 4B. HD-2D 4キャラ(49枚) 背景アニメーション＆全機能連動エンジン (PixelWorld v2.3.0)
+    // 4B. HD-2D 2LDK「家の中」＆4キャラ(49枚)全機能連動エンジン (PixelWorld v2.4.0)
     // =========================================================================
     const SPRITE_SHEET_DATA_URI = "data:image/png;base64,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";
 
@@ -1934,30 +1995,81 @@
     const EMOTE_NAMES = ['音符', 'ハート', 'びっくり', 'はてな', '怒り', '涙', '汗', 'キラキラ', '三点リーダー', 'ぐるぐる', '睡眠', 'ひらめき'];
     const EMOTE = { NOTE: 0, HEART: 1, EXCLAM: 2, QUESTION: 3, ANGER: 4, TEAR: 5, SWEAT: 6, SPARKLE: 7, DOTS: 8, DIZZY: 9, SLEEP: 10, BULB: 11 };
 
-    // 10種ジオラマ × 10種行動 = 100シーンバリエーション
-    const DIORAMAS = [
-      { id: 'living',   name: 'リビング',         skyTop: '#0d1426', skyBot: '#182238', floorA: '#201b24', floorB: '#1a161e', rim: '#fde68a', lx: 0.28, ly: 0.25 },
-      { id: 'washitsu', name: '和室',             skyTop: '#13161e', skyBot: '#1d222d', floorA: '#222b23', floorB: '#1c241d', rim: '#fcd34d', lx: 0.72, ly: 0.28 },
-      { id: 'garden',   name: '夜の庭',           skyTop: '#070e22', skyBot: '#11213e', floorA: '#132a22', floorB: '#0f231c', rim: '#a7f3d0', lx: 0.80, ly: 0.16 },
-      { id: 'campfire', name: '焚き火キャンプ',   skyTop: '#080b18', skyBot: '#181420', floorA: '#1a1b22', floorB: '#15161c', rim: '#fb923c', lx: 0.50, ly: 0.62 },
-      { id: 'starry',   name: '満天の星空',       skyTop: '#040715', skyBot: '#0f1734', floorA: '#11182c', floorB: '#0d1324', rim: '#bae6fd', lx: 0.50, ly: 0.14 },
-      { id: 'sakura',   name: '桜並木',           skyTop: '#150f22', skyBot: '#291a30', floorA: '#221b26', floorB: '#1b161f', rim: '#fbcfe8', lx: 0.75, ly: 0.18 },
-      { id: 'rain',     name: '雨の窓辺',         skyTop: '#08111e', skyBot: '#122236', floorA: '#181d28', floorB: '#131822', rim: '#7dd3fc', lx: 0.24, ly: 0.22 },
-      { id: 'beach',    name: '夕暮れの海辺',     skyTop: '#1d1228', skyBot: '#422229', floorA: '#2c2420', floorB: '#251e1b', rim: '#fdba74', lx: 0.50, ly: 0.36 },
-      { id: 'snow',     name: '雪の夜',           skyTop: '#091224', skyBot: '#162540', floorA: '#202b3d', floorB: '#1a2434', rim: '#e0f2fe', lx: 0.30, ly: 0.15 },
-      { id: 'stadium',  name: 'ビッグスワン遠景', skyTop: '#080e20', skyBot: '#291815', floorA: '#142c22', floorB: '#10241c', rim: '#fb923c', lx: 0.50, ly: 0.24 }
+    // 2LDK 家の中の行動パターン（シーン名表示用）
+    const HOUSE_SCENES = [
+      { id: 'daily',    name: 'いつものおうち時間' },
+      { id: 'game',     name: 'LDKテレビゲーム大会' },
+      { id: 'tea',      name: 'LDK家族だんらん' },
+      { id: 'sleep',    name: '和室で川の字おやすみ' },
+      { id: 'tag',      name: '家中で本気鬼ごっこ' },
+      { id: 'hide',     name: '家中でかくれんぼ' },
+      { id: 'skit',     name: '4コマ無声ミニコント' },
+      { id: 'balcony',  name: 'バルコニーで四季鑑賞' },
+      { id: 'zoomies',  name: 'うな夜の運動会' },
+      { id: 'una_loaf', name: 'まったり香箱タイム' }
     ];
-    const BEHAVIORS = [
-      { id: 'stroll',  name: '自由散歩' },
-      { id: 'tag',     name: '本気鬼ごっこ' },
-      { id: 'hide',    name: '立体的かくれんぼ' },
-      { id: 'game',    name: 'テレビゲーム大会' },
-      { id: 'sleep',   name: '家族川の字おやすみ' },
-      { id: 'skit',    name: '無声ミニコント' },
-      { id: 'view4',   name: '四季の後ろ姿鑑賞' },
-      { id: 'zoomies', name: 'うな夜の運動会' },
-      { id: 'rail',    name: 'カード真鍮枠探検' },
-      { id: 'tea',     name: 'のんびりお茶会' }
+
+    // 2LDK ウェイポイントグラフ（ドア・廊下経由で壁抜けゼロ移動）
+    const HOUSE_NODES = {
+      yo_desk:      { x: 0.34, y: 0.21, room: '洋室6帖' },
+      yo_vanity:    { x: 0.22, y: 0.36, room: '洋室6帖' },
+      yo_una:       { x: 0.35, y: 0.37, room: '洋室6帖' },
+      yo_center:    { x: 0.28, y: 0.27, room: '洋室6帖' },
+      door_yo:      { x: 0.38, y: 0.43, room: '廊下' },
+      hall_w:       { x: 0.48, y: 0.39, room: '廊下' },
+      hall_e:       { x: 0.63, y: 0.39, room: '廊下' },
+      genkan:       { x: 0.74, y: 0.39, room: '玄関' },
+      genkan_door:  { x: 0.83, y: 0.39, room: '玄関' },
+      senmen:       { x: 0.55, y: 0.23, room: '洗面' },
+      wc:           { x: 0.55, y: 0.09, room: 'WC' },
+      bath:         { x: 0.74, y: 0.21, room: '浴室' },
+      door_ldk:     { x: 0.49, y: 0.48, room: 'LDK9帖' },
+      ldk_play:     { x: 0.56, y: 0.54, room: 'LDK9帖' },
+      ldk_tv:       { x: 0.46, y: 0.72, room: 'LDK9帖' },
+      ldk_hina:     { x: 0.55, y: 0.61, room: 'LDK9帖' },
+      ldk_chair1:   { x: 0.67, y: 0.67, room: 'LDK9帖' },
+      ldk_chair2:   { x: 0.67, y: 0.76, room: 'LDK9帖' },
+      ldk_kitchen:  { x: 0.90, y: 0.72, room: 'キッチン' },
+      door_wa:      { x: 0.34, y: 0.63, room: '和室6帖' },
+      wa_center:    { x: 0.18, y: 0.53, room: '和室6帖' },
+      wa_bed0:      { x: 0.09, y: 0.73, room: '和室6帖' },
+      wa_bed1:      { x: 0.18, y: 0.73, room: '和室6帖' },
+      wa_bed2:      { x: 0.27, y: 0.73, room: '和室6帖' },
+      wa_una_bed:   { x: 0.18, y: 0.83, room: '和室6帖' },
+      door_balc_wa: { x: 0.20, y: 0.88, room: 'バルコニー' },
+      door_balc_ldk:{ x: 0.48, y: 0.88, room: 'バルコニー' },
+      balc_l:       { x: 0.20, y: 0.96, room: 'バルコニー' },
+      balc_m:       { x: 0.35, y: 0.96, room: 'バルコニー' },
+      balc_r:       { x: 0.49, y: 0.96, room: 'バルコニー' }
+    };
+
+    const HOUSE_EDGES = [
+      ['yo_center', 'yo_desk'], ['yo_center', 'yo_vanity'], ['yo_center', 'yo_una'], ['yo_center', 'door_yo'],
+      ['yo_vanity', 'yo_una'], ['yo_una', 'door_yo'],
+      ['door_yo', 'hall_w'], ['door_yo', 'door_ldk'],
+      ['hall_w', 'senmen'], ['hall_w', 'hall_e'], ['hall_w', 'door_ldk'],
+      ['senmen', 'wc'], ['senmen', 'bath'],
+      ['hall_e', 'genkan'], ['genkan', 'genkan_door'],
+      ['door_ldk', 'ldk_play'], ['ldk_play', 'ldk_hina'], ['ldk_play', 'ldk_tv'],
+      ['ldk_play', 'ldk_chair1'], ['ldk_play', 'door_wa'], ['ldk_play', 'ldk_kitchen'],
+      ['ldk_tv', 'door_wa'], ['ldk_tv', 'door_balc_ldk'], ['ldk_tv', 'ldk_hina'],
+      ['ldk_hina', 'ldk_chair1'], ['ldk_chair1', 'ldk_chair2'], ['ldk_chair1', 'ldk_kitchen'],
+      ['ldk_chair2', 'door_balc_ldk'], ['ldk_chair2', 'ldk_kitchen'],
+      ['door_wa', 'wa_center'], ['door_wa', 'wa_bed2'], ['door_wa', 'wa_una_bed'],
+      ['wa_center', 'wa_bed0'], ['wa_center', 'wa_bed1'], ['wa_center', 'wa_bed2'],
+      ['wa_una_bed', 'wa_bed0'], ['wa_una_bed', 'wa_bed1'], ['wa_una_bed', 'wa_bed2'],
+      ['wa_una_bed', 'door_balc_wa'],
+      ['door_balc_wa', 'balc_l'], ['balc_l', 'balc_m'], ['balc_m', 'balc_r'], ['balc_r', 'door_balc_ldk']
+    ];
+
+    const HOUSE_ADJ = {};
+    Object.keys(HOUSE_NODES).forEach(k => { HOUSE_ADJ[k] = []; });
+    HOUSE_EDGES.forEach(([a, b]) => { HOUSE_ADJ[a].push(b); HOUSE_ADJ[b].push(a); });
+
+    const ROAM_NODES = [
+      'yo_desk', 'yo_vanity', 'yo_una', 'yo_center', 'hall_w', 'genkan', 'senmen', 'wc', 'bath',
+      'ldk_play', 'ldk_tv', 'ldk_hina', 'ldk_chair1', 'ldk_chair2', 'ldk_kitchen',
+      'wa_center', 'wa_una_bed', 'balc_l', 'balc_m', 'balc_r'
     ];
 
     const PixelWorld = (() => {
@@ -1971,24 +2083,18 @@
       };
       sheetImg.src = SPRITE_SHEET_DATA_URI;
 
-      // 1px逆光リムライト用ミニオフスクリーン生成＆キャッシュ
       function getRimSprite(charIdx, poseIdx, flip, rimColor) {
         const key = `${charIdx}_${poseIdx}_${flip ? 1 : 0}_${rimColor}`;
         if (rimCache.has(key)) return rimCache.get(key);
         const c = document.createElement('canvas');
-        c.width = 18;
-        c.height = 22;
+        c.width = 18; c.height = 22;
         const g = c.getContext('2d');
         g.imageSmoothingEnabled = false;
-        const sx = poseIdx * 16;
-        const sy = charIdx * 20;
-
-        // 1px 4方向へシルエットを描いてから色を塗る
+        const sx = poseIdx * 16, sy = charIdx * 20;
         const drawAt = (ox, oy) => {
           g.save();
           if (flip) {
-            g.translate(18, 0);
-            g.scale(-1, 1);
+            g.translate(18, 0); g.scale(-1, 1);
             g.drawImage(sheetImg, sx, sy, 16, 20, 1 - ox, 1 + oy, 16, 20);
           } else {
             g.drawImage(sheetImg, sx, sy, 16, 20, 1 + ox, 1 + oy, 16, 20);
@@ -2004,15 +2110,12 @@
         return c;
       }
 
-      // 共通スプライト描画（任意のCanvasから利用可能・整数倍率・ドットにじみゼロ）
-      function drawChar(ctx, charIdx, poseIdx, cx, bottomY, scale = 3, flip = false, rimColor = null, shadowDirX = 0, alpha = 1) {
-        if (!sheetReady) return;
+      function drawChar(ctx, charIdx, poseIdx, cx, bottomY, scale = 2, flip = false, rimColor = null, shadowDirX = 0, alpha = 1) {
+        if (!sheetReady || alpha <= 0.01) return;
         const def = CHAR_DEFS[charIdx] || CHAR_DEFS[0];
         const safePose = Math.max(0, Math.min(def.poses - 1, poseIdx));
-        const sx = safePose * 16;
-        const sy = def.row * 20;
-        const dw = 16 * scale;
-        const dh = 20 * scale;
+        const sx = safePose * 16, sy = def.row * 20;
+        const dw = 16 * scale, dh = 20 * scale;
         const dx = Math.round(cx - dw / 2);
         const dy = Math.round(bottomY - dh);
 
@@ -2020,18 +2123,16 @@
         ctx.imageSmoothingEnabled = false;
         ctx.globalAlpha = alpha;
 
-        // HD-2D 伸縮環境影（光源反対側へ微細に伸びる）
         if (safePose !== POSE.SLEEP) {
           const shW = Math.round(dw * 0.56);
-          const shH = Math.max(4, Math.round(scale * 2.2));
-          const shOff = Math.round(shadowDirX * scale * 2.2);
+          const shH = Math.max(3, Math.round(scale * 2.1));
+          const shOff = Math.round(shadowDirX * scale * 1.8);
           ctx.fillStyle = 'rgba(0, 0, 0, 0.44)';
           ctx.beginPath();
-          ctx.ellipse(Math.round(cx + shOff), Math.round(bottomY - scale * 0.6), shW / 2, shH / 2, 0, 0, Math.PI * 2);
+          ctx.ellipse(Math.round(cx + shOff), Math.round(bottomY - scale * 0.5), shW / 2, shH / 2, 0, 0, Math.PI * 2);
           ctx.fill();
         }
 
-        // HD-2D 1px逆光リムライト（黒衣装でも背景でくっきり浮かび上がる）
         if (rimColor) {
           const rimCv = getRimSprite(def.row, safePose, flip, rimColor);
           ctx.save();
@@ -2040,7 +2141,6 @@
           ctx.restore();
         }
 
-        // 本体描画（右向き素材を左向き時に反転）
         if (flip) {
           ctx.translate(dx + dw, dy);
           ctx.scale(-1, 1);
@@ -2052,76 +2152,143 @@
       }
 
       function drawEmote(ctx, emoteIdx, cx, topY, scale = 2, alpha = 1) {
-        if (!sheetReady || emoteIdx == null || emoteIdx < 0 || emoteIdx > 11) return;
+        if (!sheetReady || emoteIdx == null || emoteIdx < 0 || emoteIdx > 11 || alpha <= 0.01) return;
         const r = emoteIdx < 10 ? 4 : 5;
         const c = emoteIdx < 10 ? emoteIdx : (emoteIdx - 10);
-        const sx = c * 16;
-        const sy = r * 20;
         const size = 10 * scale;
         ctx.save();
         ctx.imageSmoothingEnabled = false;
         ctx.globalAlpha = alpha;
-        ctx.drawImage(sheetImg, sx, sy, 10, 10, Math.round(cx - size / 2), Math.round(topY - size), size, size);
+        ctx.drawImage(sheetImg, c * 16, r * 20, 10, 10, Math.round(cx - size / 2), Math.round(topY - size), size, size);
         ctx.restore();
       }
 
-      // 内部ワールド状態
+      // ワールド＆間取りジオメトリ
       let rafId = null;
       let lastFrameTime = 0;
       let frameTick = 0;
       let W = 480, H = 800;
-      const SCALE = 3; // 回答③-1 A：48x60px
+      const SCALE = 2; // 回答③-1 A：32x40px
+      let house = { x: 14, y: 120, w: 452, h: 430 };
 
-      let curDioramaIdx = 0;
-      let nextDioramaIdx = 0;
-      let curBehaviorIdx = 0;
-      let nextBehaviorIdx = 0;
-      let scenePhase = 'play'; // 'play' | 'exit' | 'fade' | 'enter'
-      let phaseTimer = 0;
-      let fadeAlpha = 0;
+      let curSceneIdx = 0;
+      let sceneTimer = 0;
       let skitStep = 0;
       let tagCooldown = 0;
-      let specialEvent = null; // { type, timer, payload }
+      let weatherMode = 'clear'; // 'clear' | 'rain' | 'snow'
+      let specialEvent = null;   // { type, timer, payload }
       let photoFreeze = false;
       let lastCalAlertKey = '';
 
-      let cardRails = []; // カード真鍮枠の上端座標キャッシュ
-      let railScanTick = 0;
-      const ripples = [];   // タップ波紋
-      const dustPuffs = []; // 足元砂埃
-      const confetti = [];  // 紙吹雪（誕生日・100点・お祝い）
-      const envParticles = []; // 四季＆天候粒子（桜・雨・雪・ホタル・花火）
+      // 知里＆陽菜のお出かけ管理（日中9:00〜17:00に定期ランダム発生）
+      const outing = {
+        phase: 'home', // 'home' | 'leaving' | 'away' | 'returning'
+        timer: 0,
+        nextCooldown: 950 // 約30秒後に判定開始
+      };
 
-      const actors = CHAR_DEFS.map((d, i) => ({
-        id: d.id,
-        name: d.name,
-        x: 90 + i * 95,
-        y: 520 + (i % 2) * 32,
-        tx: 90 + i * 95,
-        ty: 520 + (i % 2) * 32,
-        vx: 0,
-        vy: 0,
-        dir: 'front', // 'front' | 'back' | 'left' | 'right'
-        pose: POSE.FRONT,
-        overridePose: null,
-        overrideTimer: 0,
-        emote: -1,
-        emoteTimer: 0,
-        layer: 'bg', // 'bg' | 'fg'
-        onRail: null,
-        walkPhase: i * 1.4,
-        isIt: i === 3,
-        tapStreak: 0,
-        lastTapMs: 0,
-        chainCooldown: 0
-      }));
+      // 川村ウォーキング外出→帰宅管理
+      const walkOuting = {
+        phase: 'none', // 'none' | 'leaving' | 'away' | 'returning'
+        timer: 0
+      };
+
+      const ripples = [];
+      const dustPuffs = [];
+      const confetti = [];
+
+      function normToScreen(nx, ny) {
+        return { x: house.x + nx * house.w, y: house.y + ny * house.h };
+      }
+
+      function nearestNode(nx, ny) {
+        let best = 'ldk_play', bestD = 999;
+        Object.keys(HOUSE_NODES).forEach(k => {
+          const nd = HOUSE_NODES[k];
+          const d = Math.hypot(nd.x - nx, nd.y - ny);
+          if (d < bestD) { bestD = d; best = k; }
+        });
+        return best;
+      }
+
+      function findPath(startKey, goalKey) {
+        if (startKey === goalKey) return [goalKey];
+        const q = [[startKey]];
+        const seen = new Set([startKey]);
+        while (q.length) {
+          const path = q.shift();
+          const last = path[path.length - 1];
+          for (const nxt of (HOUSE_ADJ[last] || [])) {
+            if (nxt === goalKey) return [...path, nxt];
+            if (!seen.has(nxt)) {
+              seen.add(nxt);
+              q.push([...path, nxt]);
+            }
+          }
+        }
+        return [goalKey];
+      }
+
+      // 4キャラ（正規化座標 nx, ny で管理 → 画面リサイズでも位置が狂わない）
+      const actors = CHAR_DEFS.map((d, i) => {
+        const initNodes = ['ldk_chair1', 'ldk_chair2', 'ldk_play', 'yo_una'];
+        const nk = initNodes[i];
+        const nd = HOUSE_NODES[nk];
+        return {
+          id: d.id,
+          name: d.name,
+          nx: nd.x,
+          ny: nd.y,
+          nodeKey: nk,
+          path: [],
+          dir: 'front',
+          pose: POSE.FRONT,
+          overridePose: null,
+          overrideTimer: 0,
+          emote: -1,
+          emoteTimer: 0,
+          walkPhase: i * 1.4,
+          isIt: i === 3,
+          tapStreak: 0,
+          lastTapMs: 0,
+          chainCooldown: 0,
+          alpha: 1,
+          visible: true,
+          unaState: 'roam', // 'roam' | 'loaf' | 'sleep' | 'wait_door'
+          unaTimer: 0
+        };
+      });
+
+      function sendActorTo(actor, targetNodeKey) {
+        if (!HOUSE_NODES[targetNodeKey]) return;
+        const fromKey = nearestNode(actor.nx, actor.ny);
+        const p = findPath(fromKey, targetNodeKey);
+        actor.path = p.slice(1);
+        if (actor.path.length === 0) actor.path = [targetNodeKey];
+      }
+
+      function isKawamuraAtWork() {
+        const d = new Date();
+        const dow = d.getDay(); // 0=日, 1..5=月..金, 6=土
+        const h = d.getHours();
+        return dow >= 1 && dow <= 5 && h >= 8 && h < 18;
+      }
+
+      function getTimeSlot() {
+        const h = new Date().getHours();
+        if (h >= 5 && h < 10)  return { id: 'morning', label: '朝',   skyTop: '#16284c', skyBot: '#465878', rim: '#fde68a', light: 1.0, darkOverlay: 0.04 };
+        if (h >= 10 && h < 16) return { id: 'day',     label: '昼',   skyTop: '#173764', skyBot: '#325d8a', rim: '#e0f2fe', light: 1.0, darkOverlay: 0.02 };
+        if (h >= 16 && h < 19) return { id: 'evening', label: '夕暮', skyTop: '#231638', skyBot: '#6b3235', rim: '#fdba74', light: 0.85, darkOverlay: 0.12 };
+        if (h >= 19 && h < 23) return { id: 'night',   label: '夜',   skyTop: '#081024', skyBot: '#14213d', rim: '#fcd34d', light: 0.78, darkOverlay: 0.18 };
+        return                        { id: 'late',    label: '深夜', skyTop: '#040712', skyBot: '#0b1224', rim: '#93c5fd', light: 0.35, darkOverlay: 0.38 };
+      }
 
       function getCurrentSeason() {
         const m = new Date().getMonth() + 1;
-        if (m >= 3 && m <= 5) return 'spring';
-        if (m >= 6 && m <= 8) return 'summer';
-        if (m >= 9 && m <= 11) return 'autumn';
-        return 'winter';
+        if (m >= 3 && m <= 5)  return { id: 'spring', label: '春' };
+        if (m >= 6 && m <= 8)  return { id: 'summer', label: '夏' };
+        if (m >= 9 && m <= 11) return { id: 'autumn', label: '秋' };
+        return                        { id: 'winter', label: '冬' };
       }
 
       function checkSpecialDate() {
@@ -2141,9 +2308,7 @@
         const map = getWeekEventsMap();
         const evs = map[today] || [];
         const nowMin = new Date().getHours() * 60 + new Date().getMinutes();
-        let imminent = null;
-        let justEnded = false;
-        let activeTag = null;
+        let imminent = null, justEnded = false, activeTag = null;
 
         evs.forEach(ev => {
           const t = String(ev.title || '');
@@ -2154,8 +2319,7 @@
 
           if (!ev.isAllDay && ev.startHHmm) {
             const [sh, sm] = ev.startHHmm.split(':').map(Number);
-            const sMin = sh * 60 + sm;
-            const diff = sMin - nowMin;
+            const diff = (sh * 60 + sm) - nowMin;
             if (diff > 0 && diff <= 15) imminent = ev.title;
             if (ev.endHHmm) {
               const [eh, em] = ev.endHHmm.split(':').map(Number);
@@ -2169,75 +2333,63 @@
         return { imminent, justEnded, activeTag, isMatchDay };
       }
 
-      function getWalkLandmarkIdx() {
-        const walks = getRows('02_ウォーキング');
-        const totalKm = walks.reduce((s, r) => s + (Number(r.km) || 0), 0);
-        return getJourneyStatus(totalKm).curIdx; // 0..7
-      }
-
-      function pickNextScene(initial = false) {
+      function pickNextHouseScene(initial = false) {
         const h = new Date().getHours();
-        const season = getCurrentSeason();
         const calCtx = getCalendarContext();
-        const specialDay = checkSpecialDate();
+        const season = getCurrentSeason();
 
-        // アルビ試合当日はビッグスワン＋後ろ姿見上げを優先
-        if (calCtx.isMatchDay && (initial || Math.random() < 0.55)) {
-          return { d: 9, b: 6 }; // stadium + view4
-        }
+        // 外の天気バリエーション（冬は雪率アップ、他は時々雨）
+        const r = Math.random();
+        if (season.id === 'winter' && r < 0.45) weatherMode = 'snow';
+        else if (r < 0.16) weatherMode = 'rain';
+        else weatherMode = 'clear';
 
-        // 24時間タイムテーブル＋四季重み付け（100通りすべて自然に出現）
-        let dPool = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
-        let bPool = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9];
+        if (calCtx.isMatchDay && (initial || Math.random() < 0.4)) return 7; // balconyで応援
 
+        let pool = [0, 1, 2, 4, 5, 6, 7, 8, 9];
         if (h >= 23 || h < 6) {
-          dPool = [0, 1, 3, 4, 6, 8, 4, 0];
-          bPool = [4, 4, 6, 7, 0, 5]; // 深夜は川の字睡眠・星空鑑賞・うな運動会が多め
+          pool = [3, 3, 3, 8, 9, 7]; // 深夜は和室川の字おやすみ＆うな運動会が多め
         } else if (h >= 6 && h < 11) {
-          dPool = [0, 1, 5, 7, 2, 6];
-          bPool = [0, 8, 9, 5, 1];
+          pool = [0, 2, 5, 7, 9];
         } else if (h >= 11 && h < 17) {
-          dPool = [0, 1, 2, 5, 6, 7, 9];
-          bPool = [0, 1, 2, 5, 8, 9, 3];
+          pool = [0, 4, 5, 6, 7, 9, 1];
         } else {
-          dPool = [0, 1, 2, 3, 4, 7, 8, 9];
-          bPool = [3, 1, 2, 5, 6, 7, 8, 9, 0];
+          pool = [1, 1, 2, 4, 5, 6, 7, 8, 0];
         }
+        if (calCtx.activeTag === 'stream') pool.push(1, 1);
+        if (calCtx.activeTag === 'eat') pool.push(2, 2);
 
-        if (season === 'spring') dPool.push(5, 5);
-        if (season === 'winter') dPool.push(8, 8);
-        if (calCtx.activeTag === 'stream') bPool.push(3, 3);
-        if (calCtx.activeTag === 'eat') bPool.push(9, 9);
-        if (specialDay) bPool.push(6, 9, 0);
-
-        let d = dPool[Math.floor(Math.random() * dPool.length)];
-        let b = bPool[Math.floor(Math.random() * bPool.length)];
-        if (!initial && d === curDioramaIdx && b === curBehaviorIdx) {
-          b = (b + 1 + Math.floor(Math.random() * 8)) % BEHAVIORS.length;
-        }
-        return { d, b };
+        let next = pool[Math.floor(Math.random() * pool.length)];
+        if (!initial && next === curSceneIdx) next = (next + 1) % HOUSE_SCENES.length;
+        return next;
       }
 
       function getSceneTitle() {
-        if (photoFreeze) return '📸 ハイチーズ！家族記念ポーズ';
+        const ts = getTimeSlot();
+        const sn = getCurrentSeason();
+        if (photoFreeze) return '📸 ハイチーズ！家族記念撮影（LDK）';
+        if (walkOuting.phase === 'leaving' || walkOuting.phase === 'away') return '🏃 川村さんウォーキング中！';
+        if (walkOuting.phase === 'returning') return '✨ ウォーキングから帰宅！';
         if (specialEvent) {
           const map = {
             welcome: '✨ おかえりなさい！初回起動お出迎え',
-            walk_dash: '🏃 ウォーキング達成ダッシュ！',
             hina_celebrate: '🩷 ひなちゃん成長お祝いハグ！',
-            eval_100: '👑 100点殿堂入り・凱旋パレード！',
-            eval_high: '✨ 高評価お祝い！',
-            eval_low: '💦 辛口評価に共感中…',
-            quote_think: '💡 格言にひらめき！',
-            memo_catch: '💡 メモをひらめきキャッチ！',
-            imminent: '⏰ もうすぐ予定の時間！'
+            eval_100: '👑 100点殿堂入り・家でお祝いパレード！',
+            eval_high: '✨ 高評価にみんなで拍手！',
+            eval_low: '💦 辛口評価に共感中…'
           };
           if (map[specialEvent.type]) return map[specialEvent.type];
         }
+        if (outing.phase === 'away' && isKawamuraAtWork()) {
+          const uLbl = { wait_door: '玄関でみんなを待機中', loaf: '香箱座りでお留守番', sleep: 'ひとりですやすや睡眠中', roam: 'おうち探検中' }[actors[3].unaState] || 'お留守番中';
+          return `🐾 うな1匹でお留守番（${uLbl}）`;
+        }
+        if (outing.phase === 'leaving') return '👟 知里＆陽菜がお出かけ中…';
+        if (outing.phase === 'returning') return '🏠 知里＆陽菜が帰宅！';
         const spDay = checkSpecialDate();
-        const dName = DIORAMAS[curDioramaIdx].name;
-        const bName = BEHAVIORS[curBehaviorIdx].name;
-        return spDay ? `🎉 ${spDay}｜${dName}` : `${dName}・${bName}`;
+        const sName = HOUSE_SCENES[curSceneIdx].name;
+        const workNote = isKawamuraAtWork() ? '（川村は仕事中）' : '';
+        return spDay ? `🎉 ${spDay}｜${sn.label}の${ts.label}` : `🏠 ${sn.label}の${ts.label}・${sName}${workNote}`;
       }
 
       function updateTheaterLabel() {
@@ -2245,10 +2397,10 @@
         if (el) el.textContent = getSceneTitle();
       }
 
-      function setEmote(actor, emoteIdx, dur = 110, chain = true) {
+      function setEmote(actor, emoteIdx, dur = 105, chain = true) {
+        if (!actor.visible) return;
         actor.emote = emoteIdx;
         actor.emoteTimer = dur;
-        // 感情連鎖リアクション（エモーショナル・チェーン）
         if (chain && actor.chainCooldown <= 0) {
           actor.chainCooldown = 140;
           const chainMap = {
@@ -2259,18 +2411,18 @@
             [EMOTE.BULB]: EMOTE.EXCLAM,
             [EMOTE.TEAR]: EMOTE.SWEAT
           };
-          const reactEmote = chainMap[emoteIdx];
-          if (reactEmote !== undefined) {
+          const react = chainMap[emoteIdx];
+          if (react !== undefined) {
             actors.forEach(other => {
-              if (other.id === actor.id || other.emoteTimer > 20) return;
-              if (Math.hypot(other.x - actor.x, other.y - actor.y) < 135) {
+              if (other.id === actor.id || !other.visible || other.emoteTimer > 15) return;
+              if (Math.hypot(other.nx - actor.nx, other.ny - actor.ny) < 0.34) {
                 setTimeout(() => {
-                  if (other.emoteTimer <= 0) {
-                    other.emote = reactEmote;
-                    other.emoteTimer = 80;
-                    other.dir = actor.x < other.x ? 'left' : 'right';
+                  if (other.visible && other.emoteTimer <= 0) {
+                    other.emote = react;
+                    other.emoteTimer = 75;
+                    other.dir = actor.nx < other.nx ? 'left' : 'right';
                   }
-                }, 260 + Math.random() * 350);
+                }, 250 + Math.random() * 320);
               }
             });
           }
@@ -2281,163 +2433,125 @@
         const cols = goldOnly ? ['#fcd34d', '#f59e0b', '#fef08a', '#ffffff'] : ['#fcd34d', '#f472b6', '#60a5fa', '#34d399', '#fb923c', '#ffffff'];
         for (let i = 0; i < count; i++) {
           confetti.push({
-            x: Math.random() * W,
-            y: -10 - Math.random() * 140,
-            vx: (Math.random() - 0.5) * 1.6,
-            vy: 1.4 + Math.random() * 2.1,
+            x: house.x + Math.random() * house.w,
+            y: house.y + Math.random() * 30,
+            vx: (Math.random() - 0.5) * 1.4,
+            vy: 1.2 + Math.random() * 1.8,
             size: 3 + Math.floor(Math.random() * 4),
             col: cols[Math.floor(Math.random() * cols.length)],
-            life: 160 + Math.floor(Math.random() * 90)
+            life: 140 + Math.floor(Math.random() * 80)
           });
         }
       }
 
-      function spawnDust(x, y) {
-        if (dustPuffs.length > 26) return;
-        dustPuffs.push({ x, y: y - 2, vx: (Math.random() - 0.5) * 0.5, vy: -0.25 - Math.random() * 0.3, life: 22, max: 22 });
+      function spawnDust(sx, sy) {
+        if (dustPuffs.length > 22) return;
+        dustPuffs.push({ x: sx, y: sy - 2, vx: (Math.random() - 0.5) * 0.4, vy: -0.25, life: 20, max: 20 });
       }
 
-      function scanCardRails() {
-        const main = document.getElementById('appMain');
-        const shell = document.querySelector('.app-shell');
-        if (!main || !shell || document.body.classList.contains('theater-mode')) {
-          cardRails = [];
-          return;
+      function assignSceneTargets(sceneId) {
+        const [k, c, h, u] = actors;
+        const targets = {
+          daily:    ['yo_desk', 'yo_vanity', 'ldk_play', 'yo_una'],
+          game:     ['ldk_chair1', 'ldk_chair2', 'ldk_hina', 'ldk_tv'],
+          tea:      ['ldk_chair1', 'ldk_chair2', 'ldk_hina', 'ldk_play'],
+          sleep:    ['wa_bed0', 'wa_bed2', 'wa_bed1', 'wa_una_bed'],
+          balcony:  ['balc_l', 'balc_r', 'balc_m', 'balc_m'],
+          una_loaf: ['yo_desk', 'ldk_kitchen', 'ldk_play', 'wa_una_bed']
+        };
+        const list = targets[sceneId];
+        if (list) {
+          actors.forEach((a, i) => {
+            if (!a.visible) return;
+            a.overridePose = null; a.overrideTimer = 0;
+            sendActorTo(a, list[i]);
+          });
+        } else if (sceneId === 'hide') {
+          const spots = ['yo_vanity', 'bath', 'wa_bed0', 'genkan', 'balc_l', 'wc', 'ldk_kitchen'];
+          actors.forEach((a, i) => {
+            if (!a.visible) return;
+            sendActorTo(a, spots[(i * 2 + Math.floor(Math.random() * 3)) % spots.length]);
+          });
         }
-        const sRect = shell.getBoundingClientRect();
-        const cards = main.querySelectorAll('.card.sec-card:not(.collapsed), .card:not(.sec-card)');
-        const rails = [];
-        cards.forEach(c => {
-          const r = c.getBoundingClientRect();
-          if (r.top > 95 && r.top < H - 120 && r.width > 180) {
-            rails.push({
-              left: Math.max(26, r.left - sRect.left + 20),
-              right: Math.min(W - 26, r.right - sRect.left - 20),
-              y: r.top + 3
-            });
-          }
-        });
-        cardRails = rails;
+        skitStep = -1;
       }
 
-      function placeActorsForBehavior(bId, enterFromLeft = false) {
-        const groundTop = Math.round(H * 0.44);
-        const groundBot = H - 96;
-        const midY = Math.round((groundTop + groundBot) * 0.55);
-
-        actors.forEach((a, i) => {
-          a.onRail = null;
-          a.layer = 'bg';
-          a.overridePose = null;
-          a.overrideTimer = 0;
-          if (bId === 'sleep') {
-            // 回答②-1：睡眠ポーズは必ず地面エリア定位置に川の字で並べる
-            a.tx = Math.round(W * 0.20 + i * (W * 0.20));
-            a.ty = Math.round(H * 0.64);
-          } else if (bId === 'view4') {
-            a.tx = Math.round(W * 0.22 + i * (W * 0.19));
-            a.ty = Math.round(H * 0.62);
-          } else if (bId === 'game') {
-            const xs = [0.22, 0.40, 0.60, 0.78];
-            const ys = [0.64, 0.67, 0.67, 0.64];
-            a.tx = Math.round(W * xs[i]);
-            a.ty = Math.round(H * ys[i]);
-          } else if (bId === 'tea') {
-            const xs = [0.22, 0.40, 0.60, 0.78];
-            const ys = [0.60, 0.65, 0.65, 0.60];
-            a.tx = Math.round(W * xs[i]);
-            a.ty = Math.round(H * ys[i]);
-          } else if (bId === 'rail' && cardRails.length > 0 && i < 3) {
-            const rail = cardRails[i % cardRails.length];
-            a.onRail = rail;
-            a.layer = 'fg';
-            a.tx = rail.left + 20 + Math.random() * Math.max(20, rail.right - rail.left - 40);
-            a.ty = rail.y;
-          } else {
-            a.tx = 60 + Math.random() * (W - 120);
-            a.ty = groundTop + 30 + Math.random() * Math.max(40, groundBot - groundTop - 50);
-          }
-
-          if (enterFromLeft) {
-            a.x = -36 - i * 44;
-            a.y = a.ty;
-            a.dir = 'right';
-          }
-        });
-        skitStep = 0;
+      function getPresentActors() {
+        return actors.filter(a => a.visible && a.alpha > 0.2);
       }
 
-      // 外部トリガー（アプリ各操作からリアルタイム連動）
+      // 外部トリガー（アプリ各操作とリアルタイム連動・すべて家の中完結）
       function trigger(type, payload = {}) {
         if (!isEnabled()) return;
+        const present = getPresentActors();
+        if (!present.length && type !== 'walk_dash') return;
 
         if (type === 'quote_next') {
-          const a = actors[Math.floor(Math.random() * 3)];
-          setEmote(a, EMOTE.DOTS, 45, false);
+          const a = present[Math.floor(Math.random() * present.length)];
+          setEmote(a, EMOTE.DOTS, 40, false);
           setTimeout(() => {
-            setEmote(a, Math.random() < 0.55 ? EMOTE.BULB : EMOTE.SPARKLE, 95, true);
-            a.overridePose = POSE.HAPPY;
-            a.overrideTimer = 55;
-          }, 550);
+            if (!a.visible) return;
+            setEmote(a, Math.random() < 0.55 ? EMOTE.BULB : EMOTE.SPARKLE, 90, true);
+            a.overridePose = POSE.HAPPY; a.overrideTimer = 55;
+          }, 500);
           return;
         }
         if (type === 'sync_start') {
-          actors.forEach((a, i) => {
-            if (i === 0 || i === 3) setEmote(a, EMOTE.DIZZY, 65, false);
-          });
+          present.slice(0, 2).forEach(a => setEmote(a, EMOTE.DIZZY, 60, false));
           return;
         }
         if (type === 'sync_ok') {
-          actors.forEach(a => setEmote(a, EMOTE.SPARKLE, 75, false));
+          present.forEach(a => setEmote(a, EMOTE.SPARKLE, 70, false));
           return;
         }
         if (type === 'offline') {
-          setEmote(actors[0], EMOTE.QUESTION, 110, true);
+          setEmote(present[0], EMOTE.QUESTION, 100, true);
           return;
         }
         if (type === 'memo_save') {
-          const k = actors[0];
-          k.overridePose = POSE.HAPPY;
-          k.overrideTimer = 65;
-          setEmote(k, EMOTE.BULB, 110, true);
+          const a = actors[0].visible ? actors[0] : present[0];
+          a.overridePose = POSE.HAPPY; a.overrideTimer = 60;
+          setEmote(a, EMOTE.BULB, 105, true);
           return;
         }
         if (type === 'walk_dash') {
-          specialEvent = { type: 'walk_dash', timer: 135, payload };
-          actors.forEach((a, i) => {
-            a.onRail = null;
-            a.layer = 'fg';
-            a.x = -40 - i * 48;
-            a.y = Math.round(H * 0.58 + (i % 2) * 16);
-            a.tx = W + 90;
-            a.ty = a.y;
-            a.dir = 'right';
-            setEmote(a, i === 0 ? EMOTE.SPARKLE : EMOTE.NOTE, 120, false);
-          });
+          // 回答⑤-2：川村が玄関から外へ出て、しばらくしたら戻ってくる演出
+          const k = actors[0];
+          k.visible = true;
+          k.alpha = 1;
+          k.overridePose = null; k.overrideTimer = 0;
+          if (isKawamuraAtWork()) {
+            // 不在時間帯に記録した場合は玄関前からスタートして外出→帰宅
+            k.nx = HOUSE_NODES.hall_e.x; k.ny = HOUSE_NODES.hall_e.y;
+          }
+          walkOuting.phase = 'leaving';
+          walkOuting.timer = 0;
+          sendActorTo(k, 'genkan_door');
+          setEmote(k, EMOTE.NOTE, 80, false);
           updateTheaterLabel();
           return;
         }
         if (type === 'hina_celebrate') {
           const tag = payload.tag || '通常日記';
-          specialEvent = { type: 'hina_celebrate', timer: 180, payload };
-          const cx = W * 0.5, cy = H * 0.54;
-          const h = actors[2];
-          h.layer = 'fg'; h.onRail = null; h.tx = cx; h.ty = cy; h.overridePose = POSE.HAPPY; h.overrideTimer = 170;
-          actors[0].layer = 'fg'; actors[0].onRail = null; actors[0].tx = cx - 48; actors[0].ty = cy;
-          actors[1].layer = 'fg'; actors[1].onRail = null; actors[1].tx = cx + 48; actors[1].ty = cy;
-          actors[3].layer = 'fg'; actors[3].onRail = null; actors[3].tx = cx + 92; actors[3].ty = cy + 6;
-          spawnConfetti(26, false);
+          specialEvent = { type: 'hina_celebrate', timer: 170, payload };
+          const targets = ['ldk_chair1', 'ldk_chair2', 'ldk_hina', 'ldk_tv'];
+          actors.forEach((a, i) => {
+            if (!a.visible) return;
+            sendActorTo(a, targets[i]);
+            a.overridePose = POSE.HAPPY; a.overrideTimer = 155;
+          });
+          spawnConfetti(28, false);
           if (tag === '出来た') {
-            actors.forEach(a => { a.overridePose = POSE.HAPPY; a.overrideTimer = 160; setEmote(a, EMOTE.SPARKLE, 150, false); });
+            present.forEach(a => setEmote(a, EMOTE.SPARKLE, 145, false));
           } else if (tag === '言葉') {
-            setEmote(actors[0], EMOTE.EXCLAM, 140, false);
-            setEmote(actors[1], EMOTE.HEART, 150, false);
-            setEmote(actors[2], EMOTE.NOTE, 150, false);
-            setEmote(actors[3], EMOTE.HEART, 140, false);
+            if (actors[0].visible) setEmote(actors[0], EMOTE.EXCLAM, 140, false);
+            if (actors[1].visible) setEmote(actors[1], EMOTE.HEART, 145, false);
+            if (actors[2].visible) setEmote(actors[2], EMOTE.NOTE, 145, false);
+            if (actors[3].visible) setEmote(actors[3], EMOTE.HEART, 140, false);
           } else if (tag === '出来事') {
-            actors.forEach((a, i) => setEmote(a, i % 2 === 0 ? EMOTE.BULB : EMOTE.NOTE, 145, false));
+            present.forEach((a, i) => setEmote(a, i % 2 === 0 ? EMOTE.BULB : EMOTE.NOTE, 140, false));
           } else {
-            actors.forEach(a => setEmote(a, EMOTE.HEART, 140, false));
+            present.forEach(a => setEmote(a, EMOTE.HEART, 135, false));
           }
           updateTheaterLabel();
           return;
@@ -2445,42 +2559,41 @@
         if (type === 'eval_react') {
           const sc = Number(payload.score) || 0;
           if (sc >= 100) {
-            specialEvent = { type: 'eval_100', timer: 210, payload };
-            spawnConfetti(55, true);
+            specialEvent = { type: 'eval_100', timer: 195, payload };
+            spawnConfetti(52, true);
+            const spots = ['ldk_tv', 'ldk_chair1', 'ldk_hina', 'ldk_chair2'];
             actors.forEach((a, i) => {
-              a.onRail = null; a.layer = 'fg';
-              a.x = -40 - i * 54;
-              a.y = Math.round(H * 0.56);
-              a.tx = Math.round(W * 0.22 + i * (W * 0.19));
-              a.ty = a.y;
-              setEmote(a, i % 2 === 0 ? EMOTE.SPARKLE : EMOTE.HEART, 200, false);
+              if (!a.visible) return;
+              sendActorTo(a, spots[i]);
+              a.overridePose = POSE.HAPPY; a.overrideTimer = 185;
+              setEmote(a, i % 2 === 0 ? EMOTE.SPARKLE : EMOTE.HEART, 185, false);
             });
           } else if (sc >= 90) {
-            specialEvent = { type: 'eval_high', timer: 120, payload };
-            actors.forEach(a => { a.overridePose = POSE.HAPPY; a.overrideTimer = 110; setEmote(a, EMOTE.SPARKLE, 110, false); });
+            specialEvent = { type: 'eval_high', timer: 115, payload };
+            present.forEach(a => { a.overridePose = POSE.HAPPY; a.overrideTimer = 105; setEmote(a, EMOTE.SPARKLE, 105, false); });
           } else if (sc < 70) {
             specialEvent = { type: 'eval_low', timer: 110, payload };
-            actors.forEach((a, i) => { a.overridePose = POSE.SAD; a.overrideTimer = 100; setEmote(a, i % 2 === 0 ? EMOTE.SWEAT : EMOTE.TEAR, 100, false); });
+            present.forEach((a, i) => { a.overridePose = POSE.SAD; a.overrideTimer = 95; setEmote(a, i % 2 === 0 ? EMOTE.SWEAT : EMOTE.TEAR, 95, false); });
           }
           updateTheaterLabel();
           return;
         }
         if (type === 'welcome') {
-          specialEvent = { type: 'welcome', timer: 165, payload };
+          specialEvent = { type: 'welcome', timer: 145, payload };
+          const spots = ['ldk_tv', 'ldk_chair1', 'ldk_hina', 'ldk_play'];
           actors.forEach((a, i) => {
-            a.onRail = null; a.layer = 'fg';
-            a.x = Math.round(W * 0.22 + i * (W * 0.19));
-            a.y = Math.round(H * 0.52);
-            a.tx = a.x; a.ty = a.y;
+            if (!a.visible) return;
+            a.nx = HOUSE_NODES[spots[i]].x; a.ny = HOUSE_NODES[spots[i]].y;
+            a.path = [];
             a.overridePose = i % 2 === 0 ? POSE.HAPPY : POSE.FUN;
-            a.overrideTimer = 155;
-            setEmote(a, i % 2 === 0 ? EMOTE.NOTE : EMOTE.HEART, 155, false);
+            a.overrideTimer = 135;
+            setEmote(a, i % 2 === 0 ? EMOTE.NOTE : EMOTE.HEART, 135, false);
           });
           updateTheaterLabel();
         }
       }
 
-      // 余白タップ（なでなで＆連続タップ反応 OR 4方向ルート散歩）
+      // 余白タップ（なでなで＆連続タップ反応 OR 室内4方向ルート散歩）
       function handleTap(clientX, clientY) {
         if (!isEnabled() || photoFreeze) return;
         const shell = document.querySelector('.app-shell');
@@ -2491,9 +2604,11 @@
         if (x < 0 || x > W || y < 0 || y > H) return;
 
         // キャラ直接ヒット判定
-        let hit = null, minD = 42;
+        let hit = null, minD = 34;
         actors.forEach(a => {
-          const d = Math.hypot(a.x - x, (a.y - 26) - y);
+          if (!a.visible || a.alpha < 0.3) return;
+          const pos = normToScreen(a.nx, a.ny);
+          const d = Math.hypot(pos.x - x, (pos.y - 18) - y);
           if (d < minD) { minD = d; hit = a; }
         });
 
@@ -2505,629 +2620,742 @@
           hit.lastTapMs = now;
 
           if (hit.tapStreak === 1) {
-            hit.overridePose = POSE.HAPPY;
-            hit.overrideTimer = 75;
+            hit.overridePose = POSE.HAPPY; hit.overrideTimer = 75;
             setEmote(hit, EMOTE.HEART, 85, true);
           } else if (hit.tapStreak === 2) {
-            hit.overridePose = POSE.FUN;
-            hit.overrideTimer = 75;
+            hit.overridePose = POSE.FUN; hit.overrideTimer = 75;
             setEmote(hit, EMOTE.EXCLAM, 85, true);
           } else if (hit.tapStreak === 3) {
-            hit.overridePose = POSE.ANGRY;
-            hit.overrideTimer = 85;
+            hit.overridePose = POSE.ANGRY; hit.overrideTimer = 85;
             setEmote(hit, EMOTE.ANGER, 95, true);
           } else {
-            hit.overridePose = POSE.SAD;
-            hit.overrideTimer = 95;
+            hit.overridePose = POSE.SAD; hit.overrideTimer = 95;
             setEmote(hit, EMOTE.DIZZY, 100, true);
             hit.tapStreak = 0;
           }
           return;
         }
 
-        // 空き座標タップ → 光の波紋＋4方向ルート散歩
-        ripples.push({ x, y, r: 4, maxR: 34, alpha: 0.9 });
-        const clampedY = Math.max(120, Math.min(H - 84, y));
-        const clampedX = Math.max(32, Math.min(W - 32, x));
-        const mover = actors[Math.floor(Math.random() * actors.length)];
-        mover.onRail = null;
-        mover.tx = clampedX;
-        mover.ty = clampedY;
-        mover.overridePose = null;
-        mover.overrideTimer = 0;
+        // 家の中のタップ座標へ最寄りウェイポイント経由で4方向ルート散歩
+        const present = getPresentActors();
+        if (!present.length) return;
+        const nx = Math.max(0.06, Math.min(0.94, (x - house.x) / house.w));
+        const ny = Math.max(0.08, Math.min(0.96, (y - house.y) / house.h));
+        const targetNode = nearestNode(nx, ny);
+        const pt = normToScreen(HOUSE_NODES[targetNode].x, HOUSE_NODES[targetNode].y);
+        ripples.push({ x: pt.x, y: pt.y, r: 4, alpha: 0.9 });
+
+        const mover = present[Math.floor(Math.random() * present.length)];
+        mover.overridePose = null; mover.overrideTimer = 0;
+        sendActorTo(mover, targetNode);
         setEmote(mover, EMOTE.NOTE, 60, false);
       }
 
-      // ジオラマ背景描画（HD-2D光彩＋10種ジオラマ＋ウォーキング現在地ランドマーク）
-      function drawDiorama(ctx, dIdx, alpha) {
-        if (alpha <= 0.01) return;
-        const d = DIORAMAS[dIdx] || DIORAMAS[0];
-        const horizon = Math.round(H * 0.42);
-        const season = getCurrentSeason();
+      // 家の外景色（時間帯×四季×天気×試合日）＋ 2LDK間取り＆家具ドット絵描画
+      function drawOutsideAndHouse(ctx) {
+        const ts = getTimeSlot();
+        const sn = getCurrentSeason();
+        const calCtx = getCalendarContext();
 
-        ctx.save();
-        ctx.globalAlpha = alpha;
-
-        // 空・壁グラデーション
-        const skyGrad = ctx.createLinearGradient(0, 0, 0, horizon);
-        skyGrad.addColorStop(0, d.skyTop);
-        skyGrad.addColorStop(1, d.skyBot);
-        ctx.fillStyle = skyGrad;
-        ctx.fillRect(0, 0, W, horizon);
-
-        // 床・地面タイル（控えめドット市松）
-        ctx.fillStyle = d.floorA;
-        ctx.fillRect(0, horizon, W, H - horizon);
-        const tileW = 32, tileH = 22;
-        ctx.fillStyle = d.floorB;
-        for (let gy = horizon; gy < H; gy += tileH) {
-          for (let gx = 0; gx < W; gx += tileW) {
-            if (((Math.floor(gx / tileW) + Math.floor((gy - horizon) / tileH)) % 2) === 0) {
-              ctx.fillRect(gx, gy, tileW, tileH);
-            }
-          }
-        }
-        ctx.fillStyle = 'rgba(212, 175, 95, 0.22)';
-        ctx.fillRect(0, horizon, W, 2);
-
-        // ジオラマ固有の遠景＆小道具
-        const cx = Math.round(W * 0.5);
-        if (d.id === 'living' || d.id === 'washitsu' || d.id === 'rain') {
-          // 夜の窓
-          const wx = 34, wy = 110, ww = 124, wh = 94;
-          ctx.fillStyle = '#0a142c';
-          ctx.fillRect(wx, wy, ww, wh);
-          ctx.strokeStyle = d.id === 'washitsu' ? '#5c4b37' : '#4a3d35';
-          ctx.lineWidth = 4;
-          ctx.strokeRect(wx, wy, ww, wh);
-          ctx.beginPath();
-          ctx.moveTo(wx + ww / 2, wy); ctx.lineTo(wx + ww / 2, wy + wh);
-          ctx.moveTo(wx, wy + wh / 2); ctx.lineTo(wx + ww, wy + wh / 2);
-          ctx.stroke();
-          // 窓の月
-          ctx.fillStyle = 'rgba(253, 230, 138, 0.72)';
-          ctx.beginPath(); ctx.arc(wx + 92, wy + 26, 9, 0, Math.PI * 2); ctx.fill();
-          // リビング用ラグ
-          ctx.fillStyle = d.id === 'washitsu' ? 'rgba(52, 78, 56, 0.35)' : 'rgba(42, 54, 84, 0.38)';
-          ctx.fillRect(36, Math.round(H * 0.52), W - 72, Math.round(H * 0.24));
-        }
-
-        if (d.id === 'starry' || d.id === 'garden' || d.id === 'campfire' || d.id === 'snow' || d.id === 'sakura') {
-          // 星空
-          for (let i = 0; i < 36; i++) {
-            const sx = (i * 73 + 19) % (W - 20) + 10;
-            const sy = (i * 41 + 65) % (horizon - 70) + 55;
-            const tw = 0.4 + 0.55 * Math.sin(frameTick * 0.05 + i);
-            ctx.fillStyle = `rgba(254, 243, 199, ${tw.toFixed(2)})`;
-            ctx.fillRect(sx, sy, (i % 3 === 0) ? 3 : 2, (i % 3 === 0) ? 3 : 2);
-          }
-          // 月
-          ctx.fillStyle = 'rgba(254, 240, 165, 0.85)';
-          ctx.beginPath(); ctx.arc(W - 76, 118, 20, 0, Math.PI * 2); ctx.fill();
-          ctx.fillStyle = d.skyTop;
-          ctx.beginPath(); ctx.arc(W - 67, 113, 18, 0, Math.PI * 2); ctx.fill();
-        }
-
-        if (d.id === 'campfire') {
-          // 遠山＆テント＆焚き火
-          ctx.fillStyle = '#121626';
-          ctx.beginPath();
-          ctx.moveTo(0, horizon); ctx.lineTo(100, horizon - 62); ctx.lineTo(220, horizon - 14);
-          ctx.lineTo(350, horizon - 74); ctx.lineTo(W, horizon - 18); ctx.lineTo(W, horizon); ctx.fill();
-          // テント
-          ctx.fillStyle = '#2c4c56';
-          ctx.beginPath(); ctx.moveTo(32, horizon + 44); ctx.lineTo(94, horizon - 26); ctx.lineTo(156, horizon + 44); ctx.fill();
-          ctx.fillStyle = '#101521';
-          ctx.beginPath(); ctx.moveTo(78, horizon + 44); ctx.lineTo(94, horizon + 4); ctx.lineTo(110, horizon + 44); ctx.fill();
-          // 焚き火（ゆらめきアニメ）
-          const fy = Math.round(H * 0.60);
-          const fl = Math.sin(frameTick * 0.22) * 3;
-          ctx.fillStyle = '#5c3620';
-          ctx.fillRect(cx - 18, fy + 4, 36, 9);
-          ctx.fillStyle = '#f97316';
-          ctx.fillRect(cx - 12, fy - 12 - fl, 24, 18 + fl);
-          ctx.fillStyle = '#fbbf24';
-          ctx.fillRect(cx - 7, fy - 20 - fl, 14, 18 + fl);
-          ctx.fillStyle = '#fef9c3';
-          ctx.fillRect(cx - 3, fy - 10, 6, 10);
-        }
-
-        if (d.id === 'beach') {
-          // 夕日＆波
-          ctx.fillStyle = 'rgba(251, 146, 60, 0.72)';
-          ctx.beginPath(); ctx.arc(cx, horizon - 8, 34, 0, Math.PI * 2); ctx.fill();
-          ctx.fillStyle = '#182b46';
-          ctx.fillRect(0, horizon, W, 56);
-          ctx.fillStyle = 'rgba(253, 186, 116, 0.35)';
-          const waveShift = Math.sin(frameTick * 0.06) * 10;
-          ctx.fillRect(cx - 50 + waveShift, horizon + 12, 100, 4);
-          ctx.fillRect(cx - 36 - waveShift, horizon + 26, 72, 3);
-        }
-
-        if (d.id === 'stadium') {
-          // デンカビッグスワン風アーチ＆オレンジ照明
-          ctx.strokeStyle = 'rgba(251, 146, 60, 0.65)';
-          ctx.lineWidth = 4;
-          ctx.beginPath();
-          ctx.arc(cx, horizon + 16, 128, Math.PI * 1.12, Math.PI * 1.88);
-          ctx.stroke();
-          ctx.fillStyle = 'rgba(251, 146, 60, 0.25)';
-          ctx.fillRect(cx - 105, horizon - 20, 210, 20);
-          // 照明灯
-          ctx.fillStyle = '#fef3c7';
-          ctx.fillRect(cx - 118, horizon - 54, 16, 8);
-          ctx.fillRect(cx + 102, horizon - 54, 16, 8);
-        }
-
-        // ウォーキング累計記録の現在地ランドマークを遠景右端へさりげなく同期
-        const lm = getWalkLandmarkIdx();
-        const lx = W - 64, ly = horizon;
-        ctx.save();
-        ctx.globalAlpha = alpha * 0.55;
-        if (lm === 1) { // 京都：鳥居
-          ctx.fillStyle = '#ef4444';
-          ctx.fillRect(lx - 20, ly - 32, 40, 5); ctx.fillRect(lx - 16, ly - 24, 32, 3);
-          ctx.fillRect(lx - 12, ly - 28, 4, 28); ctx.fillRect(lx + 8, ly - 28, 4, 28);
-        } else if (lm === 2) { // 名古屋：城シルエット
-          ctx.fillStyle = '#94a3b8';
-          ctx.fillRect(lx - 18, ly - 16, 36, 16); ctx.fillRect(lx - 12, ly - 28, 24, 12);
-          ctx.fillStyle = '#fcd34d'; ctx.fillRect(lx - 8, ly - 33, 4, 5); ctx.fillRect(lx + 4, ly - 33, 4, 5);
-        } else if (lm === 3) { // 東京：タワー
-          ctx.fillStyle = '#fb923c';
-          ctx.beginPath(); ctx.moveTo(lx, ly - 52); ctx.lineTo(lx - 12, ly); ctx.lineTo(lx + 12, ly); ctx.fill();
-        } else if (lm === 5) { // ハワイ：ヤシの木
-          ctx.fillStyle = '#78350f'; ctx.fillRect(lx - 2, ly - 34, 4, 34);
-          ctx.fillStyle = '#22c55e'; ctx.fillRect(lx - 16, ly - 36, 32, 6);
-        } else if (lm === 6) { // 北極：オーロラ帯
-          const ag = ctx.createLinearGradient(0, 70, W, 160);
-          ag.addColorStop(0, 'rgba(52, 211, 153, 0)'); ag.addColorStop(0.5, 'rgba(52, 211, 153, 0.25)'); ag.addColorStop(1, 'rgba(167, 139, 250, 0)');
-          ctx.fillStyle = ag; ctx.fillRect(0, 70, W, 90);
-        } else if (lm === 7) { // 月：クレーター
-          ctx.strokeStyle = 'rgba(226, 232, 240, 0.35)'; ctx.lineWidth = 2;
-          ctx.beginPath(); ctx.ellipse(lx, ly + 40, 26, 9, 0, 0, Math.PI * 2); ctx.stroke();
-        }
-        ctx.restore();
-
-        // テレビゲーム行動時はレトロTVを設置
-        if (BEHAVIORS[curBehaviorIdx].id === 'game') {
-          const tvX = cx - 44, tvY = Math.round(H * 0.48);
-          ctx.fillStyle = '#3c2a21'; ctx.fillRect(tvX - 6, tvY + 42, 100, 20);
-          ctx.fillStyle = '#2c364c'; ctx.fillRect(tvX, tvY, 88, 46);
-          ctx.fillStyle = (Math.floor(frameTick / 16) % 2 === 0) ? '#2563eb' : '#0284c7';
-          ctx.fillRect(tvX + 7, tvY + 6, 74, 34);
-          ctx.fillStyle = '#fcd34d';
-          ctx.fillRect(tvX + 16 + (Math.floor(frameTick / 5) % 44), tvY + 18, 8, 8);
-          ctx.fillStyle = '#f472b6';
-          ctx.fillRect(tvX + 54, tvY + 14 + (Math.floor(frameTick / 8) % 10), 8, 8);
-        }
-
-        // のんびりお茶会時はちゃぶ台＆お茶
-        if (BEHAVIORS[curBehaviorIdx].id === 'tea') {
-          const ty = Math.round(H * 0.62);
-          ctx.fillStyle = '#5c3c24';
-          ctx.fillRect(cx - 38, ty - 14, 76, 24);
-          ctx.fillStyle = '#86efac';
-          ctx.fillRect(cx - 20, ty - 10, 8, 6); ctx.fillRect(cx + 12, ty - 10, 8, 6);
-        }
-
-        // HD-2D 全体光源グロー（逆光＆雰囲気作り）
-        const glow = ctx.createRadialGradient(W * d.lx, H * d.ly, 10, W * d.lx, H * d.ly, W * 0.72);
-        glow.addColorStop(0, d.rim + '33');
-        glow.addColorStop(1, 'rgba(0,0,0,0)');
-        ctx.fillStyle = glow;
+        // 1) 外景色（画面全体：ヘッダー〜下部ナビの余白＆バルコニー下に広がる空と四季）
+        const sky = ctx.createLinearGradient(0, 0, 0, H);
+        sky.addColorStop(0, ts.skyTop);
+        sky.addColorStop(0.55, ts.skyBot);
+        sky.addColorStop(1, ts.id === 'day' || ts.id === 'morning' ? '#172822' : '#0b101d');
+        ctx.fillStyle = sky;
         ctx.fillRect(0, 0, W, H);
 
-        // 四季・天候パーティクル（桜・雪・雨・夏花火）
-        if (d.id === 'sakura' || (BEHAVIORS[curBehaviorIdx].id === 'view4' && season === 'spring')) {
-          ctx.fillStyle = 'rgba(251, 207, 232, 0.75)';
-          for (let i = 0; i < 16; i++) {
-            const px = ((i * 59 + frameTick * 0.9) % (W + 40)) - 20;
-            const py = ((i * 83 + frameTick * 1.1) % H);
-            ctx.fillRect(Math.round(px), Math.round(py), 4, 3);
+        // 試合日オレンジ光彩
+        if (calCtx.isMatchDay) {
+          const mg = ctx.createRadialGradient(W * 0.5, 40, 10, W * 0.5, 60, W * 0.78);
+          mg.addColorStop(0, 'rgba(251, 146, 60, 0.36)');
+          mg.addColorStop(1, 'rgba(251, 146, 60, 0)');
+          ctx.fillStyle = mg;
+          ctx.fillRect(0, 0, W, H);
+        }
+
+        // 外の星・月・太陽・雲（家の上・下・左右余白に見える）
+        if (ts.id === 'night' || ts.id === 'late' || ts.id === 'evening') {
+          for (let i = 0; i < 42; i++) {
+            const sx = (i * 73 + 17) % (W - 16) + 8;
+            const sy = (i * 53 + 22) % (H - 80) + 40;
+            const tw = 0.35 + 0.6 * Math.sin(frameTick * 0.05 + i);
+            ctx.fillStyle = `rgba(254, 243, 199, ${tw.toFixed(2)})`;
+            ctx.fillRect(sx, sy, (i % 4 === 0) ? 3 : 2, (i % 4 === 0) ? 3 : 2);
           }
-        } else if (d.id === 'snow' || (BEHAVIORS[curBehaviorIdx].id === 'view4' && season === 'winter')) {
-          ctx.fillStyle = 'rgba(224, 242, 254, 0.8)';
-          for (let i = 0; i < 24; i++) {
-            const px = ((i * 47 + Math.sin(frameTick * 0.03 + i) * 18) % W + W) % W;
-            const py = ((i * 67 + frameTick * 0.85) % H);
-            ctx.fillRect(Math.round(px), Math.round(py), 3, 3);
-          }
-        } else if (d.id === 'rain') {
-          ctx.strokeStyle = 'rgba(125, 211, 252, 0.32)';
+          // 月（右上）
+          ctx.fillStyle = 'rgba(254, 240, 165, 0.85)';
+          ctx.beginPath(); ctx.arc(W - 56, Math.max(78, house.y - 24), 16, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = ts.skyTop;
+          ctx.beginPath(); ctx.arc(W - 49, Math.max(74, house.y - 28), 14, 0, Math.PI * 2); ctx.fill();
+        } else {
+          // 朝・昼の太陽とドット雲
+          ctx.fillStyle = ts.id === 'morning' ? 'rgba(253, 224, 130, 0.72)' : 'rgba(254, 249, 195, 0.65)';
+          ctx.beginPath(); ctx.arc(64, Math.max(76, house.y - 24), 18, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = 'rgba(255, 255, 255, 0.16)';
+          const cx1 = ((frameTick * 0.25) % (W + 100)) - 50;
+          const cx2 = ((frameTick * 0.18 + 220) % (W + 100)) - 50;
+          ctx.fillRect(Math.round(cx1), Math.max(66, house.y - 32), 62, 12);
+          ctx.fillRect(Math.round(cx1 + 12), Math.max(60, house.y - 38), 34, 8);
+          ctx.fillRect(Math.round(cx2), house.y + house.h + 26, 74, 12);
+        }
+
+        // バルコニーより下の庭＆並木シルエット（外景色）
+        const yardY = house.y + house.h + 8;
+        if (yardY < H) {
+          ctx.fillStyle = ts.id === 'late' ? '#0a1514' : (sn.id === 'winter' ? '#1e2c3d' : '#122620');
+          ctx.fillRect(0, yardY, W, H - yardY);
+          // 季節の木（左・右）
+          const leafCol = sn.id === 'spring' ? '#f9a8d4' : (sn.id === 'autumn' ? '#ea580c' : (sn.id === 'winter' ? '#cbd5e1' : '#22c55e'));
+          [38, W - 46].forEach(tx => {
+            ctx.fillStyle = '#4a3222'; ctx.fillRect(tx - 4, yardY + 14, 8, 22);
+            ctx.fillStyle = leafCol; ctx.globalAlpha = 0.65;
+            ctx.fillRect(tx - 16, yardY - 4, 32, 20);
+            ctx.fillRect(tx - 10, yardY - 12, 20, 10);
+            ctx.globalAlpha = 1;
+          });
+        }
+
+        // 外の四季＆天気パーティクル（桜・夏花火・紅葉・雪・雨）
+        if (weatherMode === 'rain') {
+          ctx.strokeStyle = 'rgba(125, 211, 252, 0.35)';
           ctx.lineWidth = 1.2;
-          for (let i = 0; i < 20; i++) {
-            const px = (i * 37 + frameTick * 1.5) % W;
-            const py = (i * 71 + frameTick * 5.2) % H;
+          for (let i = 0; i < 24; i++) {
+            const px = (i * 31 + frameTick * 1.6) % W;
+            const py = (i * 67 + frameTick * 5.6) % H;
             ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(px - 3, py + 12); ctx.stroke();
           }
-        } else if (BEHAVIORS[curBehaviorIdx].id === 'view4' && season === 'summer') {
-          // 夏の花火ドット演出
-          const cycle = frameTick % 90;
-          if (cycle < 45) {
-            const fx = (Math.floor(frameTick / 90) % 2 === 0) ? W * 0.32 : W * 0.68;
-            const fy = 155;
-            const rad = cycle * 1.3;
-            ctx.fillStyle = (Math.floor(frameTick / 90) % 2 === 0) ? `rgba(252, 211, 77, ${(1 - cycle / 45).toFixed(2)})` : `rgba(244, 114, 182, ${(1 - cycle / 45).toFixed(2)})`;
-            for (let k = 0; k < 12; k++) {
-              const ang = (k / 12) * Math.PI * 2;
-              ctx.fillRect(Math.round(fx + Math.cos(ang) * rad), Math.round(fy + Math.sin(ang) * rad), 4, 4);
+        } else if (weatherMode === 'snow' || sn.id === 'winter') {
+          ctx.fillStyle = 'rgba(224, 242, 254, 0.78)';
+          for (let i = 0; i < 26; i++) {
+            const px = ((i * 47 + Math.sin(frameTick * 0.03 + i) * 18) % W + W) % W;
+            const py = (i * 61 + frameTick * 0.85) % H;
+            ctx.fillRect(Math.round(px), Math.round(py), 3, 3);
+          }
+        } else if (sn.id === 'spring') {
+          ctx.fillStyle = 'rgba(251, 207, 232, 0.8)';
+          for (let i = 0; i < 18; i++) {
+            const px = ((i * 53 + frameTick * 0.9) % (W + 30)) - 15;
+            const py = (i * 79 + frameTick * 1.05) % H;
+            ctx.fillRect(Math.round(px), Math.round(py), 4, 3);
+          }
+        } else if (sn.id === 'autumn') {
+          for (let i = 0; i < 16; i++) {
+            ctx.fillStyle = i % 2 === 0 ? 'rgba(251, 146, 60, 0.78)' : 'rgba(239, 68, 68, 0.72)';
+            const px = ((i * 59 + frameTick * 0.8) % (W + 30)) - 15;
+            const py = (i * 71 + frameTick * 1.1) % H;
+            ctx.fillRect(Math.round(px), Math.round(py), 4, 4);
+          }
+        } else if (sn.id === 'summer' && (ts.id === 'night' || ts.id === 'late')) {
+          const cyc = frameTick % 100;
+          if (cyc < 48) {
+            const fx = (Math.floor(frameTick / 100) % 2 === 0) ? 72 : W - 72;
+            const fy = Math.max(76, house.y - 26);
+            const rad = cyc * 0.75;
+            ctx.fillStyle = `rgba(252, 211, 77, ${(1 - cyc / 48).toFixed(2)})`;
+            for (let k = 0; k < 10; k++) {
+              const ang = (k / 10) * Math.PI * 2;
+              ctx.fillRect(Math.round(fx + Math.cos(ang) * rad), Math.round(fy + Math.sin(ang) * rad), 3, 3);
             }
           }
         }
 
-        ctx.restore();
+        // 2) 2LDK 間取り本体（添付間取り図準拠）
+        const hx = house.x, hy = house.y, hw = house.w, hh = house.h;
+        const rx = (u) => Math.round(hx + u * hw);
+        const ry = (v) => Math.round(hy + v * hh);
+        const rw = (u) => Math.round(u * hw);
+        const rh = (v) => Math.round(v * hh);
+
+        // 家の外側ドロップシャドウ
+        ctx.fillStyle = 'rgba(0, 0, 0, 0.55)';
+        ctx.fillRect(rx(0) + 5, ry(0) + 6, rw(0.85), rh(0.46));
+        ctx.fillRect(rx(0) + 5, ry(0.44) + 6, rw(1.0), rh(0.44));
+
+        // --- 各部屋の床 ---
+        // 洋室6帖（木目フローリング）
+        ctx.fillStyle = '#3b2e26';
+        ctx.fillRect(rx(0.12), ry(0), rw(0.31), rh(0.44));
+        ctx.fillStyle = '#332720';
+        for (let py = ry(0); py < ry(0.44); py += 12) ctx.fillRect(rx(0.12), py, rw(0.31), 5);
+
+        // 左壁沿い CL（上：川村／下：知里）＆ 物入
+        ctx.fillStyle = '#252f42'; ctx.fillRect(rx(0), ry(0), rw(0.12), rh(0.14)); // CL上(川村)
+        ctx.fillStyle = '#3c2b38'; ctx.fillRect(rx(0), ry(0.14), rw(0.12), rh(0.14)); // CL下(知里)
+        ctx.fillStyle = '#2d241e'; ctx.fillRect(rx(0), ry(0.28), rw(0.12), rh(0.16)); // 物入
+
+        // WC・洗面（落ち着いたタイル）
+        ctx.fillStyle = '#2c3444'; ctx.fillRect(rx(0.43), ry(0), rw(0.22), rh(0.33));
+        ctx.fillStyle = '#242b38';
+        for (let ty = ry(0); ty < ry(0.33); ty += 14) {
+          for (let tx = rx(0.43); tx < rx(0.65); tx += 14) {
+            if (((Math.floor(tx / 14) + Math.floor(ty / 14)) % 2) === 0) ctx.fillRect(tx, ty, 14, 14);
+          }
+        }
+
+        // 浴室（水色系タイル）
+        ctx.fillStyle = '#1e3546'; ctx.fillRect(rx(0.65), ry(0), rw(0.20), rh(0.30));
+
+        // 玄関廊下＆玄関土間
+        ctx.fillStyle = '#3b2e26'; ctx.fillRect(rx(0.43), ry(0.33), rw(0.26), rh(0.11));
+        ctx.fillStyle = '#2b2f38'; ctx.fillRect(rx(0.69), ry(0.30), rw(0.16), rh(0.16)); // 土間
+
+        // 和室6帖（畳6枚割り付け）
+        ctx.fillStyle = '#293e2e'; ctx.fillRect(rx(0), ry(0.44), rw(0.34), rh(0.44));
+        ctx.strokeStyle = '#1d2d21'; ctx.lineWidth = 1.5;
+        ctx.strokeRect(rx(0.01), ry(0.45), rw(0.16), rh(0.21));
+        ctx.strokeRect(rx(0.17), ry(0.45), rw(0.16), rh(0.21));
+        ctx.strokeRect(rx(0.01), ry(0.66), rw(0.32), rh(0.105));
+        ctx.strokeRect(rx(0.01), ry(0.765), rw(0.32), rh(0.105));
+
+        // LDK9帖（明るいダークウッドフローリング）
+        ctx.fillStyle = '#47362a'; ctx.fillRect(rx(0.34), ry(0.44), rw(0.66), rh(0.44));
+        ctx.fillStyle = '#3e2f24';
+        for (let py = ry(0.44); py < ry(0.88); py += 12) ctx.fillRect(rx(0.34), py, rw(0.66), 5);
+
+        // バルコニー（コンクリート調＋手すり）
+        ctx.fillStyle = '#2d333f';
+        ctx.fillRect(rx(0.12), ry(0.88), rw(0.48), rh(0.11));
+        ctx.strokeStyle = '#64748b'; ctx.lineWidth = 2.5;
+        ctx.strokeRect(rx(0.12), ry(0.88), rw(0.48), rh(0.11));
+
+        // --- 家具・設備ドット絵描画 ---
+        // ① 洋室6帖：右上 川村PCデスク＋モニター＋椅子
+        ctx.fillStyle = '#5c4230'; ctx.fillRect(rx(0.28), ry(0.03), rw(0.13), rh(0.08)); // テーブル
+        ctx.fillStyle = '#0f172a'; ctx.fillRect(rx(0.31), ry(0.04), rw(0.08), rh(0.04)); // モニター枠
+        ctx.fillStyle = '#38bdf8'; ctx.fillRect(rx(0.32), ry(0.045), rw(0.06), rh(0.028)); // モニター画面光
+        ctx.fillStyle = '#1e293b'; ctx.fillRect(rx(0.32), ry(0.125), rw(0.05), rh(0.045)); // 椅子
+
+        // ② 洋室6帖：左下 知里化粧スペース（化粧棚＋鏡＋椅子）
+        ctx.fillStyle = '#7c5c50'; ctx.fillRect(rx(0.13), ry(0.31), rw(0.07), rh(0.10)); // 化粧棚
+        ctx.fillStyle = '#bae6fd'; ctx.fillRect(rx(0.135), ry(0.33), rw(0.02), rh(0.06)); // 鏡
+        ctx.fillStyle = '#f472b6'; ctx.fillRect(rx(0.21), ry(0.34), rw(0.04), rh(0.045)); // 化粧椅子
+
+        // ③ 洋室6帖：うなグッズ（猫トイレ・ごはん皿・クッション）
+        ctx.fillStyle = '#475569'; ctx.fillRect(rx(0.31), ry(0.33), rw(0.06), rh(0.04)); // 猫トイレ
+        ctx.fillStyle = '#e2e8f0'; ctx.fillRect(rx(0.32), ry(0.336), rw(0.04), rh(0.024));
+        ctx.fillStyle = '#fb923c'; ctx.fillRect(rx(0.38), ry(0.34), rw(0.035), rh(0.032)); // クッション
+        ctx.fillStyle = '#38bdf8'; ctx.fillRect(rx(0.32), ry(0.385), 6, 5); // 水皿
+        ctx.fillStyle = '#fbbf24'; ctx.fillRect(rx(0.35), ry(0.385), 6, 5); // ごはん皿
+
+        // ④ WC（便器）・洗面（洗濯機＆洗面台）・浴室（浴槽）・玄関靴
+        ctx.fillStyle = '#e2e8f0'; ctx.fillRect(rx(0.49), ry(0.02), rw(0.06), rh(0.065)); // 便器
+        ctx.fillStyle = '#cbd5e1'; ctx.fillRect(rx(0.45), ry(0.14), rw(0.07), rh(0.07)); // 洗面台
+        ctx.fillStyle = '#94a3b8'; ctx.fillRect(rx(0.45), ry(0.23), rw(0.07), rh(0.07)); // 洗濯機
+        ctx.fillStyle = '#38bdf8'; ctx.fillRect(rx(0.67), ry(0.02), rw(0.16), rh(0.12)); // 浴槽湯面
+        ctx.strokeStyle = '#e2e8f0'; ctx.lineWidth = 2; ctx.strokeRect(rx(0.67), ry(0.02), rw(0.16), rh(0.12));
+        // 玄関の靴（川村出勤中は川村の靴が減る小細工）
+        if (!isKawamuraAtWork() && walkOuting.phase === 'none') {
+          ctx.fillStyle = '#1e293b'; ctx.fillRect(rx(0.79), ry(0.34), 6, 4); ctx.fillRect(rx(0.79), ry(0.355), 6, 4);
+        }
+        if (outing.phase === 'home') {
+          ctx.fillStyle = '#a16207'; ctx.fillRect(rx(0.79), ry(0.41), 6, 4);
+          ctx.fillStyle = '#f472b6'; ctx.fillRect(rx(0.77), ry(0.425), 5, 3);
+        }
+
+        // ⑤ 和室6帖：横並び3つ布団（常時表示・回答②-2 A）
+        const futonDefs = [
+          { x: 0.035, col: '#3b82f6', top: '#dbeafe' }, // 川村布団
+          { x: 0.130, col: '#f472b6', top: '#fce7f3' }, // 陽菜布団
+          { x: 0.225, col: '#d97706', top: '#fef3c7' }  // 知里布団
+        ];
+        futonDefs.forEach(ft => {
+          ctx.fillStyle = '#f8fafc'; ctx.fillRect(rx(ft.x), ry(0.58), rw(0.082), rh(0.18)); // 敷布団
+          ctx.fillStyle = ft.top;    ctx.fillRect(rx(ft.x + 0.015), ry(0.595), rw(0.052), rh(0.032)); // 枕
+          ctx.fillStyle = ft.col;    ctx.fillRect(rx(ft.x + 0.004), ry(0.64), rw(0.074), rh(0.115)); // 掛け布団
+        });
+
+        // ⑥ LDK9帖：陽菜の遊び場（上側エリア）
+        ctx.fillStyle = 'rgba(244, 114, 182, 0.24)'; ctx.fillRect(rx(0.43), ry(0.47), rw(0.24), rh(0.095));
+        ctx.strokeStyle = 'rgba(251, 207, 232, 0.4)'; ctx.lineWidth = 1; ctx.strokeRect(rx(0.43), ry(0.47), rw(0.24), rh(0.095));
+        // 積み木＆ボール
+        ctx.fillStyle = '#fcd34d'; ctx.fillRect(rx(0.46), ry(0.49), 7, 7);
+        ctx.fillStyle = '#34d399'; ctx.fillRect(rx(0.48), ry(0.50), 7, 7);
+        ctx.fillStyle = '#60a5fa'; ctx.fillRect(rx(0.62), ry(0.49), 7, 7);
+
+        // ⑦ LDK9帖：左から右に テレビ(＋ゲーム機) → テーブル(上に陽菜座席1つ) → 座椅子(縦に2つ)
+        // テレビ＆ゲーム機（左）
+        ctx.fillStyle = '#262b36'; ctx.fillRect(rx(0.365), ry(0.63), rw(0.05), rh(0.15)); // TV台
+        ctx.fillStyle = '#0f172a'; ctx.fillRect(rx(0.375), ry(0.645), rw(0.03), rh(0.12)); // TV本体
+        const tvGlow = (HOUSE_SCENES[curSceneIdx].id === 'game' || ts.id === 'night' || ts.id === 'evening');
+        ctx.fillStyle = tvGlow ? ((Math.floor(frameTick / 12) % 2 === 0) ? '#38bdf8' : '#818cf8') : '#1e293b';
+        ctx.fillRect(rx(0.40), ry(0.655), 4, rh(0.10)); // TV発光面（右向き）
+        if (tvGlow) {
+          const tg = ctx.createRadialGradient(rx(0.43), ry(0.70), 4, rx(0.45), ry(0.70), rw(0.16));
+          tg.addColorStop(0, 'rgba(56, 189, 248, 0.26)'); tg.addColorStop(1, 'rgba(56, 189, 248, 0)');
+          ctx.fillStyle = tg; ctx.fillRect(rx(0.38), ry(0.60), rw(0.24), rh(0.22));
+        }
+        // ゲーム機（TV横）
+        ctx.fillStyle = '#38bdf8'; ctx.fillRect(rx(0.37), ry(0.785), 5, 6);
+        ctx.fillStyle = '#f87171'; ctx.fillRect(rx(0.388), ry(0.785), 5, 6);
+
+        // テーブル（中央）＆ テーブルの上に座席1つ（陽菜用）
+        ctx.fillStyle = '#f472b6'; ctx.fillRect(rx(0.525), ry(0.585), rw(0.055), rh(0.045)); // 陽菜用座席（テーブル上）
+        ctx.strokeStyle = '#fce7f3'; ctx.lineWidth = 1; ctx.strokeRect(rx(0.525), ry(0.585), rw(0.055), rh(0.045));
+        ctx.fillStyle = '#7c5338'; ctx.fillRect(rx(0.49), ry(0.645), rw(0.125), rh(0.13)); // ローテーブル
+        ctx.strokeStyle = '#a16c47'; ctx.lineWidth = 1.5; ctx.strokeRect(rx(0.49), ry(0.645), rw(0.125), rh(0.13));
+
+        // 座椅子（テーブルの右側に縦に2つ）
+        ctx.fillStyle = '#3b5998'; ctx.fillRect(rx(0.635), ry(0.645), rw(0.06), rh(0.055)); // 上座椅子
+        ctx.fillStyle = '#253863'; ctx.fillRect(rx(0.68), ry(0.645), rw(0.015), rh(0.055));
+        ctx.fillStyle = '#be4d7a'; ctx.fillRect(rx(0.635), ry(0.72), rw(0.06), rh(0.055)); // 下座椅子
+        ctx.fillStyle = '#832f51'; ctx.fillRect(rx(0.68), ry(0.72), rw(0.015), rh(0.055));
+
+        // ⑧ LDK9帖：右側キッチン（カウンター・コンロ・シンク・冷蔵庫）
+        ctx.fillStyle = '#cbd5e1'; ctx.fillRect(rx(0.77), ry(0.60), rw(0.08), rh(0.25)); // キッチン台
+        ctx.fillStyle = '#1e293b'; ctx.fillRect(rx(0.785), ry(0.625), rw(0.05), rh(0.06)); // コンロ
+        ctx.fillStyle = '#64748b'; ctx.fillRect(rx(0.785), ry(0.73), rw(0.05), rh(0.09)); // シンク
+        ctx.fillStyle = '#94a3b8'; ctx.fillRect(rx(0.92), ry(0.55), rw(0.065), rh(0.09)); // 冷蔵庫
+
+        // --- 壁＆ドアの描画（間取り線をくっきり） ---
+        ctx.strokeStyle = '#cbd5e1';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        // 外壁（上・左・右・下）
+        ctx.moveTo(rx(0), ry(0)); ctx.lineTo(rx(0.85), ry(0)); ctx.lineTo(rx(0.85), ry(0.46));
+        ctx.lineTo(rx(1.0), ry(0.46)); ctx.lineTo(rx(1.0), ry(0.88)); ctx.lineTo(rx(0), ry(0.88)); ctx.closePath();
+        ctx.stroke();
+
+        // 内壁（ドア部分を空けて描く）
+        ctx.strokeStyle = '#94a3b8';
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        // CL・物入仕切り
+        ctx.moveTo(rx(0.12), ry(0)); ctx.lineTo(rx(0.12), ry(0.44));
+        ctx.moveTo(rx(0), ry(0.14)); ctx.lineTo(rx(0.12), ry(0.14));
+        ctx.moveTo(rx(0), ry(0.28)); ctx.lineTo(rx(0.12), ry(0.28));
+        // 洋室右壁
+        ctx.moveTo(rx(0.43), ry(0)); ctx.lineTo(rx(0.43), ry(0.44));
+        // WC・洗面・浴室・玄関仕切り
+        ctx.moveTo(rx(0.43), ry(0.12)); ctx.lineTo(rx(0.51), ry(0.12));
+        ctx.moveTo(rx(0.59), ry(0.12)); ctx.lineTo(rx(0.65), ry(0.12));
+        ctx.moveTo(rx(0.65), ry(0)); ctx.lineTo(rx(0.65), ry(0.17));
+        ctx.moveTo(rx(0.65), ry(0.25)); ctx.lineTo(rx(0.65), ry(0.33));
+        ctx.moveTo(rx(0.65), ry(0.30)); ctx.lineTo(rx(0.85), ry(0.30));
+        ctx.moveTo(rx(0.43), ry(0.33)); ctx.lineTo(rx(0.46), ry(0.33));
+        ctx.moveTo(rx(0.54), ry(0.33)); ctx.lineTo(rx(0.69), ry(0.33));
+        // 上下階境界（洋室下・廊下下）
+        ctx.moveTo(rx(0), ry(0.44)); ctx.lineTo(rx(0.34), ry(0.44));
+        ctx.moveTo(rx(0.42), ry(0.44)); ctx.lineTo(rx(0.45), ry(0.44));
+        ctx.moveTo(rx(0.54), ry(0.44)); ctx.lineTo(rx(0.85), ry(0.44));
+        // 和室〜LDK境界（襖空き）
+        ctx.moveTo(rx(0.34), ry(0.44)); ctx.lineTo(rx(0.34), ry(0.57));
+        ctx.moveTo(rx(0.34), ry(0.69)); ctx.lineTo(rx(0.34), ry(0.88));
+        ctx.stroke();
+
+        // 玄関ドア強調（右壁）
+        ctx.fillStyle = '#d97706';
+        ctx.fillRect(rx(0.842), ry(0.35), 5, rh(0.08));
+
+        // 部屋ラベル（極小・邪魔にならない透かし文字）
+        ctx.fillStyle = 'rgba(226, 232, 240, 0.36)';
+        ctx.font = 'bold 9px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('CL', rx(0.06), ry(0.08));
+        ctx.fillText('CL', rx(0.06), ry(0.22));
+        ctx.fillText('物', rx(0.06), ry(0.37));
+        ctx.fillText('WC', rx(0.57), ry(0.08));
+        ctx.fillText('浴室', rx(0.75), ry(0.26));
+        ctx.fillText('玄', rx(0.74), ry(0.36));
+
+        // 時間帯の室内暖色照明（夕方・夜）＆ 深夜の暗がりオーバーレイ
+        if (ts.id === 'evening' || ts.id === 'night') {
+          const lg = ctx.createRadialGradient(rx(0.55), ry(0.66), 10, rx(0.55), ry(0.66), rw(0.52));
+          lg.addColorStop(0, 'rgba(253, 224, 130, 0.16)');
+          lg.addColorStop(1, 'rgba(253, 224, 130, 0)');
+          ctx.fillStyle = lg;
+          ctx.fillRect(rx(0), ry(0), rw(1), rh(0.9));
+        }
+        if (ts.darkOverlay > 0) {
+          ctx.fillStyle = `rgba(4, 8, 20, ${ts.darkOverlay})`;
+          ctx.fillRect(rx(0), ry(0), rw(1), rh(0.88));
+        }
       }
 
-      // 行動AI更新
+      // キャラの経路追従移動（壁抜けゼロ・画面外絶対禁止）
+      function stepActorAlongPath(a, speedNorm) {
+        if (!a.path || !a.path.length) return false;
+        const nextKey = a.path[0];
+        const tgt = HOUSE_NODES[nextKey];
+        if (!tgt) { a.path.shift(); return false; }
+
+        const dx = tgt.x - a.nx;
+        const dy = tgt.y - a.ny;
+        const dist = Math.hypot(dx, dy);
+        if (dist <= speedNorm) {
+          a.nx = tgt.x;
+          a.ny = tgt.y;
+          a.nodeKey = nextKey;
+          a.path.shift();
+          return a.path.length > 0;
+        }
+        a.nx += (dx / dist) * speedNorm;
+        a.ny += (dy / dist) * speedNorm;
+        // 家の内側へ絶対クランプ（画面外禁止）
+        a.nx = Math.max(0.05, Math.min(0.95, a.nx));
+        a.ny = Math.max(0.06, Math.min(0.97, a.ny));
+        a.dir = Math.abs(dx) >= Math.abs(dy) ? (dx >= 0 ? 'right' : 'left') : (dy >= 0 ? 'front' : 'back');
+        a.walkPhase += 0.24;
+        if (frameTick % 16 === a.id * 4) {
+          const sp = normToScreen(a.nx, a.ny);
+          spawnDust(sp.x, sp.y);
+        }
+        return true;
+      }
+
       function updateWorld() {
         frameTick++;
         if (tagCooldown > 0) tagCooldown--;
 
-        railScanTick++;
-        if (railScanTick % 45 === 0) scanCardRails();
-
-        // 1分ごとに予定開始15分前アラート＆終了後リラックスを自動チェック
+        // 1) 予定15分前アラート＆終了後リラックス
         if (frameTick % 1200 === 60 && !specialEvent) {
           const calCtx = getCalendarContext();
-          if (calCtx.imminent && lastCalAlertKey !== calCtx.imminent) {
+          const lead = actors[0].visible ? actors[0] : getPresentActors()[0];
+          if (lead && calCtx.imminent && lastCalAlertKey !== calCtx.imminent) {
             lastCalAlertKey = calCtx.imminent;
-            const k = actors[0];
-            k.overridePose = POSE.ANGRY;
-            k.overrideTimer = 110;
-            setEmote(k, EMOTE.EXCLAM, 110, true);
-            setTimeout(() => setEmote(k, EMOTE.SWEAT, 110, false), 1400);
-          } else if (calCtx.justEnded) {
-            actors[0].overridePose = POSE.FUN;
-            actors[0].overrideTimer = 100;
-            setEmote(actors[0], EMOTE.NOTE, 100, true);
+            lead.overridePose = POSE.ANGRY; lead.overrideTimer = 110;
+            setEmote(lead, EMOTE.EXCLAM, 100, true);
+            setTimeout(() => setEmote(lead, EMOTE.SWEAT, 100, false), 1300);
+          } else if (lead && calCtx.justEnded) {
+            lead.overridePose = POSE.FUN; lead.overrideTimer = 95;
+            setEmote(lead, EMOTE.NOTE, 95, true);
           }
         }
 
-        if (photoFreeze) return;
+        if (photoFreeze) { updateParticles(); return; }
 
-        // 特別イベント（お出迎え・ダッシュ・ハグ・パレード等）の優先処理
+        // 2) 川村の不在（平日8〜18時）＆ ウォーキング外出→帰宅の管理
+        const k = actors[0];
+        if (walkOuting.phase !== 'none') {
+          walkOuting.timer++;
+          if (walkOuting.phase === 'leaving') {
+            k.visible = true;
+            const moving = stepActorAlongPath(k, 0.011);
+            if (!moving || walkOuting.timer > 140) {
+              k.alpha = Math.max(0, k.alpha - 0.08);
+              if (k.alpha <= 0) {
+                k.visible = false;
+                walkOuting.phase = 'away';
+                walkOuting.timer = 0;
+                updateTheaterLabel();
+              }
+            }
+          } else if (walkOuting.phase === 'away') {
+            // 約8秒間外をウォーキング
+            if (walkOuting.timer > 240) {
+              walkOuting.phase = 'returning';
+              walkOuting.timer = 0;
+              k.visible = true;
+              k.alpha = 0;
+              k.nx = HOUSE_NODES.genkan_door.x; k.ny = HOUSE_NODES.genkan_door.y;
+              sendActorTo(k, 'ldk_chair1');
+              setEmote(k, EMOTE.SPARKLE, 120, true);
+              updateTheaterLabel();
+            }
+          } else if (walkOuting.phase === 'returning') {
+            k.alpha = Math.min(1, k.alpha + 0.08);
+            const moving = stepActorAlongPath(k, 0.0085);
+            if (!moving && walkOuting.timer > 90) {
+              k.overridePose = POSE.HAPPY; k.overrideTimer = 85;
+              setEmote(k, EMOTE.SWEAT, 85, false);
+              walkOuting.phase = 'none';
+              updateTheaterLabel();
+            }
+          }
+        } else {
+          const atWork = isKawamuraAtWork();
+          if (atWork) {
+            k.visible = false; k.alpha = 0;
+          } else {
+            if (!k.visible) {
+              // 帰宅タイミング：玄関から登場
+              k.visible = true; k.alpha = 1;
+              k.nx = HOUSE_NODES.genkan.x; k.ny = HOUSE_NODES.genkan.y;
+              sendActorTo(k, 'ldk_chair1');
+              setEmote(k, EMOTE.NOTE, 90, true);
+            }
+          }
+        }
+
+        // 3) 知里＋陽菜の定期お出かけ（日中9:00〜17:00・回答④-2）
+        const hNow = new Date().getHours();
+        const [ , chi, hina, una ] = actors;
+        if (outing.phase === 'home') {
+          if (hNow >= 9 && hNow < 17 && !specialEvent) {
+            outing.nextCooldown--;
+            if (outing.nextCooldown <= 0) {
+              outing.nextCooldown = 1600 + Math.floor(Math.random() * 1400);
+              if (Math.random() < 0.35) {
+                outing.phase = 'leaving';
+                outing.timer = 0;
+                sendActorTo(chi, 'genkan_door');
+                sendActorTo(hina, 'genkan_door');
+                sendActorTo(una, 'genkan'); // うなが玄関までお見送り
+                setEmote(chi, EMOTE.NOTE, 80, false);
+                setEmote(hina, EMOTE.HEART, 80, false);
+                updateTheaterLabel();
+              }
+            }
+          }
+        } else if (outing.phase === 'leaving') {
+          outing.timer++;
+          const m1 = stepActorAlongPath(chi, 0.008);
+          const m2 = stepActorAlongPath(hina, 0.0075);
+          if ((!m1 && !m2) || outing.timer > 220) {
+            chi.alpha = Math.max(0, chi.alpha - 0.08);
+            hina.alpha = Math.max(0, hina.alpha - 0.08);
+            if (chi.alpha <= 0) {
+              chi.visible = false; hina.visible = false;
+              outing.phase = 'away';
+              outing.timer = 0;
+              una.unaState = 'wait_door';
+              una.unaTimer = 260;
+              setEmote(una, EMOTE.DOTS, 110, false);
+              updateTheaterLabel();
+            }
+          }
+        } else if (outing.phase === 'away') {
+          outing.timer++;
+          // うな1匹のお留守番ルーチン（玄関待ち・香箱座り・探検・睡眠）
+          una.unaTimer--;
+          if (una.unaTimer <= 0) {
+            const states = ['wait_door', 'loaf', 'sleep', 'roam'];
+            una.unaState = states[Math.floor(Math.random() * states.length)];
+            una.unaTimer = 240 + Math.floor(Math.random() * 200);
+            if (una.unaState === 'wait_door') sendActorTo(una, 'genkan');
+            else if (una.unaState === 'sleep') sendActorTo(una, Math.random() < 0.5 ? 'yo_una' : 'wa_una_bed');
+            else if (una.unaState === 'loaf') sendActorTo(una, Math.random() < 0.5 ? 'ldk_play' : 'balc_m');
+            else sendActorTo(una, ROAM_NODES[Math.floor(Math.random() * ROAM_NODES.length)]);
+            updateTheaterLabel();
+          }
+          // 約45秒で帰宅開始（または17時を過ぎたら帰宅）
+          if (outing.timer > 1350 || hNow >= 17) {
+            outing.phase = 'returning';
+            outing.timer = 0;
+            chi.visible = true; hina.visible = true;
+            chi.alpha = 0; hina.alpha = 0;
+            chi.nx = HOUSE_NODES.genkan_door.x; chi.ny = HOUSE_NODES.genkan_door.y;
+            hina.nx = HOUSE_NODES.genkan_door.x; hina.ny = HOUSE_NODES.genkan_door.y;
+            sendActorTo(chi, 'ldk_chair2');
+            sendActorTo(hina, 'ldk_play');
+            sendActorTo(una, 'genkan');
+            setEmote(una, EMOTE.HEART, 110, false);
+            updateTheaterLabel();
+          }
+        } else if (outing.phase === 'returning') {
+          outing.timer++;
+          chi.alpha = Math.min(1, chi.alpha + 0.08);
+          hina.alpha = Math.min(1, hina.alpha + 0.08);
+          stepActorAlongPath(chi, 0.008);
+          stepActorAlongPath(hina, 0.0075);
+          if (outing.timer > 110) {
+            outing.phase = 'home';
+            chi.alpha = 1; hina.alpha = 1;
+            updateTheaterLabel();
+          }
+        }
+
+        // 4) 特別イベント処理（お出迎え・ひな祝・100点祝）
         if (specialEvent) {
           specialEvent.timer--;
-          if (specialEvent.type === 'walk_dash') {
-            actors.forEach(a => {
-              a.x += 5.2;
-              a.dir = 'right';
-              a.walkPhase += 0.35;
-              if (frameTick % 6 === 0) spawnDust(a.x - 12, a.y);
-            });
-          } else if (specialEvent.type === 'eval_100') {
-            actors.forEach(a => {
-              const dx = a.tx - a.x;
-              if (Math.abs(dx) > 3) {
-                a.x += Math.sign(dx) * 3.1;
-                a.dir = 'right';
-                a.walkPhase += 0.25;
-              } else {
-                a.dir = 'front';
-                a.overridePose = POSE.HAPPY;
-                a.overrideTimer = 30;
-              }
-            });
-          } else if (specialEvent.type === 'hina_celebrate') {
-            actors.forEach(a => {
-              a.x += (a.tx - a.x) * 0.1;
-              a.y += (a.ty - a.y) * 0.1;
-              a.dir = 'front';
-            });
-          }
+          actors.forEach(a => {
+            if (!a.visible) return;
+            stepActorAlongPath(a, 0.009);
+            if (!a.path.length) a.dir = 'front';
+          });
           if (specialEvent.timer <= 0) {
             specialEvent = null;
-            actors.forEach(a => { a.layer = 'bg'; a.overridePose = null; a.overrideTimer = 0; });
-            placeActorsForBehavior(BEHAVIORS[curBehaviorIdx].id, false);
+            actors.forEach(a => { a.overridePose = null; a.overrideTimer = 0; });
+            assignSceneTargets(HOUSE_SCENES[curSceneIdx].id);
             updateTheaterLabel();
           }
           updateParticles();
           return;
         }
 
-        // RPGマップ切替風・画面端フレームアウト遷移（約38秒ごとにシームレス移行）
-        phaseTimer++;
-        if (scenePhase === 'play' && phaseTimer > 1150) {
-          const picked = pickNextScene(false);
-          nextDioramaIdx = picked.d;
-          nextBehaviorIdx = picked.b;
-          scenePhase = 'exit';
-          phaseTimer = 0;
-          actors.forEach(a => { a.onRail = null; a.layer = 'bg'; a.tx = W + 70; a.ty = Math.min(H - 96, Math.max(H * 0.48, a.y)); });
-        } else if (scenePhase === 'exit') {
-          let allOut = true;
-          actors.forEach(a => {
-            a.x += 3.2;
-            a.dir = 'right';
-            a.walkPhase += 0.24;
-            if (a.x < W + 45) allOut = false;
-          });
-          if (allOut || phaseTimer > 95) {
-            scenePhase = 'fade';
-            phaseTimer = 0;
-            fadeAlpha = 0;
-          }
-          updateParticles();
-          return;
-        } else if (scenePhase === 'fade') {
-          fadeAlpha = Math.min(1, phaseTimer / 85); // 約2.8秒クロスフェード
-          if (fadeAlpha >= 1) {
-            curDioramaIdx = nextDioramaIdx;
-            curBehaviorIdx = nextBehaviorIdx;
-            fadeAlpha = 0;
-            scenePhase = 'enter';
-            phaseTimer = 0;
-            placeActorsForBehavior(BEHAVIORS[curBehaviorIdx].id, true);
-            updateTheaterLabel();
-          }
-          updateParticles();
-          return;
-        } else if (scenePhase === 'enter') {
-          let allArrived = true;
-          actors.forEach(a => {
-            const dx = a.tx - a.x, dy = a.ty - a.y;
-            const dist = Math.hypot(dx, dy);
-            if (dist > 4) {
-              a.x += (dx / dist) * 2.8;
-              a.y += (dy / dist) * 2.0;
-              a.dir = Math.abs(dx) >= Math.abs(dy) ? (dx >= 0 ? 'right' : 'left') : (dy >= 0 ? 'front' : 'back');
-              a.walkPhase += 0.22;
-              allArrived = false;
-            }
-          });
-          if (allArrived || phaseTimer > 110) {
-            scenePhase = 'play';
-            phaseTimer = 0;
-          }
-          updateParticles();
-          return;
+        // 5) 家の中シーンの自動シームレス切替（約38秒ごと・画面外には一切出ない）
+        sceneTimer++;
+        if (sceneTimer > 1140) {
+          sceneTimer = 0;
+          curSceneIdx = pickNextHouseScene(false);
+          assignSceneTargets(HOUSE_SCENES[curSceneIdx].id);
+          updateTheaterLabel();
         }
 
-        // 通常プレイ中（10種行動AI）
-        const bId = BEHAVIORS[curBehaviorIdx].id;
-        const groundTop = Math.round(H * 0.44);
-        const groundBot = H - 96;
+        const sceneId = HOUSE_SCENES[curSceneIdx].id;
 
-        // 4コマ無声ミニコント（サイレント・スキット）タイムライン
-        if (bId === 'skit') {
-          const step = Math.floor((phaseTimer % 360) / 90);
+        // 4コマ無声ミニコント（LDK・和室で完結）
+        if (sceneId === 'skit' && outing.phase === 'home') {
+          const step = Math.floor((sceneTimer % 360) / 90);
           if (step !== skitStep) {
             skitStep = step;
-            const [k, c, h, u] = actors;
-            if (step === 0) { // コマ1：陽菜がうなを発見して近づく
-              h.tx = W * 0.48; h.ty = H * 0.62; u.tx = W * 0.66; u.ty = H * 0.62;
-              k.tx = W * 0.24; k.ty = H * 0.60; c.tx = W * 0.34; c.ty = H * 0.60;
-              setEmote(h, EMOTE.HEART, 80, false); setEmote(u, EMOTE.QUESTION, 75, false);
-            } else if (step === 1) { // コマ2：うながびっくりダッシュ逃走
-              u.tx = W * 0.85; u.ty = H * 0.54;
-              setEmote(u, EMOTE.EXCLAM, 80, false);
-              u.overridePose = POSE.ANGRY; u.overrideTimer = 50;
-            } else if (step === 2) { // コマ3：陽菜が哀＋涙、両親が汗で駆け寄り
-              h.overridePose = POSE.SAD; h.overrideTimer = 80; setEmote(h, EMOTE.TEAR, 80, false);
-              k.tx = h.x - 42; k.ty = h.y; c.tx = h.x + 42; c.ty = h.y;
-              setEmote(k, EMOTE.SWEAT, 80, false); setEmote(c, EMOTE.SWEAT, 80, false);
-            } else { // コマ4：うなが戻って香箱座り→全員喜＋音符
-              u.tx = h.x; u.ty = h.y + 22;
+            if (step === 0) {
+              sendActorTo(hina, 'ldk_play'); sendActorTo(una, 'ldk_hina');
+              setEmote(hina, EMOTE.HEART, 80, false); setEmote(una, EMOTE.QUESTION, 75, false);
+            } else if (step === 1) {
+              sendActorTo(una, 'yo_una');
+              setEmote(una, EMOTE.EXCLAM, 80, false);
+              una.overridePose = POSE.ANGRY; una.overrideTimer = 50;
+            } else if (step === 2) {
+              hina.overridePose = POSE.SAD; hina.overrideTimer = 80; setEmote(hina, EMOTE.TEAR, 80, false);
+              if (k.visible) { sendActorTo(k, 'ldk_chair1'); setEmote(k, EMOTE.SWEAT, 80, false); }
+              sendActorTo(chi, 'ldk_chair2'); setEmote(chi, EMOTE.SWEAT, 80, false);
+            } else {
+              sendActorTo(una, 'ldk_play');
               setTimeout(() => {
-                actors.forEach(a => { a.overridePose = a.id === 3 ? POSE.LOAF : POSE.HAPPY; a.overrideTimer = 75; setEmote(a, EMOTE.NOTE, 75, false); });
+                getPresentActors().forEach(a => { a.overridePose = a.id === 3 ? POSE.LOAF : POSE.HAPPY; a.overrideTimer = 70; setEmote(a, EMOTE.NOTE, 70, false); });
               }, 600);
             }
           }
         }
 
-        // うな専用「神出鬼没・香箱座りAI」＆突発「夜の運動会」
-        const una = actors[3];
-        if (bId !== 'sleep' && bId !== 'skit' && bId !== 'tag' && bId !== 'zoomies') {
-          if (frameTick % 260 === 120) {
-            if (cardRails.length > 0 && Math.random() < 0.55) {
-              // カードの真鍮枠の上で香箱座り（回答②-2）
-              const rail = cardRails[Math.floor(Math.random() * cardRails.length)];
-              una.onRail = rail;
-              una.layer = 'fg';
-              una.tx = rail.left + 28 + Math.random() * Math.max(20, rail.right - rail.left - 56);
-              una.ty = rail.y;
-            } else {
-              una.onRail = null;
-              una.layer = 'bg';
-            }
-          }
-          if (Math.hypot(una.tx - una.x, una.ty - una.y) < 5 && una.overrideTimer <= 0 && Math.random() < 0.012) {
-            una.overridePose = POSE.LOAF;
-            una.overrideTimer = 140;
-            setEmote(una, Math.random() < 0.5 ? EMOTE.DOTS : EMOTE.NOTE, 95, false);
-          }
-        }
-
-        const itActor = actors.find(a => a.isIt) || actors[3];
+        // 6) 各キャラの行動ステップ
+        const present = getPresentActors();
+        const itActor = present.find(a => a.isIt) || present[present.length - 1];
 
         actors.forEach((a, i) => {
+          if (!a.visible) return;
+          if (a.id === 0 && walkOuting.phase !== 'none') return;
+          if ((a.id === 1 || a.id === 2) && (outing.phase === 'leaving' || outing.phase === 'returning')) return;
+
           if (a.overrideTimer > 0) a.overrideTimer--;
           else a.overridePose = null;
           if (a.emoteTimer > 0) a.emoteTimer--;
           else a.emote = -1;
           if (a.chainCooldown > 0) a.chainCooldown--;
 
-          if (bId === 'sleep') {
-            a.x += (a.tx - a.x) * 0.06;
-            a.y += (a.ty - a.y) * 0.06;
-            a.pose = POSE.SLEEP;
-            if (frameTick % 120 === i * 28 && a.emoteTimer <= 0) setEmote(a, EMOTE.SLEEP, 75, false);
-            return;
-          }
-
-          if (bId === 'view4') {
-            a.x += (a.tx - a.x) * 0.07;
-            a.y += (a.ty - a.y) * 0.07;
-            a.dir = 'back';
-            a.pose = a.overridePose !== null ? a.overridePose : POSE.BACK;
-            if (Math.random() < 0.004 && a.emoteTimer <= 0) {
-              setEmote(a, Math.random() < 0.5 ? EMOTE.SPARKLE : EMOTE.NOTE, 90, true);
-            }
-            return;
-          }
-
-          if (bId === 'game' || bId === 'tea') {
-            const dx = a.tx - a.x, dy = a.ty - a.y;
-            if (Math.hypot(dx, dy) > 4) {
-              a.x += dx * 0.07; a.y += dy * 0.07;
-              a.walkPhase += 0.18;
-              a.dir = dx >= 0 ? 'right' : 'left';
-            } else {
-              a.dir = bId === 'game' ? 'back' : 'front';
-              if (a.overridePose !== null) a.pose = a.overridePose;
-              else if (a.id === 3 && Math.floor(frameTick / 160) % 2 === 0) a.pose = POSE.LOAF;
-              else a.pose = bId === 'game' ? (Math.floor(frameTick / 55 + i) % 3 === 0 ? POSE.FUN : POSE.BACK) : (Math.floor(frameTick / 70 + i) % 2 === 0 ? POSE.HAPPY : POSE.FRONT);
-              if (Math.random() < 0.006 && a.emoteTimer <= 0) {
-                setEmote(a, bId === 'game' ? (Math.random() < 0.5 ? EMOTE.EXCLAM : EMOTE.NOTE) : EMOTE.HEART, 80, true);
+          // うな1匹のお留守番時専用挙動
+          if (a.id === 3 && outing.phase === 'away') {
+            const moving = stepActorAlongPath(a, 0.0065);
+            if (!moving) {
+              if (a.unaState === 'sleep') {
+                a.pose = POSE.SLEEP;
+                if (frameTick % 120 === 0 && a.emoteTimer <= 0) setEmote(a, EMOTE.SLEEP, 75, false);
+              } else if (a.unaState === 'loaf') {
+                a.pose = POSE.LOAF;
+                if (frameTick % 150 === 0 && a.emoteTimer <= 0) setEmote(a, EMOTE.NOTE, 75, false);
+              } else if (a.unaState === 'wait_door') {
+                a.dir = 'right'; a.pose = POSE.SIDE;
+                if (frameTick % 130 === 0 && a.emoteTimer <= 0) setEmote(a, EMOTE.DOTS, 75, false);
               }
             }
             return;
           }
 
-          if (bId === 'zoomies') {
+          if (sceneId === 'sleep') {
+            const moving = stepActorAlongPath(a, 0.007);
+            if (!moving) {
+              a.pose = POSE.SLEEP;
+              if (frameTick % 130 === i * 30 && a.emoteTimer <= 0) setEmote(a, EMOTE.SLEEP, 75, false);
+            }
+            return;
+          }
+
+          if (sceneId === 'balcony') {
+            const moving = stepActorAlongPath(a, 0.0075);
+            if (!moving) {
+              a.dir = 'back';
+              a.pose = a.overridePose !== null ? a.overridePose : POSE.BACK;
+              if (Math.random() < 0.005 && a.emoteTimer <= 0) setEmote(a, Math.random() < 0.5 ? EMOTE.SPARKLE : EMOTE.NOTE, 85, true);
+            }
+            return;
+          }
+
+          if (sceneId === 'game' || sceneId === 'tea') {
+            const moving = stepActorAlongPath(a, 0.0075);
+            if (!moving) {
+              if (sceneId === 'game') {
+                // 座椅子から左のテレビ方向を見る、陽菜はテーブル上から正面/左を見る
+                a.dir = a.id === 2 ? 'front' : 'left';
+                a.pose = a.overridePose !== null ? a.overridePose : (Math.floor(frameTick / 60 + i) % 3 === 0 ? POSE.FUN : POSE.SIDE);
+              } else {
+                a.dir = a.id === 2 ? 'front' : 'left';
+                a.pose = a.overridePose !== null ? a.overridePose : (a.id === 3 ? POSE.LOAF : (Math.floor(frameTick / 70 + i) % 2 === 0 ? POSE.HAPPY : POSE.FRONT));
+              }
+              if (Math.random() < 0.006 && a.emoteTimer <= 0) setEmote(a, sceneId === 'game' ? EMOTE.EXCLAM : EMOTE.HEART, 75, true);
+            }
+            return;
+          }
+
+          if (sceneId === 'zoomies') {
             if (a.id === 3) {
-              // うなが猛ダッシュ運動会！
-              a.layer = 'fg';
-              if (Math.hypot(a.tx - a.x, a.ty - a.y) < 18) {
-                a.tx = 38 + Math.random() * (W - 76);
-                a.ty = groundTop + Math.random() * Math.max(40, groundBot - groundTop);
-                setEmote(a, Math.random() < 0.5 ? EMOTE.EXCLAM : EMOTE.ANGER, 70, false);
+              const moving = stepActorAlongPath(a, 0.0145);
+              if (!moving) {
+                const nxt = ROAM_NODES[Math.floor(Math.random() * ROAM_NODES.length)];
+                sendActorTo(a, nxt);
+                setEmote(a, Math.random() < 0.5 ? EMOTE.EXCLAM : EMOTE.ANGER, 65, false);
               }
-              const ang = Math.atan2(a.ty - a.y, a.tx - a.x);
-              a.x += Math.cos(ang) * 4.4;
-              a.y += Math.sin(ang) * 3.0;
-              a.dir = Math.cos(ang) >= 0 ? 'right' : 'left';
-              a.walkPhase += 0.38;
-              if (frameTick % 5 === 0) spawnDust(a.x, a.y);
             } else {
-              // 家族3人はあきれ顔＆はてなで見守る
-              a.dir = una.x >= a.x ? 'right' : 'left';
-              a.pose = a.overridePose !== null ? a.overridePose : POSE.SIDE;
-              if (Math.random() < 0.008 && a.emoteTimer <= 0) {
-                setEmote(a, [EMOTE.QUESTION, EMOTE.SWEAT, EMOTE.DIZZY][a.id % 3], 90, false);
+              const moving = stepActorAlongPath(a, 0.006);
+              if (!moving) {
+                a.dir = una.nx >= a.nx ? 'right' : 'left';
+                if (Math.random() < 0.008 && a.emoteTimer <= 0) setEmote(a, [EMOTE.QUESTION, EMOTE.SWEAT, EMOTE.DIZZY][a.id % 3], 85, false);
               }
             }
             return;
           }
 
-          if (bId === 'tag') {
-            if (a.isIt) {
-              let nearest = null, best = 9999;
-              actors.forEach(o => {
+          if (sceneId === 'tag' && present.length >= 2) {
+            const sp = a.isIt ? 0.010 : 0.0092;
+            const moving = stepActorAlongPath(a, sp);
+            if (a.isIt && itActor === a) {
+              let nearest = null, best = 999;
+              present.forEach(o => {
                 if (o.id === a.id) return;
-                const d = Math.hypot(o.x - a.x, o.y - a.y);
+                const d = Math.hypot(o.nx - a.nx, o.ny - a.ny);
                 if (d < best) { best = d; nearest = o; }
               });
               if (nearest) {
-                const ang = Math.atan2(nearest.y - a.y, nearest.x - a.x);
-                a.vx = Math.cos(ang) * 1.95; a.vy = Math.sin(ang) * 1.35;
-                if (best < 26 && tagCooldown === 0) {
+                if (best < 0.08 && tagCooldown === 0) {
                   a.isIt = false; nearest.isIt = true; tagCooldown = 75;
                   nearest.overridePose = POSE.ANGRY; nearest.overrideTimer = 40;
                   setEmote(nearest, EMOTE.EXCLAM, 75, false);
                   setEmote(a, EMOTE.NOTE, 75, false);
+                } else if (!moving || frameTick % 45 === 0) {
+                  sendActorTo(a, nearestNode(nearest.nx, nearest.ny));
                 }
               }
-            } else {
-              const dx = a.x - itActor.x, dy = a.y - itActor.y;
-              const dist = Math.max(1, Math.hypot(dx, dy));
-              a.vx += (dx / dist) * 0.14 + (Math.random() - 0.5) * 0.22;
-              a.vy += (dy / dist) * 0.10 + (Math.random() - 0.5) * 0.18;
-              const sp = Math.hypot(a.vx, a.vy);
-              if (sp > 1.85) { a.vx = (a.vx / sp) * 1.85; a.vy = (a.vy / sp) * 1.85; }
-              if (dist < 62 && a.emoteTimer <= 0) setEmote(a, EMOTE.SWEAT, 55, false);
-            }
-            a.x = Math.max(30, Math.min(W - 30, a.x + a.vx));
-            a.y = Math.max(groundTop, Math.min(groundBot, a.y + a.vy));
-            if (a.x <= 32 || a.x >= W - 32) a.vx *= -1;
-            if (a.y <= groundTop + 2 || a.y >= groundBot - 2) a.vy *= -1;
-            a.dir = Math.abs(a.vx) >= Math.abs(a.vy) ? (a.vx >= 0 ? 'right' : 'left') : (a.vy >= 0 ? 'front' : 'back');
-            a.walkPhase += 0.26;
-            if (frameTick % 12 === i * 3) spawnDust(a.x, a.y);
-            return;
-          }
-
-          if (bId === 'hide' && cardRails.length > 0) {
-            // 立体的かくれんぼ：カード裏へ後ろ姿で隠れて正面チラ見
-            const rail = cardRails[i % cardRails.length];
-            const phase = Math.floor((frameTick + i * 55) / 110) % 3;
-            if (phase === 0) { // カード裏へ後ろ姿で隠れる
-              a.layer = 'bg';
-              a.tx = (rail.left + rail.right) * 0.5 + (i - 1.5) * 28;
-              a.ty = rail.y + 42;
-            } else if (phase === 1) { // カード上端からひょっこり正面チラ見
-              a.layer = 'fg';
-              a.tx = rail.left + 32 + ((i * 75) % Math.max(40, rail.right - rail.left - 64));
-              a.ty = rail.y;
-              if (Math.hypot(a.tx - a.x, a.ty - a.y) < 6 && a.emoteTimer <= 0) setEmote(a, EMOTE.QUESTION, 65, false);
-            } else { // 見つかった！
-              a.layer = 'fg';
-              if (a.emoteTimer <= 0) { setEmote(a, EMOTE.EXCLAM, 70, true); a.overridePose = POSE.HAPPY; a.overrideTimer = 55; }
-            }
-          }
-
-          // カード真鍮枠ウォーク＆裏回り（railモード or 通常散歩で時折カード上端へ）
-          if (bId === 'rail' && cardRails.length > 0 && !a.onRail && Math.random() < 0.025) {
-            const rail = cardRails[Math.floor(Math.random() * cardRails.length)];
-            a.onRail = rail;
-            a.layer = 'fg';
-            a.tx = rail.left + 12;
-            a.ty = rail.y;
-          }
-
-          if (a.onRail) {
-            const dx = a.tx - a.x, dy = a.ty - a.y;
-            const dist = Math.hypot(dx, dy);
-            if (dist > 3) {
-              a.x += (dx / dist) * 1.45;
-              a.y += (dy / dist) * 1.45;
-              a.dir = dx >= 0 ? 'right' : 'left';
-              a.walkPhase += 0.2;
-            } else {
-              // 端に着いたら反対側へ歩くか、後ろ姿でカード裏へ回り込む
-              if (a.x <= a.onRail.left + 20) {
-                a.tx = a.onRail.right - 12;
-              } else if (a.x >= a.onRail.right - 20) {
-                if (Math.random() < 0.45) {
-                  a.dir = 'back';
-                  a.layer = 'bg';
-                  a.ty = a.onRail.y + 52;
-                  a.onRail = null;
-                } else {
-                  a.tx = a.onRail.left + 12;
-                }
-              } else if (Math.random() < 0.015) {
-                a.tx = Math.random() < 0.5 ? a.onRail.left + 12 : a.onRail.right - 12;
-              }
+            } else if (!moving) {
+              // 鬼から一番遠いノードへ逃げる
+              let farKey = ROAM_NODES[0], farD = -1;
+              ROAM_NODES.forEach(rk => {
+                const nd = HOUSE_NODES[rk];
+                const d = Math.hypot(nd.x - itActor.nx, nd.y - itActor.ny) + Math.random() * 0.25;
+                if (d > farD) { farD = d; farKey = rk; }
+              });
+              sendActorTo(a, farKey);
+              if (Math.hypot(a.nx - itActor.nx, a.ny - itActor.ny) < 0.22 && a.emoteTimer <= 0) setEmote(a, EMOTE.SWEAT, 55, false);
             }
             return;
           }
 
-          // 通常4方向ルート散歩（目標地点へ歩く）
-          const dx = a.tx - a.x, dy = a.ty - a.y;
-          const dist = Math.hypot(dx, dy);
-          if (dist > 4) {
-            const sp = a.id === 2 ? 1.15 : 1.45;
-            a.x += (dx / dist) * sp;
-            a.y += (dy / dist) * sp;
-            a.dir = Math.abs(dx) >= Math.abs(dy) ? (dx >= 0 ? 'right' : 'left') : (dy >= 0 ? 'front' : 'back');
-            a.walkPhase += 0.2;
-            if (frameTick % 18 === i * 4) spawnDust(a.x, a.y);
-          } else {
-            if (bId !== 'skit' && bId !== 'hide' && Math.random() < 0.012) {
-              a.tx = 42 + Math.random() * (W - 84);
-              a.ty = groundTop + 20 + Math.random() * Math.max(40, groundBot - groundTop - 30);
+          // 日常・かくれんぼ・香箱タイム・一般移動
+          const moving = stepActorAlongPath(a, a.id === 2 ? 0.0055 : 0.007);
+          if (!moving) {
+            if (a.id === 3 && a.overrideTimer <= 0 && Math.random() < 0.015) {
+              // うな香箱座りor睡眠
+              a.overridePose = Math.random() < 0.65 ? POSE.LOAF : POSE.SLEEP;
+              a.overrideTimer = 150;
+              setEmote(a, a.overridePose === POSE.SLEEP ? EMOTE.SLEEP : EMOTE.DOTS, 90, false);
+            } else if (a.id === 0 && a.nodeKey === 'yo_desk') {
+              a.dir = 'back'; // 洋室PCモニターへ向かう
+              if (Math.random() < 0.004 && a.emoteTimer <= 0) setEmote(a, EMOTE.BULB, 70, false);
+            } else if (a.id === 1 && a.nodeKey === 'yo_vanity') {
+              a.dir = 'left'; // 化粧棚へ向かう
+              if (Math.random() < 0.004 && a.emoteTimer <= 0) setEmote(a, EMOTE.SPARKLE, 70, false);
+            } else if (Math.random() < 0.012 && sceneId !== 'skit') {
+              const nextNode = ROAM_NODES[Math.floor(Math.random() * ROAM_NODES.length)];
+              sendActorTo(a, nextNode);
             } else if (Math.random() < 0.008) {
               a.dir = ['front', 'left', 'right', 'back'][Math.floor(Math.random() * 4)];
             }
           }
         });
 
-        // 誕生日・祝日は定期的に紙吹雪＆喜ぶ
-        if (checkSpecialDate() && frameTick % 150 === 0) {
+        // 誕生日・祝日は紙吹雪
+        if (checkSpecialDate() && frameTick % 160 === 0 && present.length) {
           spawnConfetti(14, false);
-          const lucky = actors[Math.floor(Math.random() * actors.length)];
-          setEmote(lucky, EMOTE.HEART, 90, true);
+          setEmote(present[Math.floor(Math.random() * present.length)], EMOTE.HEART, 90, true);
         }
 
         updateParticles();
@@ -3135,21 +3363,18 @@
 
       function updateParticles() {
         for (let i = ripples.length - 1; i >= 0; i--) {
-          ripples[i].r += 1.5;
-          ripples[i].alpha -= 0.04;
+          ripples[i].r += 1.4; ripples[i].alpha -= 0.045;
           if (ripples[i].alpha <= 0) ripples.splice(i, 1);
         }
         for (let i = dustPuffs.length - 1; i >= 0; i--) {
-          dustPuffs[i].x += dustPuffs[i].vx;
-          dustPuffs[i].y += dustPuffs[i].vy;
-          dustPuffs[i].life--;
+          dustPuffs[i].x += dustPuffs[i].vx; dustPuffs[i].y += dustPuffs[i].vy; dustPuffs[i].life--;
           if (dustPuffs[i].life <= 0) dustPuffs.splice(i, 1);
         }
         for (let i = confetti.length - 1; i >= 0; i--) {
-          confetti[i].x += confetti[i].vx + Math.sin(frameTick * 0.1 + i) * 0.5;
+          confetti[i].x += confetti[i].vx + Math.sin(frameTick * 0.1 + i) * 0.4;
           confetti[i].y += confetti[i].vy;
           confetti[i].life--;
-          if (confetti[i].life <= 0 || confetti[i].y > H + 20) confetti.splice(i, 1);
+          if (confetti[i].life <= 0 || confetti[i].y > H + 10) confetti.splice(i, 1);
         }
       }
 
@@ -3159,18 +3384,17 @@
           return { pose: poses[a.id % 4], flip: false, bob: 0 };
         }
         if (a.overridePose !== null) return { pose: a.overridePose, flip: a.dir === 'left', bob: 0 };
-        if (a.pose === POSE.SLEEP || a.pose === POSE.LOAF) return { pose: a.pose, flip: false, bob: 0 };
+        const moving = a.path && a.path.length > 0;
+        if (!moving && (a.pose === POSE.SLEEP || a.pose === POSE.LOAF)) return { pose: a.pose, flip: false, bob: 0 };
 
-        const moving = Math.hypot(a.tx - a.x, a.ty - a.y) > 4 || scenePhase === 'exit' || (specialEvent && specialEvent.type === 'walk_dash') || BEHAVIORS[curBehaviorIdx].id === 'tag' || (BEHAVIORS[curBehaviorIdx].id === 'zoomies' && a.id === 3);
-        if (a.dir === 'back') return { pose: POSE.BACK, flip: false, bob: moving ? Math.round(Math.abs(Math.sin(a.walkPhase)) * 2) : 0 };
+        if (a.dir === 'back') return { pose: POSE.BACK, flip: false, bob: moving ? Math.round(Math.abs(Math.sin(a.walkPhase)) * 1.6) : 0 };
         if (a.dir === 'front') {
-          const breath = Math.sin(frameTick * 0.06 + a.id) > 0.7 ? 1 : 0;
-          return { pose: POSE.FRONT, flip: false, bob: moving ? Math.round(Math.abs(Math.sin(a.walkPhase)) * 2) : breath };
+          const breath = Math.sin(frameTick * 0.06 + a.id) > 0.72 ? 1 : 0;
+          return { pose: POSE.FRONT, flip: false, bob: moving ? Math.round(Math.abs(Math.sin(a.walkPhase)) * 1.6) : breath };
         }
-        // 横立ち ⇄ 歩き 2コマ本格歩行アニメ！
         const flip = a.dir === 'left';
         const frame2 = moving ? (Math.floor(a.walkPhase * 1.4) % 2 === 0 ? POSE.WALK : POSE.SIDE) : POSE.SIDE;
-        const bob = moving && frame2 === POSE.WALK ? 2 : 0;
+        const bob = moving && frame2 === POSE.WALK ? 1 : 0;
         return { pose: frame2, flip, bob };
       }
 
@@ -3183,56 +3407,51 @@
         bgCtx.clearRect(0, 0, W, H);
         fgCtx.clearRect(0, 0, W, H);
 
-        // 1) ジオラマ描画（クロスフェード対応）
-        drawDiorama(bgCtx, curDioramaIdx, 1);
-        if (scenePhase === 'fade' && fadeAlpha > 0) {
-          drawDiorama(bgCtx, nextDioramaIdx, fadeAlpha);
-        }
+        // 1) 外景色＋2LDK間取り描画
+        drawOutsideAndHouse(bgCtx);
 
-        // タップ波紋
+        // タップ波紋＆砂埃
         ripples.forEach(rp => {
           bgCtx.save();
           bgCtx.strokeStyle = `rgba(252, 211, 77, ${rp.alpha.toFixed(2)})`;
           bgCtx.lineWidth = 2;
-          bgCtx.beginPath();
-          bgCtx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
-          bgCtx.stroke();
+          bgCtx.beginPath(); bgCtx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2); bgCtx.stroke();
           bgCtx.restore();
         });
-
-        // 足元砂埃
         dustPuffs.forEach(dp => {
           bgCtx.fillStyle = `rgba(226, 232, 240, ${(dp.life / dp.max * 0.45).toFixed(2)})`;
-          bgCtx.fillRect(Math.round(dp.x), Math.round(dp.y), 4, 4);
+          bgCtx.fillRect(Math.round(dp.x), Math.round(dp.y), 3, 3);
         });
 
-        // 2) 4キャラを奥行き（Y座標）順に描画（bgレイヤー vs fgレイヤー）
-        const d = DIORAMAS[curDioramaIdx];
+        // 2) 4キャラ描画（通常はbgレイヤー＝クリア透過UI越しにクッキリ、シアター＆お祝い時はfgレイヤー）
+        const ts = getTimeSlot();
         const isTheater = document.body.classList.contains('theater-mode');
-        const sorted = [...actors].sort((a, b) => a.y - b.y);
+        const drawList = actors.filter(a => photoFreeze || (a.visible && a.alpha > 0.02)).sort((a, b) => a.ny - b.ny);
 
-        sorted.forEach(a => {
-          const targetCtx = (isTheater || a.layer === 'fg') ? fgCtx : bgCtx;
+        drawList.forEach(a => {
+          const pos = normToScreen(a.nx, a.ny);
+          const targetCtx = (isTheater || specialEvent) ? fgCtx : bgCtx;
           const { pose, flip, bob } = resolveActorPoseAndFlip(a);
-          const shadowDirX = (a.x / W - d.lx) * 1.4;
-          drawChar(targetCtx, a.id, pose, a.x, a.y - bob, SCALE, flip, d.rim, shadowDirX, 1);
+          const shadowDirX = (a.nx - 0.5) * 1.2;
+          const alpha = photoFreeze ? 1 : a.alpha;
+          drawChar(targetCtx, a.id, pose, pos.x, pos.y - bob, SCALE, flip, ts.rim, shadowDirX, alpha);
 
           // 鬼マーク
-          if (BEHAVIORS[curBehaviorIdx].id === 'tag' && a.isIt && !photoFreeze && !specialEvent) {
-            targetCtx.fillStyle = 'rgba(220, 38, 38, 0.88)';
-            targetCtx.fillRect(Math.round(a.x - 9), Math.round(a.y - 68), 18, 14);
+          if (HOUSE_SCENES[curSceneIdx].id === 'tag' && a.isIt && !photoFreeze && !specialEvent) {
+            targetCtx.fillStyle = 'rgba(220, 38, 38, 0.9)';
+            targetCtx.fillRect(Math.round(pos.x - 8), Math.round(pos.y - 46), 16, 12);
             targetCtx.fillStyle = '#ffffff';
-            targetCtx.font = 'bold 10px sans-serif';
+            targetCtx.font = 'bold 9px sans-serif';
             targetCtx.textAlign = 'center';
-            targetCtx.fillText('鬼', Math.round(a.x), Math.round(a.y - 57));
+            targetCtx.fillText('鬼', Math.round(pos.x), Math.round(pos.y - 37));
           }
 
-          // エモート描画（10x10ドットを2倍=20x20pxでキャラ頭上に浮かせる）
+          // エモート（2倍=20x20pxでくっきり表示）
           const em = photoFreeze ? (a.id % 2 === 0 ? EMOTE.SPARKLE : EMOTE.HEART) : a.emote;
           if (em >= 0) {
-            const floatY = Math.round(Math.sin(frameTick * 0.14 + a.id) * 3);
-            const headOffset = a.id === 3 ? 38 : (a.id === 2 ? 48 : 62);
-            drawEmote(targetCtx, em, a.x, a.y - headOffset + floatY, 2, 1);
+            const floatY = Math.round(Math.sin(frameTick * 0.14 + a.id) * 2.5);
+            const headOff = a.id === 3 ? 28 : (a.id === 2 ? 34 : 42);
+            drawEmote(targetCtx, em, pos.x, pos.y - headOff + floatY, 2, alpha);
           }
         });
 
@@ -3257,15 +3476,25 @@
         H = window.innerHeight;
         bgCv.width = fgCv.width = W;
         bgCv.height = fgCv.height = H;
-        scanCardRails();
+
+        // ヘッダー(62px)〜下部ナビ(68px)の間に家全体が途切れず収まる縮尺を自動計算
+        const safeTop = 76;
+        const safeBot = H - 82;
+        const availH = Math.max(260, safeBot - safeTop);
+        const padX = 14;
+        const maxHouseW = Math.max(240, W - padX * 2);
+        const targetH = Math.min(availH - 28, Math.round(maxHouseW * 1.04));
+        const targetW = Math.min(maxHouseW, Math.round(targetH / 0.94));
+        house = {
+          x: Math.round((W - targetW) / 2),
+          y: Math.round(safeTop + (availH - targetH) / 2),
+          w: targetW,
+          h: targetH
+        };
       }
 
       function loop(ts) {
-        if (!isEnabled() || document.hidden) {
-          rafId = null;
-          return;
-        }
-        // 約30fpsに制御してスマホ発熱＆バッテリー消費を最小化
+        if (!isEnabled() || document.hidden) { rafId = null; return; }
         if (ts - lastFrameTime >= 32) {
           lastFrameTime = ts;
           updateWorld();
@@ -3310,15 +3539,18 @@
         vibrate(12);
         if (photoFreeze) {
           SFX.fanfare();
-          spawnConfetti(32, false);
-          actors.forEach((a, i) => {
-            a.onRail = null; a.layer = 'fg';
-            a.x = Math.round(W * 0.22 + i * (W * 0.19));
-            a.y = Math.round(H * 0.62);
-            a.tx = a.x; a.ty = a.y;
-          });
+          spawnConfetti(34, false);
+          // 記念撮影時は不在メンバーも含めてLDKへ全員集合！
+          const spots = [
+            { x: 0.44, y: 0.62 },
+            { x: 0.54, y: 0.62 },
+            { x: 0.64, y: 0.62 },
+            { x: 0.74, y: 0.62 }
+          ];
+          actors.forEach((a, i) => { a.nx = spots[i].x; a.ny = spots[i].y; a.path = []; });
         } else {
           SFX.tap();
+          assignSceneTargets(HOUSE_SCENES[curSceneIdx].id);
         }
         const btn = document.getElementById('btnTheaterPhoto');
         if (btn) btn.textContent = photoFreeze ? '▶ 動きを再開' : '📸 ハイチーズ';
@@ -3327,10 +3559,13 @@
 
       function init() {
         resize();
-        const picked = pickNextScene(true);
-        curDioramaIdx = picked.d;
-        curBehaviorIdx = picked.b;
-        placeActorsForBehavior(BEHAVIORS[curBehaviorIdx].id, false);
+        // 平日8〜18時は川村を初期不在にセット
+        if (isKawamuraAtWork()) {
+          actors[0].visible = false;
+          actors[0].alpha = 0;
+        }
+        curSceneIdx = pickNextHouseScene(true);
+        assignSceneTargets(HOUSE_SCENES[curSceneIdx].id);
         updateTheaterLabel();
 
         // 1日1回「初回起動お出迎え演出」
@@ -3344,10 +3579,9 @@
         } catch (e) {}
 
         window.addEventListener('resize', resize);
-        window.addEventListener('scroll', () => { railScanTick = 40; }, { passive: true });
         document.addEventListener('visibilitychange', () => { syncRunningState(); });
 
-        // 余白シングルタップ（4方向散歩＆なでなで）＆余白ダブルタップ（背景シアターモード）
+        // 余白シングルタップ（室内散歩＆なでなで）＆余白ダブルタップ（背景シアターモード）
         let lastBgTapTime = 0;
         let singleTapTimer = null;
         document.addEventListener('click', (e) => {
@@ -3355,7 +3589,6 @@
           if (e.target.closest('button, a, input, select, textarea, label, .modal-sheet, .drawer-panel, .card-header, .sched-row, .rank-card, .memo-card, .cal-cell, .week-btn, .seg-btn, .pill, .unit-chip, .quote-box, .weather-link, .tower-floor, .journey-box')) {
             return;
           }
-          // シアターモード中 or カード外余白のタップ
           const inTheater = document.body.classList.contains('theater-mode');
           const inCard = Boolean(e.target.closest('.card, .app-header, .bottom-nav'));
           if (!inTheater && inCard) return;
@@ -3399,7 +3632,6 @@
           if (!lCv && !tCv) { miniRaf = null; return; }
           miniTick++;
 
-          // ① 【記録】歳月：人生の道・後ろ姿ウォーク＆ひなちゃん主役交代
           if (lCv && sheetReady) {
             const g = lCv.getContext('2d');
             const w = lCv.width, h = lCv.height;
@@ -3407,7 +3639,6 @@
             const pct = Number(lCv.dataset.pct || 0) / 100;
             const isHina = lCv.dataset.mode === 'hina';
 
-            // 夜空＆光の道
             const bg = g.createLinearGradient(0, 0, 0, h);
             bg.addColorStop(0, '#0a1020'); bg.addColorStop(1, '#161e32');
             g.fillStyle = bg; g.fillRect(0, 0, w, h);
@@ -3421,7 +3652,6 @@
             g.fillStyle = rGrad;
             g.fillRect(18, roadY, Math.max(8, curX - 18), 6);
 
-            // 歩いたり立ち止まって後ろ姿で未来を見つめるサイクル
             const lookFuture = Math.floor(miniTick / 90) % 3 === 2;
             const walkPose = lookFuture ? POSE.BACK : (Math.floor(miniTick / 12) % 2 === 0 ? POSE.WALK : POSE.SIDE);
 
@@ -3429,7 +3659,6 @@
               drawChar(g, 0, walkPose, curX, roadY + 2, 2, false, '#fcd34d', 0, 1);
               if (lookFuture) drawEmote(g, EMOTE.SPARKLE, curX, roadY - 40, 1.5, 0.9);
             } else {
-              // ひなちゃんモード：主役が陽菜へ交代し、少し後ろから川村・知里・うなが見守り歩く
               drawChar(g, 2, walkPose, curX, roadY + 2, 2, false, '#fbcfe8', 0, 1);
               drawChar(g, 1, walkPose, Math.max(24, curX - 34), roadY + 2, 2, false, '#fde68a', 0, 0.92);
               drawChar(g, 0, walkPose, Math.max(16, curX - 64), roadY + 2, 2, false, '#bae6fd', 0, 0.88);
@@ -3438,7 +3667,6 @@
             }
           }
 
-          // ② 【記録】積立：RPGタワー リアルタイム登頂＆評価損益プラス／マイナス連動演技
           if (tCv && sheetReady) {
             const g = tCv.getContext('2d');
             const w = tCv.width, h = tCv.height;
@@ -3447,7 +3675,6 @@
             const pl = Number(tCv.dataset.pl || 0);
             const climbed = tCv.dataset.climbed === '1';
 
-            // 階段ステージ
             g.fillStyle = '#0c111f'; g.fillRect(0, 0, w, h);
             for (let s = 0; s < 6; s++) {
               const sx = 18 + s * 56;
@@ -3470,7 +3697,7 @@
         miniRaf = requestAnimationFrame(stepMini);
       }
 
-      // ドット絵図鑑（全49枚ギャラリー＋組み合わせプレビュー）
+      // ドット絵図鑑（全49枚ギャラリー）
       function openGalleryModal() {
         SFX.page();
         let pvChar = 0, pvPose = 0, pvEmote = 0, pvWalkAnim = true;
@@ -3521,7 +3748,6 @@
           };
           syncPoseOptions();
 
-          // 37キャラポーズ描画
           const cGrid = body.querySelector('#galCharsGrid');
           CHAR_DEFS.forEach(c => {
             for (let p = 0; p < c.poses; p++) {
@@ -3540,7 +3766,6 @@
             }
           });
 
-          // 12エモート描画
           const eGrid = body.querySelector('#galEmotesGrid');
           EMOTE_NAMES.forEach((nm, i) => {
             const btn = document.createElement('button');
@@ -3844,12 +4069,12 @@
       SFX.tap();
       const panel = document.getElementById('drawerPanel');
       panel.innerHTML = `
-        <div class="row-between" style="padding:4px 8px 12px;">
-          <div>
-            <div style="font-weight:800;font-size:18px;color:var(--accent-gold-hi);">Debit_kawam</div>
-            <div class="tiny num">v${APP_VERSION} / ${state.cache.lastSync ? '最終同期: ' + esc(formatDateTimeJp(state.cache.lastSync)) : 'ローカル待機中'}</div>
+        <div class="row-between" style="padding:4px 6px 10px;gap:8px;">
+          <div style="min-width:0;flex:1;overflow:hidden;">
+            <button type="button" class="drawer-home-btn" id="btnDrawerHome">🏠 【ホーム】</button>
+            <div class="tiny num fit-line" style="margin-top:4px;">v${APP_VERSION} / ${state.cache.lastSync ? '最終同期: ' + esc(formatDateTimeJp(state.cache.lastSync)) : 'ローカル待機中'}</div>
           </div>
-          <button class="icon-btn" id="btnCloseDrawer" aria-label="閉じる">✕</button>
+          <button class="icon-btn" id="btnCloseDrawer" style="flex-shrink:0;" aria-label="閉じる">✕</button>
         </div>
         <div class="divider"></div>
         <div class="drawer-sec-label">メニュー</div>
@@ -3861,6 +4086,10 @@
         `).join('')}
       `;
 
+      panel.querySelector('#btnDrawerHome').addEventListener('click', () => {
+        closeDrawer();
+        navigateTab('home');
+      });
       panel.querySelector('#btnCloseDrawer').addEventListener('click', closeDrawer);
       panel.querySelectorAll('[data-dview]').forEach(b => {
         b.addEventListener('click', () => openDrawerView(b.dataset.dview));
@@ -3868,6 +4097,7 @@
 
       document.getElementById('drawerBackdrop').classList.add('open');
       panel.classList.add('open');
+      requestAnimationFrame(() => fitSingleLines(panel));
     }
 
     function closeDrawer() {
@@ -6284,7 +6514,7 @@
             <label class="switch"><input type="checkbox" id="swAmoled" ${state.ui.amoled ? 'checked' : ''} /><span class="slider"></span></label>
           </div>
           <div class="event-row">
-            <div style="min-width:0;flex:1;overflow:hidden;"><div class="fit-line" style="font-weight:700;">背景ドット絵アニメーション</div><div class="tiny fit-line">全49枚・自動100シーン（学習中/AMOLED時は自動OFF）</div></div>
+            <div style="min-width:0;flex:1;overflow:hidden;"><div class="fit-line" style="font-weight:700;">背景ドット絵アニメーション</div><div class="tiny fit-line">2LDK家の中＆4キャラ49枚（学習中/AMOLED時は自動OFF）</div></div>
             <label class="switch"><input type="checkbox" id="swPixelBg" ${state.ui.pixelBg ? 'checked' : ''} /><span class="slider"></span></label>
           </div>
           <div class="event-row">
