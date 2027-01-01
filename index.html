@@ -575,6 +575,14 @@
     .tag-green { color: #a7f3d0; border-color: rgba(52, 211, 153, 0.55); background: rgba(52, 211, 153, 0.2); }
     .tag-amber { color: #fde68a; border-color: rgba(251, 191, 36, 0.55); background: rgba(251, 191, 36, 0.2); }
     .tag-orange { color: #ffedd5; border-color: rgba(251, 146, 60, 0.72); background: rgba(234, 88, 12, 0.35); }
+    .tag-matchday {
+      color: #ffffff;
+      border-color: #fdba74;
+      background: linear-gradient(180deg, #f97316, #ea580c);
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      box-shadow: 0 2px 10px rgba(234, 88, 12, 0.52);
+    }
     .tag-pink { color: #fbcfe8; border-color: rgba(244, 114, 182, 0.55); background: rgba(244, 114, 182, 0.2); }
 
     .row-between { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
@@ -755,6 +763,27 @@
       color: #bae6fd; font-size: 12px; font-weight: 700; white-space: nowrap;
     }
     .sched-time-chip.allday { background: rgba(96, 165, 250, 0.22); border-color: rgba(96, 165, 250, 0.5); color: #dbeafe; }
+    .sched-time-chip.sched-left-fixed {
+      width: 90px;
+      flex: 0 0 90px;
+      justify-content: center;
+      padding: 3px 4px;
+      font-size: 11.5px;
+      text-align: center;
+    }
+    .albi-month-banner {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 5px 12px;
+      margin-bottom: 8px;
+      border-radius: 8px;
+      background: rgba(251, 146, 60, 0.20);
+      border: 1px solid rgba(251, 146, 60, 0.52);
+      color: #ffedd5;
+      font-size: 13px;
+      font-weight: 800;
+    }
 
     .event-row {
       display: flex; align-items: center; justify-content: space-between; gap: 10px;
@@ -1148,7 +1177,7 @@
       background: rgba(8, 10, 16, 0.88);
     }
 
-    /* v2.3.0 背景＆前景ドット絵キャンバス（PCでも中央480px枠内のみ） */
+    /* v2.8.0 背面ジオラマ投影 ＋ 下部68px固定ワイド専用ウィンドウ ＋ 前景紙吹雪（PCでも中央480px枠内のみ） */
     #bgPixelStage, #fgPixelStage {
       position: fixed;
       top: 0;
@@ -1162,9 +1191,28 @@
       image-rendering: pixelated;
     }
     #bgPixelStage { z-index: 1; }
-    #fgPixelStage { z-index: 25; }
+    #fgPixelStage { z-index: 42; }
+    #pixelDockStage {
+      position: fixed;
+      bottom: calc(var(--nav-h) + env(safe-area-inset-bottom, 0px));
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 480px;
+      height: 68px;
+      pointer-events: none;
+      display: none;
+      z-index: 38;
+      image-rendering: pixelated;
+      background: #0a101e;
+      border-top: 1px solid var(--brass);
+      border-left: 1px solid var(--border);
+      border-right: 1px solid var(--border);
+      box-shadow: 0 -6px 18px rgba(0, 0, 0, 0.55);
+    }
     body.pixel-bg-on:not(.amoled):not(.study-focus) #bgPixelStage,
-    body.pixel-bg-on:not(.amoled):not(.study-focus) #fgPixelStage { display: block; }
+    body.pixel-bg-on:not(.amoled):not(.study-focus) #fgPixelStage,
+    body.pixel-bg-on:not(.amoled):not(.study-focus) #pixelDockStage { display: block; }
 
     /* 背景投影型 v2.5.1：v2.2準拠のくっきり読みやすいダークUI ＋ ぼかし撤去 ＋ 前景くっきり4キャラ投影 */
     body.pixel-bg-on:not(.amoled):not(.study-focus) .app-shell {
@@ -1223,9 +1271,12 @@
     }
     .drawer-home-btn:active { background: rgba(251, 191, 36, 0.24); }
 
-    /* タスクバー上4キャラ用クリアランス（最下部スクロール時に重ならない余裕） */
+    /* 下部68px固定ドット絵専用ウィンドウ用クリアランス */
     body.pixel-bg-on:not(.amoled):not(.study-focus) .app-main {
-      padding-bottom: calc(var(--nav-h) + 52px + env(safe-area-inset-bottom, 0px));
+      padding-bottom: calc(var(--nav-h) + 68px + 24px + env(safe-area-inset-bottom, 0px));
+    }
+    body.pixel-bg-on:not(.amoled):not(.study-focus) .snackbar {
+      bottom: calc(var(--nav-h) + 68px + 12px + env(safe-area-inset-bottom, 0px));
     }
 
     /* Pull-to-Refresh（引っ張って同期）インジケーター */
@@ -1289,6 +1340,7 @@
 
   <div class="app-shell">
     <canvas id="bgPixelStage" aria-hidden="true"></canvas>
+    <canvas id="pixelDockStage" aria-hidden="true"></canvas>
     <canvas id="fgPixelStage" aria-hidden="true"></canvas>
     <div class="ptr-indicator" id="ptrIndicator">↓ 引っ張って同期</div>
     <header class="app-header">
@@ -1362,7 +1414,7 @@
     // =========================================================================
     // 1. 定数・ストレージキー・グローバル状態
     // =========================================================================
-    const APP_VERSION = '2.7.0';
+    const APP_VERSION = '2.8.0';
     const WALK_COLOR_DEFAULT = '#38bdf8';
     const WALK_COLOR_OTHER = '#fbbf24';
     const FIXED_WALK_WEIGHT_KG = 60; // 60-70kgの下限値固定（消費カロリー過大評価防止）
@@ -1377,13 +1429,13 @@
       WEATHER: 'kl_weather_v1'
     };
 
-    const EVAL_CATEGORIES = ['ゲーム', '漫画・アニメ', 'ドラマ', '小説', 'キャラクター'];
+    const EVAL_CATEGORIES = ['ゲーム', '漫画・アニメ', 'ドラマ', '小説', '人物'];
     const CAT_COLORS = {
       'ゲーム': '#60a5fa',
       '漫画・アニメ': '#a78bfa',
       'ドラマ': '#f472b6',
       '小説': '#34d399',
-      'キャラクター': '#fbbf24'
+      '人物': '#fbbf24'
     };
     const HINA_TAGS = ['出来た', '言葉', '出来事'];
     const HINA_COLORS = {
@@ -1483,7 +1535,6 @@
       quoteExpanded: false,
       quoteJustChanged: false,
       weekSelectedDate: todayStr(), // YYYY-MM-DD | 'after'
-      albiTab: 'near', // 'near' | 'later'
       walkMonth: todayStr().slice(0, 7),
       walkSelectedDate: todayStr(),
 
@@ -1671,6 +1722,22 @@
       const dPart = formatDateJp(s.slice(0, 10));
       const tPart = s.length >= 16 ? s.slice(11, 16) : '';
       return tPart ? `${dPart} ${tPart}` : dPart;
+    }
+
+    function normalizeEvalCat(cat) {
+      return cat === 'キャラクター' ? '人物' : (cat || 'ゲーム');
+    }
+    function splitEvalQuotes(qStr) {
+      if (!qStr) return [];
+      return String(qStr).split(/\r?\n---\r?\n/).map(s => s.trim()).filter(Boolean).slice(0, 3);
+    }
+    function joinEvalQuotes(list) {
+      return (list || []).map(s => String(s || '').trim()).filter(Boolean).slice(0, 3).join('\n---\n');
+    }
+    function formatMonthYmZero(ym) {
+      if (!ym || ym.length < 7) return ym || '';
+      const [y, m] = ym.split('-');
+      return `${y}年${String(Number(m)).padStart(2, '0')}月`;
     }
 
     function formatMonthJp(ym) {
@@ -2268,8 +2335,9 @@
       let lastFrameTime = 0;
       let frameTick = 0;
       let W = 480, H = 800;
-      let barY = 730;          // 下部タスクバー上端（実測）
-      const SCALE = 1;         // 回答① A：原寸1倍（16x20px・ドットにじみゼロ＆広い稼働領域）
+      const DOCK_H = 68;       // 回答①-1 B：下部固定専用ウィンドウ高さ 68px
+      const DOCK_FLOOR_Y = 63; // 68pxウィンドウ内のキャラ着地Y座標
+      const SCALE = 2;         // 回答①-1 B：2倍整数拡大（32x40px・ドットにじみゼロ）
 
       let curDioramaIdx = 0;
       let nextDioramaIdx = 0;
@@ -2608,6 +2676,238 @@
         ctx.restore();
       }
 
+      // 下部68px横長ワイド専用ミニ背景（背面30種ジオラマと完全同期・違和感ゼロの横広げ構図）
+      function drawDockDiorama(ctx, dIdx, alpha) {
+        if (alpha <= 0.01) return;
+        const d = DIORAMAS[dIdx] || DIORAMAS[0];
+        const horizon = 46;
+        const cx = Math.round(W * 0.5);
+
+        ctx.save();
+        ctx.globalAlpha = alpha;
+
+        // 空グラデーション
+        const skyGrad = ctx.createLinearGradient(0, 0, 0, horizon);
+        skyGrad.addColorStop(0, d.skyTop);
+        skyGrad.addColorStop(1, d.skyBot);
+        ctx.fillStyle = skyGrad;
+        ctx.fillRect(0, 0, W, horizon);
+
+        // 床・地面タイル（控えめドット市松）
+        ctx.fillStyle = d.floorA;
+        ctx.fillRect(0, horizon, W, DOCK_H - horizon);
+        ctx.fillStyle = d.floorB;
+        const tw = 16, th = 11;
+        for (let gy = horizon; gy < DOCK_H; gy += th) {
+          for (let gx = 0; gx < W; gx += tw) {
+            if (((Math.floor(gx / tw) + Math.floor((gy - horizon) / th)) % 2) === 0) {
+              ctx.fillRect(gx, gy, tw, th);
+            }
+          }
+        }
+        ctx.fillStyle = 'rgba(212, 175, 95, 0.28)';
+        ctx.fillRect(0, horizon, W, 1);
+
+        // 星空（横ワイド配置）
+        if (d.pType === 'stars' || d.pType === 'snow' || d.pType === 'hanabi' || d.pType === 'firefly' || d.pType === 'ember' || d.prop === 'full_moon' || d.prop === 'crescent' || d.prop === 'torii_night' || d.prop === 'aurora') {
+          for (let i = 0; i < 24; i++) {
+            const sx = (i * 53 + 11) % Math.max(20, W - 16) + 8;
+            const sy = (i * 17 + 5) % (horizon - 10) + 4;
+            const twk = 0.35 + 0.55 * Math.sin(frameTick * 0.035 + i);
+            ctx.fillStyle = `rgba(254, 243, 199, ${twk.toFixed(2)})`;
+            ctx.fillRect(sx, sy, 2, 2);
+          }
+        }
+
+        // 30種ジオラマごとのワイド・ミニ背景オブジェクト（横幅いっぱいに美しくレイアウト）
+        const p = d.prop;
+        if (p === 'torii_night') {
+          // 神社・初詣：参道灯籠＋中央の朱色ミニ鳥居＋遠景社殿シルエット
+          ctx.fillStyle = 'rgba(30, 22, 38, 0.85)';
+          ctx.fillRect(cx - 64, horizon - 14, 128, 14);
+          ctx.fillRect(cx - 48, horizon - 20, 96, 6);
+          // 参道の石灯籠（左右）
+          [62, W - 62].forEach(lx => {
+            ctx.fillStyle = '#64748b'; ctx.fillRect(lx - 3, horizon - 16, 6, 16);
+            ctx.fillStyle = '#475569'; ctx.fillRect(lx - 5, horizon - 20, 10, 4);
+            ctx.fillStyle = '#fde68a'; ctx.fillRect(lx - 2, horizon - 15, 4, 4);
+          });
+          // 朱色鳥居
+          ctx.fillStyle = '#dc2626';
+          ctx.fillRect(cx - 28, horizon - 32, 56, 4);
+          ctx.fillRect(cx - 22, horizon - 24, 44, 3);
+          ctx.fillRect(cx - 17, horizon - 29, 4, 30);
+          ctx.fillRect(cx + 13, horizon - 29, 4, 30);
+        } else if (p === 'window_room' || p === 'window_wa' || p === 'window_snow') {
+          // 部屋・和室のワイド窓×2
+          [54, W - 126].forEach((wx, idx) => {
+            ctx.fillStyle = '#091228'; ctx.fillRect(wx, 8, 72, 32);
+            ctx.strokeStyle = p === 'window_wa' ? '#5c4b37' : '#4a3d35'; ctx.lineWidth = 2; ctx.strokeRect(wx, 8, 72, 32);
+            ctx.beginPath(); ctx.moveTo(wx + 36, 8); ctx.lineTo(wx + 36, 40); ctx.moveTo(wx, 24); ctx.lineTo(wx + 72, 24); ctx.stroke();
+            if (idx === 0) { ctx.fillStyle = 'rgba(253,230,138,0.8)'; ctx.beginPath(); ctx.arc(wx + 54, 17, 4, 0, Math.PI * 2); ctx.fill(); }
+          });
+        } else if (p === 'trees_pink' || p === 'trees_green' || p === 'trees_red' || p === 'trees_gold' || p === 'illum_trees') {
+          const col = p === 'trees_pink' ? '#f9a8d4' : (p === 'trees_green' ? '#4ade80' : (p === 'trees_red' ? '#ea580c' : (p === 'trees_gold' ? '#facc15' : '#38bdf8')));
+          const cnt = 6;
+          for (let i = 0; i < cnt; i++) {
+            const tx = Math.round(38 + i * ((W - 76) / (cnt - 1)));
+            ctx.fillStyle = '#3b2920'; ctx.fillRect(tx - 2, horizon - 16, 4, 17);
+            ctx.fillStyle = col; ctx.globalAlpha = alpha * 0.58;
+            ctx.fillRect(tx - 15, horizon - 32 - (i % 2) * 4, 30, 18);
+            ctx.fillRect(tx - 10, horizon - 38 - (i % 2) * 4, 20, 7);
+            if (p === 'illum_trees') {
+              ctx.globalAlpha = alpha * 0.92;
+              ctx.fillStyle = (Math.floor(frameTick / 22 + i) % 2 === 0) ? '#fef08a' : '#7dd3fc';
+              ctx.fillRect(tx - 6, horizon - 26, 2, 2); ctx.fillRect(tx + 4, horizon - 22, 2, 2);
+            }
+            ctx.globalAlpha = alpha;
+          }
+        } else if (p === 'lanterns_pink' || p === 'lanterns_red') {
+          const lc = p === 'lanterns_pink' ? '#f9a8d4' : '#fb923c';
+          ctx.strokeStyle = 'rgba(255,255,255,0.22)'; ctx.lineWidth = 1;
+          ctx.beginPath(); ctx.moveTo(0, 10); ctx.quadraticCurveTo(cx, 22, W, 10); ctx.stroke();
+          for (let i = 0; i < 9; i++) {
+            const lx = 26 + i * ((W - 52) / 8);
+            const ly = 11 + Math.sin((i / 8) * Math.PI) * 7;
+            ctx.fillStyle = lc; ctx.fillRect(Math.round(lx - 4), Math.round(ly), 8, 10);
+            ctx.fillStyle = '#fef9c3'; ctx.fillRect(Math.round(lx - 2), Math.round(ly + 2), 4, 5);
+          }
+        } else if (p === 'field_yellow' || p === 'field_pink' || p === 'sunflowers') {
+          const fc = p === 'field_pink' ? '#f472b6' : '#facc15';
+          for (let i = 0; i < 28; i++) {
+            const fx = 14 + Math.round(i * ((W - 28) / 27));
+            const fy = horizon - 4 + (i % 3) * 3;
+            ctx.fillStyle = '#15803d'; ctx.fillRect(fx, fy, 2, 7);
+            ctx.fillStyle = fc; ctx.fillRect(fx - 2, fy - 3, 6, 4);
+            if (p === 'sunflowers') { ctx.fillStyle = '#78350f'; ctx.fillRect(fx, fy - 2, 2, 2); }
+          }
+        } else if (p === 'beach_sun') {
+          ctx.fillStyle = 'rgba(251, 146, 60, 0.78)'; ctx.beginPath(); ctx.arc(cx, horizon - 4, 16, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = '#162842'; ctx.fillRect(0, horizon - 6, W, 12);
+          ctx.fillStyle = 'rgba(253, 186, 116, 0.42)';
+          const ws = Math.sin(frameTick * 0.04) * 6;
+          ctx.fillRect(cx - 34 + ws, horizon - 2, 68, 2);
+        } else if (p === 'campfire') {
+          ctx.fillStyle = '#121626';
+          ctx.beginPath(); ctx.moveTo(0, horizon); ctx.lineTo(90, 18); ctx.lineTo(190, 36); ctx.lineTo(310, 14); ctx.lineTo(W, 34); ctx.lineTo(W, horizon); ctx.fill();
+          ctx.fillStyle = '#2c4c56'; ctx.beginPath(); ctx.moveTo(40, horizon); ctx.lineTo(66, 20); ctx.lineTo(92, horizon); ctx.fill();
+          const fl = Math.floor(frameTick / 14) % 2;
+          ctx.fillStyle = '#5c3620'; ctx.fillRect(W - 86, horizon - 3, 16, 4);
+          ctx.fillStyle = '#f97316'; ctx.fillRect(W - 83, horizon - 11 - fl, 10, 8 + fl);
+          ctx.fillStyle = '#fbbf24'; ctx.fillRect(W - 81, horizon - 13 - fl, 6, 8 + fl);
+        } else if (p === 'full_moon' || p === 'crescent' || p === 'pumpkin_moon') {
+          const mc = p === 'pumpkin_moon' ? 'rgba(251, 146, 60, 0.85)' : 'rgba(254, 240, 165, 0.88)';
+          ctx.fillStyle = mc; ctx.beginPath(); ctx.arc(W - 64, 18, 11, 0, Math.PI * 2); ctx.fill();
+          if (p === 'crescent') { ctx.fillStyle = d.skyTop; ctx.beginPath(); ctx.arc(W - 59, 15, 9.5, 0, Math.PI * 2); ctx.fill(); }
+        } else if (p === 'aurora') {
+          const ag = ctx.createLinearGradient(0, 6, W, 38);
+          ag.addColorStop(0, 'rgba(52, 211, 153, 0)'); ag.addColorStop(0.35, 'rgba(52, 211, 153, 0.36)');
+          ag.addColorStop(0.68, 'rgba(167, 139, 250, 0.30)'); ag.addColorStop(1, 'rgba(56, 189, 248, 0)');
+          ctx.fillStyle = ag; ctx.fillRect(0, 8 + Math.round(Math.sin(frameTick * 0.02) * 3), W, 24);
+        } else if (p === 'kamakura') {
+          [84, W - 84].forEach(kx => {
+            ctx.fillStyle = '#cbd5e1'; ctx.beginPath(); ctx.arc(kx, horizon, 20, Math.PI, 0); ctx.fill();
+            ctx.fillStyle = '#fb923c'; ctx.fillRect(kx - 6, horizon - 10, 12, 10);
+            ctx.fillStyle = '#fef08a'; ctx.fillRect(kx - 3, horizon - 7, 6, 7);
+          });
+        } else if (p === 'stadium') {
+          ctx.strokeStyle = 'rgba(251, 146, 60, 0.72)'; ctx.lineWidth = 2.5;
+          ctx.beginPath(); ctx.arc(cx, horizon + 8, 86, Math.PI * 1.12, Math.PI * 1.88); ctx.stroke();
+          ctx.fillStyle = 'rgba(251, 146, 60, 0.25)'; ctx.fillRect(cx - 72, horizon - 12, 144, 12);
+          ctx.fillStyle = '#fef3c7'; ctx.fillRect(cx - 82, horizon - 28, 10, 5); ctx.fillRect(cx + 72, horizon - 28, 10, 5);
+        } else if (p === 'park_lamp' || p === 'cafe_lamp') {
+          [60, cx, W - 60].forEach(lx => {
+            ctx.fillStyle = '#334155'; ctx.fillRect(lx - 1, horizon - 28, 2, 28);
+            ctx.fillStyle = '#fde68a'; ctx.fillRect(lx - 4, horizon - 32, 8, 5);
+          });
+        } else if (p === 'stream' || p === 'river_night') {
+          ctx.fillStyle = '#0f2942'; ctx.fillRect(0, horizon - 5, W, 12);
+          ctx.fillStyle = 'rgba(186, 230, 253, 0.28)';
+          ctx.fillRect(46 + Math.sin(frameTick * 0.03) * 8, horizon - 1, 56, 2);
+          ctx.fillRect(W - 110 - Math.sin(frameTick * 0.025) * 8, horizon + 2, 48, 2);
+        } else if (p === 'big_cloud') {
+          ctx.fillStyle = 'rgba(203, 213, 225, 0.22)';
+          ctx.beginPath(); ctx.arc(cx - 22, 24, 15, 0, Math.PI * 2); ctx.arc(cx, 17, 20, 0, Math.PI * 2); ctx.arc(cx + 24, 24, 14, 0, Math.PI * 2); ctx.fill();
+        } else {
+          ctx.fillStyle = 'rgba(148, 163, 184, 0.18)';
+          ctx.beginPath(); ctx.moveTo(0, horizon); ctx.quadraticCurveTo(W * 0.28, 18, W * 0.62, 36); ctx.quadraticCurveTo(W * 0.84, 20, W, 38); ctx.lineTo(W, horizon); ctx.fill();
+        }
+
+        // ミニ季節パーティクル（控えめ＆落ち着いた速度）
+        const pt = d.pType;
+        if (pt === 'sakura' || pt === 'momiji' || pt === 'ginkgo' || pt === 'leaves_g') {
+          ctx.fillStyle = pt === 'sakura' ? 'rgba(251, 207, 232, 0.78)' : (pt === 'momiji' ? 'rgba(251, 146, 60, 0.8)' : (pt === 'ginkgo' ? 'rgba(253, 224, 71, 0.78)' : 'rgba(134, 239, 172, 0.72)'));
+          for (let i = 0; i < 10; i++) {
+            const px = ((i * 57 + frameTick * 0.45) % (W + 20)) - 10;
+            const py = (i * 19 + frameTick * 0.42) % DOCK_H;
+            ctx.fillRect(Math.round(px), Math.round(py), 3, 2);
+          }
+        } else if (pt === 'snow') {
+          ctx.fillStyle = 'rgba(224, 242, 254, 0.82)';
+          for (let i = 0; i < 14; i++) {
+            const px = ((i * 41 + Math.sin(frameTick * 0.02 + i) * 10) % W + W) % W;
+            const py = (i * 23 + frameTick * 0.38) % DOCK_H;
+            ctx.fillRect(Math.round(px), Math.round(py), 2, 2);
+          }
+        } else if (pt === 'rain') {
+          ctx.strokeStyle = 'rgba(125, 211, 252, 0.38)'; ctx.lineWidth = 1;
+          for (let i = 0; i < 14; i++) {
+            const px = (i * 39 + frameTick * 1.1) % W;
+            const py = (i * 17 + frameTick * 3.2) % DOCK_H;
+            ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(px - 2, py + 7); ctx.stroke();
+          }
+        } else if (pt === 'hanabi') {
+          const cyc = frameTick % 110;
+          if (cyc < 50) {
+            const fx = (Math.floor(frameTick / 110) % 2 === 0) ? W * 0.24 : W * 0.76;
+            const fy = 22, rad = cyc * 0.42;
+            ctx.fillStyle = (Math.floor(frameTick / 110) % 2 === 0) ? `rgba(252, 211, 77, ${(1 - cyc / 50).toFixed(2)})` : `rgba(244, 114, 182, ${(1 - cyc / 50).toFixed(2)})`;
+            for (let k = 0; k < 10; k++) {
+              const ang = (k / 10) * Math.PI * 2;
+              ctx.fillRect(Math.round(fx + Math.cos(ang) * rad), Math.round(fy + Math.sin(ang) * rad), 2, 2);
+            }
+          }
+        } else if (pt === 'firefly' || pt === 'ember' || pt === 'pollen') {
+          const fc = pt === 'firefly' ? 'rgba(190, 242, 100,' : (pt === 'ember' ? 'rgba(251, 146, 60,' : 'rgba(254, 240, 138,');
+          for (let i = 0; i < 10; i++) {
+            const fx = (i * 53 + Math.sin(frameTick * 0.025 + i) * 14 + W) % W;
+            const fy = (i * 19 - frameTick * 0.22 + DOCK_H * 10) % DOCK_H;
+            const al = 0.35 + 0.5 * Math.sin(frameTick * 0.07 + i);
+            ctx.fillStyle = `${fc}${al.toFixed(2)})`;
+            ctx.fillRect(Math.round(fx), Math.round(fy), 2, 2);
+          }
+        }
+
+        // 摂津市リアルタイム現実天気ミニオーバーレイ（専用ウィンドウ内も完全同期）
+        const w = state.weather;
+        if (w && w.kind) {
+          if (w.kind === 'rain' || w.kind === 'storm') {
+            ctx.strokeStyle = `rgba(147, 197, 253, ${(alpha * 0.44).toFixed(2)})`;
+            ctx.lineWidth = 1;
+            for (let i = 0; i < 18; i++) {
+              const rx = (i * 29 + frameTick * 1.2) % W;
+              const ry = (i * 19 + frameTick * 3.8) % DOCK_H;
+              ctx.beginPath(); ctx.moveTo(rx, ry); ctx.lineTo(rx - 2, ry + 8); ctx.stroke();
+            }
+          } else if (w.kind === 'snow') {
+            ctx.fillStyle = `rgba(240, 249, 255, ${(alpha * 0.88).toFixed(2)})`;
+            for (let i = 0; i < 16; i++) {
+              const sx = ((i * 37 + Math.sin(frameTick * 0.02 + i) * 12) % W + W) % W;
+              const sy = (i * 17 + frameTick * 0.45) % DOCK_H;
+              ctx.fillRect(Math.round(sx), Math.round(sy), 2, 2);
+            }
+          } else if (w.kind === 'cloudy' || w.kind === 'fog') {
+            ctx.fillStyle = `rgba(203, 213, 225, ${(alpha * 0.14).toFixed(2)})`;
+            for (let i = 0; i < 3; i++) {
+              const cx2 = ((i * 165 + frameTick * 0.15) % (W + 80)) - 40;
+              ctx.fillRect(Math.round(cx2), 6 + (i % 2) * 5, 42, 8);
+            }
+          }
+        }
+
+        ctx.restore();
+      }
+
       // 現実の摂津市天気オーバーレイ（季節ジオラマにリアルタイム空模様を合成）
       function drawRealWeatherOverlay(ctx, alpha) {
         const w = state.weather;
@@ -2729,11 +3029,13 @@
       // 暦イベント・ドット絵小物描画（下部タスクバー端・1pxくっきりドット絵）
       function drawCalendarDecoItem(ctx, evId, cx, y) {
         if (!evId) return;
-        const x = Math.round(cx);
-        const by = Math.round(y);
-        const fl = Math.floor(frameTick / 12) % 2;
+        const fl = Math.floor(frameTick / 20) % 2;
 
         ctx.save();
+        ctx.translate(Math.round(cx), Math.round(y));
+        ctx.scale(1.6, 1.6);
+        const x = 0;
+        const by = 0;
         if (evId === 'bday_kawamura' || evId === 'bday_chisato' || evId === 'bday_hina') {
           // 2段バースデーケーキ＆揺らめくろうそく
           const cream = evId === 'bday_hina' ? '#fbcfe8' : (evId === 'bday_chisato' ? '#fef3c7' : '#e0f2fe');
@@ -2863,20 +3165,20 @@
         ctx.restore();
       }
 
-      // 下部タスクバー上で4人一緒に行動する200種モーションエンジン（絶対に画面外へ出ない）
+      // 下部68px専用ウィンドウ内で4人一緒に行動する GBA風・落ち着いた200種モーションエンジン
       function updateWorld() {
         frameTick++;
 
-        // 背景ジオラマ：約42秒ごとに季節＋通年内で滑らかにクロスフェード切替
+        // 背景ジオラマ：約45秒ごとに季節＋通年内で滑らかにクロスフェード切替（背面＆下部ウィンドウ完全同期）
         dioramaTimer++;
-        if (!fading && dioramaTimer > 1280) {
+        if (!fading && dioramaTimer > 1350) {
           nextDioramaIdx = pickNextDioramaIdx(false);
           fading = true;
           fadeAlpha = 0;
           dioramaTimer = 0;
         }
         if (fading) {
-          fadeAlpha += 0.015;
+          fadeAlpha += 0.012;
           if (fadeAlpha >= 1) {
             curDioramaIdx = nextDioramaIdx;
             fadeAlpha = 0;
@@ -2884,74 +3186,74 @@
           }
         }
 
-        // 紙吹雪更新
+        // 紙吹雪更新（100点・成長お祝い時のみ）
         for (let i = confetti.length - 1; i >= 0; i--) {
-          confetti[i].x += confetti[i].vx + Math.sin(frameTick * 0.1 + i) * 0.4;
+          confetti[i].x += confetti[i].vx + Math.sin(frameTick * 0.08 + i) * 0.35;
           confetti[i].y += confetti[i].vy;
           confetti[i].life--;
           if (confetti[i].life <= 0 || confetti[i].y > H + 20) confetti.splice(i, 1);
         }
 
         const calEv = getActiveCalendarEvents();
-        const minX = calEv.leftEv ? 38 : 16;
-        const maxX = Math.max(80, W - (calEv.rightEv ? 40 : 16));
-        const spanHalf = 42; // 4人全体の幅は約84px（原寸16px×4＋間隔）
+        const minX = calEv.leftEv ? 58 : 24;
+        const maxX = Math.max(minX + 120, W - (calEv.rightEv ? 58 : 24));
+        const availW = maxX - minX;
+        const gap = Math.max(24, Math.min(34, Math.floor((availW - 44) / 4)));
+        const spanHalf = Math.round(gap * 1.5 + 16);
 
-        // 1) アプリ操作リアルタイム連動（タスクバー上で4人が即反応・画面外ゼロ）
+        // 1) アプリ操作リアルタイム連動（GBA風の穏やかで上品なお祝いリアクション）
         if (specialEvent) {
           specialEvent.timer--;
           if (specialEvent.type === 'walk_dash') {
-            groupX += groupDir * 3.8;
+            groupX += groupDir * 1.25;
             if (groupX > maxX - spanHalf) { groupX = maxX - spanHalf; groupDir = -1; }
             if (groupX < minX + spanHalf) { groupX = minX + spanHalf; groupDir = 1; }
             actors.forEach((a, i) => {
-              const slot = (i - 1.5) * 20;
-              a.x = Math.max(minX, Math.min(maxX, groupX + slot));
-              a.y = barY;
+              const slot = (i - 1.5) * gap;
+              a.x += (Math.max(minX, Math.min(maxX, groupX + slot)) - a.x) * 0.14;
+              a.y = DOCK_FLOOR_Y;
               a.dir = groupDir >= 0 ? 'right' : 'left';
-              a.walkPhase += 0.36;
-              a.pose = specialEvent.timer < 28 ? POSE.HAPPY : (Math.floor(a.walkPhase) % 2 === 0 ? POSE.WALK : POSE.SIDE);
-              a.jumpY = specialEvent.timer < 28 ? Math.round(Math.abs(Math.sin(frameTick * 0.35 + i)) * 5) : 0;
+              a.walkPhase += 0.14;
+              a.pose = specialEvent.timer < 36 ? POSE.HAPPY : (Math.floor(a.walkPhase) % 2 === 0 ? POSE.WALK : POSE.SIDE);
+              a.jumpY = specialEvent.timer < 36 ? Math.round(Math.abs(Math.sin(frameTick * 0.14 + i * 0.6)) * 3) : 0;
             });
           } else if (specialEvent.type === 'hina_celebrate') {
-            const cx = Math.max(minX + 40, Math.min(maxX - 40, groupX));
-            const order = [0, 2, 1, 3];
-            order.forEach((cid, slotIdx) => {
+            const cx = Math.max(minX + spanHalf, Math.min(maxX - spanHalf, groupX));
+            [0, 2, 1, 3].forEach((cid, slotIdx) => {
               const a = actors[cid];
-              a.x += (cx + (slotIdx - 1.5) * 18 - a.x) * 0.16;
-              a.y = barY;
+              a.x += (cx + (slotIdx - 1.5) * gap - a.x) * 0.10;
+              a.y = DOCK_FLOOR_Y;
               a.dir = 'front';
-              a.pose = slotIdx === 1 ? POSE.HAPPY : (frameTick % 40 < 20 ? POSE.HAPPY : POSE.FUN);
-              a.jumpY = Math.round(Math.abs(Math.sin(frameTick * 0.25 + slotIdx)) * 4);
+              a.pose = slotIdx === 1 ? POSE.HAPPY : (Math.floor(frameTick / 32) % 2 === 0 ? POSE.HAPPY : POSE.FUN);
+              a.jumpY = Math.round(Math.abs(Math.sin(frameTick * 0.11 + slotIdx * 0.7)) * 3);
             });
           } else if (specialEvent.type === 'eval_100') {
             const cx = W * 0.5;
             actors.forEach((a, i) => {
-              a.x += (cx + (i - 1.5) * 24 - a.x) * 0.14;
-              a.y = barY;
+              a.x += (cx + (i - 1.5) * gap - a.x) * 0.09;
+              a.y = DOCK_FLOOR_Y;
               a.dir = 'front';
-              a.pose = (Math.floor(frameTick / 12 + i) % 2 === 0) ? POSE.HAPPY : POSE.FUN;
-              a.jumpY = Math.round(Math.abs(Math.sin(frameTick * 0.3 + i * 0.7)) * 7);
+              a.pose = (Math.floor(frameTick / 26 + i) % 2 === 0) ? POSE.HAPPY : POSE.FUN;
+              a.jumpY = Math.round(Math.abs(Math.sin(frameTick * 0.13 + i * 0.7)) * 4);
             });
           } else if (specialEvent.type === 'eval_low') {
-            actors.forEach((a, i) => {
-              a.y = barY; a.dir = 'front'; a.pose = POSE.SAD; a.jumpY = 0;
+            actors.forEach((a) => {
+              a.y = DOCK_FLOOR_Y; a.dir = 'front'; a.pose = POSE.SAD; a.jumpY = 0;
             });
           } else {
-            // eval_high / cheer_mini / welcome
             actors.forEach((a, i) => {
-              a.y = barY; a.dir = 'front';
+              a.y = DOCK_FLOOR_Y; a.dir = 'front';
               a.pose = (i % 2 === 0) ? POSE.HAPPY : POSE.FUN;
-              a.jumpY = Math.round(Math.abs(Math.sin(frameTick * 0.26 + i * 0.6)) * 4);
+              a.jumpY = Math.round(Math.abs(Math.sin(frameTick * 0.11 + i * 0.6)) * 2);
             });
           }
           if (specialEvent.timer <= 0) specialEvent = null;
           return;
         }
 
-        // 2) 200種行動の自動巡回（約24秒ごとに次行動へシームレス切替）
+        // 2) GBA風・落ち着いた200種行動の自動巡回（約30秒ごとにゆったり次行動へ移行）
         actionTimer++;
-        if (actionTimer > 720) {
+        if (actionTimer > 900) {
           actionTimer = 0;
           curActionId = pickNextActionId(false);
         }
@@ -2961,129 +3263,148 @@
         const core = CORE_ACTIONS[coreIdx];
         const v = ACTION_VARIANTS[varIdx];
         const order = v.order;
-        const spd = v.spd;
+        const spd = 0.85 + (v.spd - 0.78) * 0.45; // 速度振れ幅を穏やかに正規化
 
-        // グループの横移動（タスクバー端で確実に折り返す＝画面外ゼロ）
+        // GBAの町歩きのような「歩く→ひと息立ち止まる」自然な間（ま）
+        const gbaCycle = actionTimer % 240;
+        const isResting = gbaCycle >= 170;
+
         const moveGroup = (speed, margin = spanHalf) => {
           groupX += groupDir * speed * spd;
           if (groupX > maxX - margin) { groupX = maxX - margin; groupDir = -1; }
           if (groupX < minX + margin) { groupX = minX + margin; groupDir = 1; }
         };
 
-        // 4人をタスクバー上でグループ連動更新
         if (core === 'march' || core === 'hina_leader' || core === 'sprint_relay') {
           const leadOrder = core === 'hina_leader' ? [2, 1, 0, 3] : order;
-          const baseSp = core === 'sprint_relay' ? 2.1 : 0.95;
-          moveGroup(baseSp, 44);
+          const baseSp = core === 'sprint_relay' ? 0.78 : 0.46;
+          if (!isResting) moveGroup(baseSp, spanHalf);
           leadOrder.forEach((cid, idx) => {
             const a = actors[cid];
-            const offset = groupDir >= 0 ? (1.5 - idx) * 20 : (idx - 1.5) * 20;
-            a.x += (Math.max(minX, Math.min(maxX, groupX + offset)) - a.x) * 0.22;
-            a.y = barY;
+            const offset = groupDir >= 0 ? (1.5 - idx) * gap : (idx - 1.5) * gap;
+            a.x += (Math.max(minX, Math.min(maxX, groupX + offset)) - a.x) * 0.12;
+            a.y = DOCK_FLOOR_Y;
             a.dir = groupDir >= 0 ? 'right' : 'left';
-            a.walkPhase += baseSp * 0.24 * spd;
-            a.pose = (Math.floor(a.walkPhase) % 2 === 0) ? POSE.WALK : POSE.SIDE;
-            a.jumpY = v.beat ? Math.round(Math.abs(Math.sin(frameTick * 0.22 + idx * 0.4)) * 2.5) : 0;
+            if (isResting) {
+              a.pose = (idx % 2 === 0 && gbaCycle > 195) ? POSE.FRONT : POSE.SIDE;
+              a.jumpY = 0;
+            } else {
+              a.walkPhase += baseSp * 0.15 * spd;
+              a.pose = (Math.floor(a.walkPhase) % 2 === 0) ? POSE.WALK : POSE.SIDE;
+              a.jumpY = (v.beat && a.pose === POSE.WALK) ? 1 : 0;
+            }
           });
         } else if (core === 'tag_shuttle') {
-          moveGroup(2.3, 48);
+          // 穏やかな追いかけっこ（休憩入り）
+          const chasing = (actionTimer % 220) < 160;
+          if (chasing) moveGroup(0.88, spanHalf);
           order.forEach((cid, idx) => {
             const a = actors[cid];
-            const gap = idx === 3 ? 28 : 18;
-            const offset = groupDir >= 0 ? (1.5 - idx) * gap : (idx - 1.5) * gap;
-            a.x += (Math.max(minX, Math.min(maxX, groupX + offset)) - a.x) * 0.24;
-            a.y = barY;
+            const stepGap = idx === 3 ? gap + 6 : gap - 2;
+            const offset = groupDir >= 0 ? (1.5 - idx) * stepGap : (idx - 1.5) * stepGap;
+            a.x += (Math.max(minX, Math.min(maxX, groupX + offset)) - a.x) * 0.14;
+            a.y = DOCK_FLOOR_Y;
             a.dir = groupDir >= 0 ? 'right' : 'left';
-            a.walkPhase += 0.34 * spd;
-            a.pose = (Math.floor(a.walkPhase) % 2 === 0) ? POSE.WALK : POSE.SIDE;
-            a.jumpY = idx === 3 ? Math.round(Math.abs(Math.sin(frameTick * 0.3)) * 2) : 0;
+            if (chasing) {
+              a.walkPhase += 0.12 * spd;
+              a.pose = (Math.floor(a.walkPhase) % 2 === 0) ? POSE.WALK : POSE.SIDE;
+            } else {
+              a.pose = idx === 3 ? POSE.HAPPY : POSE.SIDE;
+            }
+            a.jumpY = 0;
           });
         } else if (core === 'una_zoomies') {
-          // うながタスクバーの端から端を猛ダッシュ、家族3人は中央付近で一緒に見守る
+          // うながトコトコ散歩往復、家族3人が中央で穏やかに見守る
           const una = actors[3];
-          una.x += groupDir * 3.1 * spd;
-          if (una.x > maxX - 8) { una.x = maxX - 8; groupDir = -1; }
-          if (una.x < minX + 8) { una.x = minX + 8; groupDir = 1; }
-          una.y = barY; una.dir = groupDir >= 0 ? 'right' : 'left'; una.walkPhase += 0.42;
-          una.pose = (Math.floor(una.walkPhase) % 2 === 0) ? POSE.WALK : POSE.SIDE;
-          una.jumpY = Math.round(Math.abs(Math.sin(frameTick * 0.4)) * 2);
+          const trotting = (actionTimer % 240) < 175;
+          if (trotting) {
+            una.x += groupDir * 1.12 * spd;
+            if (una.x > maxX - 10) { una.x = maxX - 10; groupDir = -1; }
+            if (una.x < minX + 10) { una.x = minX + 10; groupDir = 1; }
+            una.walkPhase += 0.14;
+            una.pose = (Math.floor(una.walkPhase) % 2 === 0) ? POSE.WALK : POSE.SIDE;
+          } else {
+            una.pose = POSE.LOAF;
+          }
+          una.y = DOCK_FLOOR_Y; una.dir = groupDir >= 0 ? 'right' : 'left'; una.jumpY = 0;
 
-          const famCx = Math.max(minX + 36, Math.min(maxX - 36, groupX));
+          const famCx = Math.max(minX + gap + 20, Math.min(maxX - gap - 20, groupX));
           [0, 1, 2].forEach((cid, idx) => {
             const a = actors[cid];
-            a.x += (famCx + (idx - 1) * 20 - a.x) * 0.14;
-            a.y = barY;
+            a.x += (famCx + (idx - 1) * gap - a.x) * 0.08;
+            a.y = DOCK_FLOOR_Y;
             a.dir = una.x >= a.x ? 'right' : 'left';
-            a.pose = (Math.abs(una.x - a.x) < 28) ? POSE.FUN : POSE.SIDE;
+            a.pose = (!trotting || Math.abs(una.x - a.x) < 34) ? POSE.HAPPY : POSE.SIDE;
             a.jumpY = 0;
           });
         } else if (core === 'sleep_row') {
-          const cx = Math.max(minX + 44, Math.min(maxX - 44, groupX));
+          const cx = Math.max(minX + spanHalf, Math.min(maxX - spanHalf, groupX));
           order.forEach((cid, idx) => {
             const a = actors[cid];
-            a.x += (cx + (idx - 1.5) * 22 - a.x) * 0.12;
-            a.y = barY; a.dir = 'front'; a.pose = POSE.SLEEP; a.jumpY = 0;
+            a.x += (cx + (idx - 1.5) * gap - a.x) * 0.07;
+            a.y = DOCK_FLOOR_Y; a.dir = 'front'; a.pose = POSE.SLEEP; a.jumpY = 0;
           });
         } else if (core === 'una_loaf_circle') {
-          const cx = Math.max(minX + 44, Math.min(maxX - 44, groupX));
+          const cx = Math.max(minX + spanHalf, Math.min(maxX - spanHalf, groupX));
           const una = actors[3];
-          una.x += (cx - una.x) * 0.12; una.y = barY; una.dir = 'front'; una.pose = POSE.LOAF; una.jumpY = 0;
+          una.x += (cx - una.x) * 0.07; una.y = DOCK_FLOOR_Y; una.dir = 'front'; una.pose = POSE.LOAF; una.jumpY = 0;
           [0, 1, 2].forEach((cid, idx) => {
             const a = actors[cid];
-            const offsets = [-28, 22, 42];
-            a.x += (cx + offsets[idx] - a.x) * 0.12;
-            a.y = barY; a.dir = offsets[idx] < 0 ? 'right' : 'left';
-            a.pose = (Math.floor(frameTick / 45 + idx) % 2 === 0) ? POSE.HAPPY : POSE.SIDE;
+            const offsets = [-gap - 10, gap - 2, gap * 2 - 4];
+            a.x += (Math.max(minX, Math.min(maxX, cx + offsets[idx])) - a.x) * 0.07;
+            a.y = DOCK_FLOOR_Y; a.dir = offsets[idx] < 0 ? 'right' : 'left';
+            a.pose = (Math.floor(frameTick / 75 + idx) % 2 === 0) ? POSE.HAPPY : POSE.SIDE;
             a.jumpY = 0;
           });
         } else if (core === 'stargaze_back' || core === 'tv_game') {
-          const cx = Math.max(minX + 44, Math.min(maxX - 44, groupX));
+          const cx = Math.max(minX + spanHalf, Math.min(maxX - spanHalf, groupX));
           order.forEach((cid, idx) => {
             const a = actors[cid];
-            a.x += (cx + (idx - 1.5) * 20 - a.x) * 0.12;
-            a.y = barY; a.dir = 'back';
-            a.pose = (core === 'tv_game' && Math.floor(frameTick / 32 + idx) % 4 === 0) ? POSE.FUN : POSE.BACK;
-            a.jumpY = (core === 'tv_game' && a.pose === POSE.FUN) ? 2 : 0;
+            a.x += (cx + (idx - 1.5) * gap - a.x) * 0.07;
+            a.y = DOCK_FLOOR_Y; a.dir = 'back';
+            a.pose = (core === 'tv_game' && Math.floor(frameTick / 64 + idx) % 5 === 0) ? POSE.FUN : POSE.BACK;
+            a.jumpY = 0;
           });
         } else if (core === 'wave_jump' || core === 'sync_exercise' || core === 'pair_bounce') {
-          moveGroup(0.35, 46);
+          if (!isResting) moveGroup(0.24, spanHalf);
           order.forEach((cid, idx) => {
             const a = actors[cid];
-            a.x += (Math.max(minX, Math.min(maxX, groupX + (idx - 1.5) * 22)) - a.x) * 0.15;
-            a.y = barY; a.dir = 'front';
-            const ph = core === 'wave_jump' ? (frameTick * 0.18 - idx * 0.9) : (core === 'pair_bounce' ? (frameTick * 0.22 + (idx % 2) * Math.PI) : frameTick * 0.16);
+            a.x += (Math.max(minX, Math.min(maxX, groupX + (idx - 1.5) * gap)) - a.x) * 0.09;
+            a.y = DOCK_FLOOR_Y; a.dir = 'front';
+            const ph = core === 'wave_jump' ? (frameTick * 0.07 - idx * 0.9) : (core === 'pair_bounce' ? (frameTick * 0.08 + (idx % 2) * Math.PI) : frameTick * 0.065);
             const j = Math.max(0, Math.sin(ph));
-            a.jumpY = Math.round(j * 6);
-            a.pose = j > 0.45 ? (idx % 2 === 0 ? POSE.HAPPY : POSE.FUN) : POSE.FRONT;
+            a.jumpY = j > 0.6 ? Math.round((j - 0.6) * 7) : 0;
+            a.pose = j > 0.72 ? (idx % 2 === 0 ? POSE.HAPPY : POSE.FUN) : POSE.FRONT;
           });
         } else if (core === 'dance_step' || core === 'huddle_cheer') {
-          const cx = Math.max(minX + 46, Math.min(maxX - 46, groupX));
-          const spread = core === 'huddle_cheer' ? (14 + Math.abs(Math.sin(frameTick * 0.06)) * 12) : 22;
-          const sway = Math.sin(frameTick * 0.14 * spd) * 10;
+          const cx = Math.max(minX + spanHalf, Math.min(maxX - spanHalf, groupX));
+          const spread = core === 'huddle_cheer' ? (gap - 6 + Math.abs(Math.sin(frameTick * 0.025)) * 8) : gap;
+          const sway = Math.sin(frameTick * 0.045 * spd) * 7;
           order.forEach((cid, idx) => {
             const a = actors[cid];
-            a.x += (cx + sway + (idx - 1.5) * spread - a.x) * 0.18;
-            a.y = barY;
+            a.x += (Math.max(minX, Math.min(maxX, cx + sway + (idx - 1.5) * spread)) - a.x) * 0.09;
+            a.y = DOCK_FLOOR_Y;
             a.dir = sway >= 0 ? 'right' : 'left';
-            a.pose = (Math.floor(frameTick / 20 + idx) % 2 === 0) ? POSE.HAPPY : POSE.FUN;
-            a.jumpY = Math.round(Math.abs(Math.sin(frameTick * 0.24 + idx)) * 3);
+            a.pose = (Math.floor(frameTick / 48 + idx) % 2 === 0) ? POSE.HAPPY : POSE.FRONT;
+            a.jumpY = (Math.floor(frameTick / 48 + idx) % 2 === 0) ? 1 : 0;
           });
         } else if (core === 'soccer_pass') {
-          const cx = Math.max(minX + 52, Math.min(maxX - 52, groupX));
-          ballX += ballDir * 2.2 * spd;
-          if (ballX > cx + 38) { ballX = cx + 38; ballDir = -1; }
-          if (ballX < cx - 38) { ballX = cx - 38; ballDir = 1; }
+          const cx = Math.max(minX + spanHalf, Math.min(maxX - spanHalf, groupX));
+          const reach = Math.round(gap * 1.45);
+          ballX += ballDir * 1.05 * spd;
+          if (ballX > cx + reach) { ballX = cx + reach; ballDir = -1; }
+          if (ballX < cx - reach) { ballX = cx - reach; ballDir = 1; }
           order.forEach((cid, idx) => {
             const a = actors[cid];
-            const tx = cx + (idx - 1.5) * 26;
-            a.x += (tx - a.x) * 0.14; a.y = barY;
+            const tx = cx + (idx - 1.5) * gap;
+            a.x += (tx - a.x) * 0.08; a.y = DOCK_FLOOR_Y;
             a.dir = ballX >= a.x ? 'right' : 'left';
-            a.pose = Math.abs(ballX - a.x) < 12 ? POSE.WALK : POSE.SIDE;
-            a.jumpY = Math.abs(ballX - a.x) < 8 ? 3 : 0;
+            a.pose = Math.abs(ballX - a.x) < 14 ? POSE.WALK : POSE.SIDE;
+            a.jumpY = 0;
           });
         } else if (core === 'silent_skit') {
-          const cx = Math.max(minX + 44, Math.min(maxX - 44, groupX));
-          const step = Math.floor((actionTimer % 240) / 60);
+          const cx = Math.max(minX + spanHalf, Math.min(maxX - spanHalf, groupX));
+          const step = Math.floor((actionTimer % 360) / 90);
           const skitPoses = [
             [POSE.HAPPY, POSE.FRONT, POSE.FUN,   POSE.SIDE],
             [POSE.SIDE,  POSE.HAPPY, POSE.SAD,   POSE.ANGRY],
@@ -3092,89 +3413,95 @@
           ][step];
           order.forEach((cid, idx) => {
             const a = actors[cid];
-            a.x += (cx + (idx - 1.5) * 21 - a.x) * 0.14;
-            a.y = barY; a.dir = idx < 2 ? 'right' : 'left';
+            a.x += (cx + (idx - 1.5) * gap - a.x) * 0.08;
+            a.y = DOCK_FLOOR_Y; a.dir = idx < 2 ? 'right' : 'left';
             a.pose = skitPoses[idx];
-            a.jumpY = (step === 3) ? Math.round(Math.abs(Math.sin(frameTick * 0.25 + idx)) * 3) : 0;
+            a.jumpY = 0;
           });
         } else {
           // tea_picnic / lantern_circle / lookout_patrol / chill_stretch
-          if (core === 'lookout_patrol') moveGroup(0.55, 46);
-          const cx = Math.max(minX + 44, Math.min(maxX - 44, groupX));
+          if (core === 'lookout_patrol' && !isResting) moveGroup(0.32, spanHalf);
+          const cx = Math.max(minX + spanHalf, Math.min(maxX - spanHalf, groupX));
           order.forEach((cid, idx) => {
             const a = actors[cid];
-            a.x += (cx + (idx - 1.5) * 21 - a.x) * 0.14;
-            a.y = barY;
+            a.x += (cx + (idx - 1.5) * gap - a.x) * 0.08;
+            a.y = DOCK_FLOOR_Y;
             if (core === 'lookout_patrol') {
-              a.dir = (Math.floor(frameTick / 45 + idx) % 2 === 0) ? 'left' : 'right';
+              a.dir = (Math.floor(frameTick / 75 + idx) % 2 === 0) ? 'left' : 'right';
               a.pose = POSE.SIDE;
             } else {
               a.dir = 'front';
-              if (cid === 3 && Math.floor(frameTick / 90) % 2 === 0) a.pose = POSE.LOAF;
-              else if (v.drama === 'comic') a.pose = [POSE.HAPPY, POSE.FUN, POSE.ANGRY, POSE.SAD][Math.floor(frameTick / 55 + idx) % 4];
-              else a.pose = (Math.floor(frameTick / 60 + idx) % 2 === 0) ? POSE.HAPPY : POSE.FRONT;
+              if (cid === 3 && Math.floor(frameTick / 130) % 2 === 0) a.pose = POSE.LOAF;
+              else if (v.drama === 'comic') a.pose = [POSE.HAPPY, POSE.FUN, POSE.ANGRY, POSE.SAD][Math.floor(frameTick / 90 + idx) % 4];
+              else a.pose = (Math.floor(frameTick / 95 + idx) % 2 === 0) ? POSE.HAPPY : POSE.FRONT;
             }
             a.jumpY = 0;
           });
         }
       }
 
-      // 行動に付随する極小ドット小道具（タスクバー上）
+      // 行動に付随するドット小道具（68px専用ウィンドウ内・2倍スケール調和）
       function drawActionProp(ctx) {
         const core = CORE_ACTIONS[Math.floor(curActionId / 10) % CORE_ACTIONS.length];
         const v = ACTION_VARIANTS[curActionId % ACTION_VARIANTS.length];
-        const cx = Math.round(Math.max(40, Math.min(W - 40, groupX)));
-        const y = Math.round(barY);
+        const cx = Math.round(Math.max(56, Math.min(W - 56, groupX)));
+        const y = DOCK_FLOOR_Y;
 
         if (core === 'soccer_pass' || v.prop === 'ball') {
-          const bx = Math.round(core === 'soccer_pass' ? ballX : cx + 48);
-          ctx.fillStyle = '#ffffff'; ctx.fillRect(bx - 3, y - 6, 6, 6);
-          ctx.fillStyle = '#0f172a'; ctx.fillRect(bx - 1, y - 4, 2, 2);
+          const bx = Math.round(core === 'soccer_pass' ? ballX : Math.min(W - 36, cx + 68));
+          ctx.fillStyle = '#ffffff'; ctx.fillRect(bx - 4, y - 8, 8, 8);
+          ctx.fillStyle = '#0f172a'; ctx.fillRect(bx - 2, y - 6, 3, 3);
         }
         if (core === 'tv_game') {
-          ctx.fillStyle = '#1e293b'; ctx.fillRect(cx - 10, y - 16, 20, 12);
-          ctx.fillStyle = (Math.floor(frameTick / 12) % 2 === 0) ? '#38bdf8' : '#818cf8';
-          ctx.fillRect(cx - 8, y - 14, 16, 8);
+          ctx.fillStyle = '#1e293b'; ctx.fillRect(cx - 14, y - 24, 28, 16);
+          ctx.fillStyle = (Math.floor(frameTick / 20) % 2 === 0) ? '#38bdf8' : '#818cf8';
+          ctx.fillRect(cx - 11, y - 21, 22, 10);
         } else if (core === 'tea_picnic' || v.prop === 'tea') {
-          ctx.fillStyle = '#78350f'; ctx.fillRect(cx - 12, y - 6, 24, 5);
-          ctx.fillStyle = '#86efac'; ctx.fillRect(cx - 6, y - 8, 3, 2); ctx.fillRect(cx + 3, y - 8, 3, 2);
+          ctx.fillStyle = '#78350f'; ctx.fillRect(cx - 16, y - 8, 32, 6);
+          ctx.fillStyle = '#86efac'; ctx.fillRect(cx - 8, y - 11, 4, 3); ctx.fillRect(cx + 4, y - 11, 4, 3);
         } else if (core === 'lantern_circle' || v.prop === 'lantern') {
-          const fl = Math.floor(frameTick / 10) % 2;
-          ctx.fillStyle = '#f97316'; ctx.fillRect(cx - 3, y - 8 - fl, 6, 7 + fl);
-          ctx.fillStyle = '#fef08a'; ctx.fillRect(cx - 1, y - 6, 2, 4);
+          const fl = Math.floor(frameTick / 18) % 2;
+          ctx.fillStyle = '#f97316'; ctx.fillRect(cx - 4, y - 11 - fl, 8, 9 + fl);
+          ctx.fillStyle = '#fef08a'; ctx.fillRect(cx - 2, y - 8, 4, 5);
         } else if (v.prop === 'gift') {
-          ctx.fillStyle = '#f472b6'; ctx.fillRect(cx + 46, y - 8, 8, 8);
-          ctx.fillStyle = '#fcd34d'; ctx.fillRect(cx + 49, y - 8, 2, 8); ctx.fillRect(cx + 46, y - 5, 8, 2);
+          const gx = Math.min(W - 38, cx + 64);
+          ctx.fillStyle = '#f472b6'; ctx.fillRect(gx, y - 10, 10, 10);
+          ctx.fillStyle = '#fcd34d'; ctx.fillRect(gx + 4, y - 10, 2, 10); ctx.fillRect(gx, y - 6, 10, 2);
         }
       }
 
       function drawWorld() {
         const bgCv = document.getElementById('bgPixelStage');
+        const dockCv = document.getElementById('pixelDockStage');
         const fgCv = document.getElementById('fgPixelStage');
-        if (!bgCv || !fgCv) return;
+        if (!bgCv || !dockCv || !fgCv) return;
         const bgCtx = bgCv.getContext('2d');
+        const dockCtx = dockCv.getContext('2d');
         const fgCtx = fgCv.getContext('2d');
         bgCtx.clearRect(0, 0, W, H);
+        dockCtx.clearRect(0, 0, W, DOCK_H);
         fgCtx.clearRect(0, 0, W, H);
 
-        // 1) 季節ジオラマ背景（クロスフェード）＋ 摂津市リアルタイム現実天気オーバーレイ
+        // 1) 背面全面ジオラマ背景 ＋ 摂津市リアルタイム天気オーバーレイ
         drawDiorama(bgCtx, curDioramaIdx, 1);
         if (fading && fadeAlpha > 0) drawDiorama(bgCtx, nextDioramaIdx, fadeAlpha);
         drawRealWeatherOverlay(bgCtx, 1);
 
-        // 2) 下部タスクバー上へ暦イベント小物＆4キャラ＋小道具を原寸1倍(16x20px)でくっきり描画
+        // 2) 下部68px固定専用ウィンドウ（同期ミニ背景＋暦小物＋4キャラ2倍 32x40px）
+        drawDockDiorama(dockCtx, curDioramaIdx, 1);
+        if (fading && fadeAlpha > 0) drawDockDiorama(dockCtx, nextDioramaIdx, fadeAlpha);
         const d = DIORAMAS[curDioramaIdx];
         const calEv = getActiveCalendarEvents();
-        if (calEv.leftEv) drawCalendarDecoItem(fgCtx, calEv.leftEv, 18, barY);
-        if (calEv.rightEv) drawCalendarDecoItem(fgCtx, calEv.rightEv, W - 18, barY);
-        drawActionProp(fgCtx);
+        if (calEv.leftEv) drawCalendarDecoItem(dockCtx, calEv.leftEv, 24, DOCK_FLOOR_Y);
+        if (calEv.rightEv) drawCalendarDecoItem(dockCtx, calEv.rightEv, W - 24, DOCK_FLOOR_Y);
+        drawActionProp(dockCtx);
         actors.forEach(a => {
           const flip = a.dir === 'left' && (a.pose === POSE.WALK || a.pose === POSE.SIDE);
-          const shadowDirX = (a.x / W - d.lx) * 1.2;
-          drawChar(fgCtx, a.id, a.pose, a.x, a.y - a.jumpY, SCALE, flip, d.rim, shadowDirX, 1);
+          const shadowDirX = (a.x / W - d.lx) * 1.1;
+          drawChar(dockCtx, a.id, a.pose, a.x, a.y - a.jumpY, SCALE, flip, d.rim, shadowDirX, 1);
         });
 
-        // 3) 紙吹雪（100点・成長お祝い時のみ）
+        // 3) 紙吹雪（100点・成長お祝い時のみ前面へ）
         confetti.forEach(cf => {
           fgCtx.fillStyle = cf.col;
           fgCtx.fillRect(Math.round(cf.x), Math.round(cf.y), cf.size, cf.size);
@@ -3188,17 +3515,16 @@
 
       function resize() {
         const shell = document.querySelector('.app-shell');
-        const nav = document.getElementById('bottomNav');
         const bgCv = document.getElementById('bgPixelStage');
+        const dockCv = document.getElementById('pixelDockStage');
         const fgCv = document.getElementById('fgPixelStage');
-        if (!shell || !bgCv || !fgCv) return;
+        if (!shell || !bgCv || !dockCv || !fgCv) return;
         W = Math.round(shell.getBoundingClientRect().width) || Math.min(window.innerWidth, 480);
         H = window.innerHeight;
-        const navTop = nav ? Math.round(nav.getBoundingClientRect().top) : (H - 68);
-        barY = Math.max(120, Math.min(H - 60, navTop - 1));
-        bgCv.width = fgCv.width = W;
+        bgCv.width = dockCv.width = fgCv.width = W;
         bgCv.height = fgCv.height = H;
-        groupX = Math.max(56, Math.min(W - 56, groupX));
+        dockCv.height = DOCK_H;
+        groupX = Math.max(76, Math.min(W - 76, groupX));
       }
 
       function loop(ts) {
@@ -3230,9 +3556,9 @@
         curDioramaIdx = pickNextDioramaIdx(true);
         curActionId = pickNextActionId(true);
         groupX = Math.round(W * 0.5);
-        actors.forEach((a, i) => { a.x = groupX + (i - 1.5) * 20; a.y = barY; });
+        actors.forEach((a, i) => { a.x = groupX + (i - 1.5) * 32; a.y = DOCK_FLOOR_Y; });
 
-        // 1日1回「初回起動お出迎え」（頭上エモートなし・ポーズのみ）
+        // 1日1回「初回起動お出迎え」
         try {
           const lastW = localStorage.getItem('kl_welcome_date_v1');
           const today = todayStr();
@@ -3891,11 +4217,13 @@
         }
       });
       getRows('05_評価_進行').forEach(ev => {
-        if (ev.category === 'キャラクター' && ev.quote) {
+        if (normalizeEvalCat(ev.category) === '人物' && ev.quote) {
           let credit = ev.title || '';
           if (ev.work_title) credit += ` / ${ev.work_title}`;
           if (ev.volume) credit += `（${ev.volume}）`;
-          pool.push({ type: 'char', text: ev.quote, explanation: '', source: credit });
+          splitEvalQuotes(ev.quote).forEach(qTxt => {
+            pool.push({ type: 'char', text: qTxt, explanation: '', source: credit });
+          });
         }
       });
       return pool;
@@ -4043,7 +4371,7 @@
             ${state.quoteExpanded ? `<div class="quote-exp">${esc(curQuote.explanation)}</div>` : ''}
           ` : ''}
         </div>
-      ` : `<div class="muted fit-line">「【記録】格言」やキャラクター台詞を登録するとランダムに表示されます</div>`, nextQuoteHeaderBtn);
+      ` : `<div class="muted fit-line">「【記録】格言」や人物の台詞を登録するとランダムに表示されます</div>`, nextQuoteHeaderBtn);
 
       // 2) 【天気】摂津市（ヘッダー右側にリアルタイム天気アイコン＆気温を表示）
       const weatherLinks = getSettingJson('weather_links', []);
@@ -4118,11 +4446,11 @@
                 <div class="sched-list">
                   ${g.events.map((ev, i) => `
                     <div class="sched-row ${i % 2 === 0 ? 'even' : 'odd'}">
+                      <span class="sched-time-chip sched-left-fixed num ${ev.isAllDay ? 'allday' : ''}">${esc(ev.time)}</span>
                       <div style="min-width:0;flex:1;overflow:hidden;">
                         ${ev.spanTag ? `<span class="tag ${ev.spanTag === '開始' ? 'tag-amber' : 'tag-pink'}" style="padding:1px 6px;font-size:10.5px;margin-bottom:3px;">${esc(ev.spanTag)}</span>` : ''}
                         <div class="fit-line" style="font-size:14px;font-weight:700;">${esc(ev.title)}</div>
                       </div>
-                      <span class="sched-time-chip num ${ev.isAllDay ? 'allday' : ''}">${esc(ev.time)}</span>
                     </div>
                   `).join('')}
                 </div>
@@ -4143,11 +4471,11 @@
                 const rowCls = `sched-row ${i % 2 === 0 ? 'even' : 'odd'} ${isPast ? 'past' : ''}`;
                 return `
                   <div class="${rowCls}">
+                    <span class="sched-time-chip sched-left-fixed num ${ev.isAllDay ? 'allday' : ''}">${esc(ev.time)}</span>
                     <div style="min-width:0;flex:1;overflow:hidden;">
                       <div class="fit-line" style="font-size:14px;font-weight:700;">${esc(ev.title)}</div>
                       ${isPast ? `<span class="tiny">終了</span>` : ''}
                     </div>
-                    <span class="sched-time-chip num ${ev.isAllDay ? 'allday' : ''}">${esc(ev.time)}</span>
                   </div>
                 `;
               }).join('')}
@@ -4158,21 +4486,25 @@
 
       html += wrapCard('today', '【管理】スケジュール', weekGridHtml + schedContentHtml, schedBadge);
 
-      // 4) 【日程】アルビレックス新潟（【直近】試合日程（5試合） ⇄ 【以降】試合日程(6試合目以降・カード内スクロール)・DAZN/Jリーグ削除）
+      // 4) 【試合日程】アルビレックス新潟（直近・以降統一スクロール＆YYYY年MM月区切り＆MATCH DAYオレンジ強調）
       const albiUpcoming = (state.cache.calendar && state.cache.calendar.albirexUpcoming) || [];
-      const nearMatches = albiUpcoming.slice(0, 5);
-      const laterMatches = albiUpcoming.slice(5);
-      const albiNext = nearMatches[0] || null;
+      const albiNext = albiUpcoming[0] || null;
       const isMatchDay = Boolean(albiNext && Number(albiNext.daysLeft) === 0);
 
       const renderMatchRow = (m, idx, isFirst) => {
         const isH = detectAlbiHomeClient(m);
+        const rowIsMatchDay = Number(m.daysLeft) === 0;
+        const firstBadge = isFirst
+          ? (rowIsMatchDay
+              ? `<span class="tag tag-matchday" style="padding:1px 8px;font-size:10.5px;">MATCH DAY</span>`
+              : `<span class="tag tag-amber" style="padding:1px 6px;font-size:10.5px;">次節</span>`)
+          : '';
         return `
           <div class="sched-row ${idx % 2 === 0 ? 'even' : 'odd'}">
             <div style="min-width:0;flex:1;overflow:hidden;">
               <div class="row-gap" style="gap:6px;margin-bottom:3px;flex-wrap:nowrap;">
+                ${firstBadge}
                 <span class="tag ${isH ? 'tag-orange' : 'tag-blue'}" style="padding:1px 6px;font-size:10.5px;">${isH ? 'HOME' : 'AWAY'}</span>
-                ${isFirst ? `<span class="tag tag-amber" style="padding:1px 6px;font-size:10.5px;">次節</span>` : ''}
               </div>
               <div class="fit-line" style="font-size:13.5px;font-weight:700;">${esc(m.title)}</div>
               <div class="row-gap" style="gap:6px;margin-top:4px;flex-wrap:nowrap;">
@@ -4181,60 +4513,41 @@
               </div>
               ${m.location ? `<div class="tiny fit-line" style="margin-top:4px;">📍 ${esc(m.location)}</div>` : ''}
             </div>
-            <span class="days-badge albirex num ${m.daysLeft === 0 ? 'today' : ''}">
-              ${m.daysLeft === 0 ? '当日' : `あと${m.daysLeft}日`}
+            <span class="days-badge albirex num ${rowIsMatchDay ? 'today' : ''}">
+              ${rowIsMatchDay ? '当日' : `あと${m.daysLeft}日`}
             </span>
           </div>
         `;
       };
 
       let albiBody = '';
-      if (!albiNext) {
+      if (!albiUpcoming.length) {
         albiBody = `<div class="muted">カレンダーに今後の「アルビレックス新潟」予定がありません</div>`;
       } else {
-        const homeNext = detectAlbiHomeClient(albiNext);
-        const restNear = nearMatches.slice(1);
-
+        const monthMap = {};
+        albiUpcoming.forEach((m, globalIdx) => {
+          const ym = String(m.date || '').slice(0, 7) || '未定';
+          if (!monthMap[ym]) monthMap[ym] = [];
+          monthMap[ym].push({ m, isFirst: globalIdx === 0 });
+        });
+        const monthKeys = Object.keys(monthMap).sort();
         albiBody = `
-          <div class="seg-bar orange">
-            <button class="seg-btn ${state.albiTab === 'near' ? 'active' : ''}" data-albitab="near">【直近】5試合</button>
-            <button class="seg-btn ${state.albiTab === 'later' ? 'active' : ''}" data-albitab="later">【以降】${laterMatches.length}試合</button>
-          </div>
-          ${state.albiTab === 'near' ? `
-            <div class="albirex-box row-between">
-              <div style="min-width:0;flex:1;overflow:hidden;">
-                <div class="row-gap" style="gap:6px;margin-bottom:5px;flex-wrap:nowrap;">
-                  ${isMatchDay ? `<span class="tag tag-orange">🔥 MATCH DAY</span>` : `<span class="tag tag-amber">次節</span>`}
-                  <span class="tag ${homeNext ? 'tag-orange' : 'tag-blue'}">${homeNext ? 'HOME' : 'AWAY'}</span>
-                </div>
-                <div class="fit-line" style="font-weight:800;font-size:14.5px;color:var(--text);">${esc(albiNext.title)}</div>
-                <div class="row-gap" style="flex-wrap:nowrap;gap:6px;margin-top:6px;">
-                  <span class="sched-date-chip num">${esc(formatDateJp(albiNext.date))}</span>
-                  <span class="sched-time-chip num">${esc(albiNext.time)}</span>
-                </div>
-                ${albiNext.location ? `<div class="muted fit-line" style="margin-top:5px;">📍 ${esc(albiNext.location)}</div>` : ''}
-              </div>
-              <span class="days-badge albirex num ${isMatchDay ? 'today' : ''}">
-                ${isMatchDay ? '当日' : `あと${albiNext.daysLeft}日`}
-              </span>
-            </div>
-            ${restNear.length ? `
-              <div class="sched-list" style="margin-top:9px;">
-                ${restNear.map((m, idx) => renderMatchRow(m, idx, false)).join('')}
-              </div>
-            ` : ''}
-          ` : (
-            laterMatches.length ? `
-              <div class="card-scroll-box">
+          <div class="card-scroll-box">
+            ${monthKeys.map(ym => `
+              <div class="after-day-group">
+                <div class="albi-month-banner num">${esc(formatMonthYmZero(ym))}</div>
                 <div class="sched-list">
-                  ${laterMatches.map((m, idx) => renderMatchRow(m, idx, false)).join('')}
+                  ${monthMap[ym].map((entry, idx) => renderMatchRow(entry.m, idx, entry.isFirst)).join('')}
                 </div>
               </div>
-            ` : `<div class="muted" style="padding:8px 2px;">6試合目以降の登録予定はありません</div>`
-          )}
+            `).join('')}
+          </div>
         `;
       }
-      html += wrapCard('albirex', '【試合日程】アルビレックス新潟', albiBody, isMatchDay ? `<span class="tag tag-orange">本日試合</span>` : '', isMatchDay ? 'matchday-glow' : '');
+      const albiHeaderBadge = isMatchDay
+        ? `<span class="tag tag-matchday">MATCH DAY</span>`
+        : (albiUpcoming.length ? `<span class="count-pill num">${albiUpcoming.length}試合</span>` : '');
+      html += wrapCard('albirex', '【試合日程】アルビレックス新潟', albiBody, albiHeaderBadge, isMatchDay ? 'matchday-glow' : '');
 
       // 5) 【記録】ウォーキング（カレンダー＆選択日記録の下へ「累計記録」を移動・ボタン「詳細」・累計%）
       const walks = getRows('02_ウォーキング');
@@ -4344,14 +4657,6 @@
         b.addEventListener('click', () => {
           vibrate(8); SFX.tap();
           state.weekSelectedDate = b.dataset.weekDate;
-          render();
-        });
-      });
-
-      main.querySelectorAll('[data-albitab]').forEach(b => {
-        b.addEventListener('click', () => {
-          vibrate(8); SFX.tap();
-          state.albiTab = b.dataset.albitab;
           render();
         });
       });
@@ -5221,7 +5526,7 @@
 
       if (state.evalSubTab === 'list') {
         const filtered = allItems
-          .filter(r => r.status === '評価済' && r.category === state.evalCat)
+          .filter(r => r.status === '評価済' && normalizeEvalCat(r.category) === state.evalCat)
           .filter(r => {
             if (!state.evalSearch) return true;
             const q = state.evalSearch.toLowerCase();
@@ -5256,9 +5561,11 @@
             }
           }
 
-          const charSub = item.category === 'キャラクター'
+          const isPerson = normalizeEvalCat(item.category) === '人物';
+          const charSub = isPerson
             ? [item.work_title ? `作品: ${item.work_title}` : '', item.volume ? `（${item.volume}）` : ''].filter(Boolean).join(' ')
             : '';
+          const itemQuotes = isPerson ? splitEvalQuotes(item.quote) : [];
 
           const thumbHtml = item.image_data ? `<img class="eval-thumb" src="${esc(item.image_data)}" alt="" loading="lazy" />` : '';
           return `${sep}
@@ -5270,7 +5577,7 @@
                 <div class="fit-line" style="font-weight:700;font-size:14.5px;">${esc(item.title)}</div>
                 ${charSub ? `<div class="tiny fit-line" style="margin-top:2px;">${esc(charSub)}</div>` : ''}
                 ${!isScoreSort && item.completed_at ? `<div class="tiny num fit-line" style="margin-top:2px;">${esc(formatDateJp(item.completed_at))}</div>` : ''}
-                ${item.category === 'キャラクター' && item.quote ? `<div class="fit-line" style="font-size:13px;color:var(--accent-gold-hi);margin-top:4px;font-weight:700;">「${esc(item.quote)}」</div>` : ''}
+                ${itemQuotes.map(q => `<div class="fit-line" style="font-size:13px;color:var(--accent-gold-hi);margin-top:3px;font-weight:700;">「${esc(q)}」</div>`).join('')}
                 ${item.memo ? `<div class="muted eval-memo" style="margin-top:4px;white-space:pre-wrap;word-break:break-word;">${esc(item.memo)}</div>` : ''}
               </div>
               <div class="rank-score num">${sc}</div>
@@ -5294,7 +5601,7 @@
         `;
       } else if (state.evalSubTab === 'ongoing') {
         const list = allItems
-          .filter(r => r.status === '現在進行形' && r.category === state.evalCat)
+          .filter(r => r.status === '現在進行形' && normalizeEvalCat(r.category) === state.evalCat)
           .sort((a, b) => String(b.updated_at || '').localeCompare(String(a.updated_at || '')));
         const today = todayStr();
 
@@ -5312,7 +5619,7 @@
             return `
               <div class="card" style="margin-bottom:9px;">
                 <div class="row-between" style="margin-bottom:5px;">
-                  <span class="tag">${esc(item.category)}</span>
+                  <span class="tag">${esc(normalizeEvalCat(item.category))}</span>
                   <span class="tiny num">最終更新から ${elapsed}日経過</span>
                 </div>
                 <div class="row-gap" style="align-items:flex-start;gap:10px;cursor:pointer;" data-edit-eval="${esc(item.id)}">
@@ -5350,7 +5657,7 @@
           <div class="card">
             <div class="card-title" style="margin-bottom:10px;">カテゴリー別件数・平均点</div>
             ${EVAL_CATEGORIES.map(cat => {
-              const items = rated.filter(r => r.category === cat);
+              const items = rated.filter(r => normalizeEvalCat(r.category) === cat);
               const avg = items.length ? (items.reduce((s, r) => s + (Number(r.score) || 0), 0) / items.length).toFixed(1) : '—';
               return `
                 <div class="event-row">
@@ -5387,7 +5694,7 @@
           <div class="card">
             <div class="card-title" style="margin-bottom:10px;">各カテゴリー1位まとめ</div>
             ${EVAL_CATEGORIES.map(cat => {
-              const items = rated.filter(r => r.category === cat)
+              const items = rated.filter(r => normalizeEvalCat(r.category) === cat)
                 .sort((a, b) => (Number(b.score) || 0) - (Number(a.score) || 0) || String(a.title || '').localeCompare(String(b.title || ''), 'ja'));
               const top = items[0];
               if (!top) return `<div class="event-row"><span class="muted">${esc(cat)}</span><span class="tiny">未登録</span></div>`;
@@ -5444,18 +5751,19 @@
       main.querySelectorAll('[data-complete-eval]').forEach(el => {
         el.addEventListener('click', () => {
           const item = allItems.find(x => x.id === el.dataset.completeEval);
-          if (item) openEvalModal(Object.assign({}, item, { status: '評価済', completed_at: todayStr() }), '評価済', item.category, true);
+          if (item) openEvalModal(Object.assign({}, item, { status: '評価済', category: normalizeEvalCat(item.category), completed_at: todayStr() }), '評価済', normalizeEvalCat(item.category), true);
         });
       });
     }
 
     function openEvalModal(existing = null, defaultStatus = '評価済', defaultCat = 'ゲーム', isCompleting = false, prefillTitle = '') {
       const status = existing ? existing.status : defaultStatus;
-      const cat = existing ? existing.category : defaultCat;
+      const cat = normalizeEvalCat(existing ? existing.category : defaultCat);
       const draftKey = existing ? null : `eval_memo_${status}`;
       const existingWorks = Array.from(new Set(
-        getRows('05_評価_進行').filter(r => r.category !== 'キャラクター' && r.title).map(r => r.title)
+        getRows('05_評価_進行').filter(r => normalizeEvalCat(r.category) !== '人物' && r.title).map(r => r.title)
       ));
+      const initQuotes = splitEvalQuotes(existing?.quote || '');
 
       openModal(isCompleting ? '完了して評価を登録' : (existing ? '評価・進行を編集' : (status === '現在進行形' ? '現在進行形を追加' : '評価を追加')), `
         <div class="row-gap">
@@ -5474,7 +5782,7 @@
           </div>
         </div>
         <div class="field">
-          <label class="field-label">タイトル / キャラクター名</label>
+          <label class="field-label">タイトル / 人物名</label>
           <input type="text" id="evTitle" value="${esc(existing ? existing.title : prefillTitle)}" placeholder="名称を入力" />
         </div>
         <div class="field" id="evScoreWrap" style="${status === '評価済' ? '' : 'display:none;'}">
@@ -5482,7 +5790,7 @@
           <input type="number" id="evScore" min="0" max="100" step="1" class="num" value="${existing && existing.score !== '' ? Math.round(Number(existing.score)) : ''}" placeholder="例：92" />
           <div id="evCompareWrap"></div>
         </div>
-        <div id="evCharWrap" style="${cat === 'キャラクター' ? '' : 'display:none;'}">
+        <div id="evCharWrap" style="${cat === '人物' ? '' : 'display:none;'}">
           <div class="row-gap">
             <div class="field" style="flex:2;">
               <label class="field-label">登場作品</label>
@@ -5495,25 +5803,24 @@
             </div>
           </div>
           <div class="field">
-            <label class="field-label">台詞（ホーム【格言】にランダム表示）</label>
-            <textarea id="evQuote" rows="3" style="min-height:84px;" placeholder="印象的な台詞">${esc(existing?.quote || '')}</textarea>
+            <label class="field-label">台詞（ホーム【格言】にランダム表示・最大3項目）</label>
+            <textarea id="evQuote1" rows="2" style="min-height:54px;margin-bottom:7px;" placeholder="台詞①">${esc(initQuotes[0] || '')}</textarea>
+            <textarea id="evQuote2" rows="2" style="min-height:54px;margin-bottom:7px;" placeholder="台詞②（任意）">${esc(initQuotes[1] || '')}</textarea>
+            <textarea id="evQuote3" rows="2" style="min-height:54px;" placeholder="台詞③（任意）">${esc(initQuotes[2] || '')}</textarea>
           </div>
         </div>
         <div class="field">
-          <label class="field-label">サムネイル画像（任意・自動正方形圧縮）</label>
+          <label class="field-label">サムネイル画像（任意）</label>
           <div class="eval-img-picker">
             <div class="eval-img-preview" id="evImgPreview">
               ${existing?.image_data ? `<img src="${esc(existing.image_data)}" alt="" />` : '未設定'}
             </div>
-            <div style="flex:1;min-width:0;">
-              <div class="row-gap" style="gap:6px;flex-wrap:wrap;">
-                <label class="btn btn-xs btn-sky" style="cursor:pointer;">
-                  📷 画像を選択
-                  <input type="file" id="evImgFile" accept="image/*" style="display:none;" />
-                </label>
-                <button type="button" class="btn btn-xs btn-ghost" id="btnClearEvImg" style="${existing?.image_data ? '' : 'display:none;'}">削除</button>
-              </div>
-              <div class="tiny fit-line" id="evImgMeta" style="margin-top:5px;">${existing?.image_data ? `登録済（約 ${Math.max(1, Math.round(existing.image_data.length * 0.75 / 1024))} KB）` : 'YouTube Music風にランキングへ表示'}</div>
+            <div class="row-gap" style="flex:1;min-width:0;gap:6px;flex-wrap:wrap;">
+              <label class="btn btn-xs btn-sky" style="cursor:pointer;">
+                画像を選択
+                <input type="file" id="evImgFile" accept="image/*" style="display:none;" />
+              </label>
+              <button type="button" class="btn btn-xs btn-ghost" id="btnClearEvImg" style="${existing?.image_data ? '' : 'display:none;'}">削除</button>
             </div>
           </div>
         </div>
@@ -5535,24 +5842,20 @@
         const imgFileIn = body.querySelector('#evImgFile');
         const imgPreview = body.querySelector('#evImgPreview');
         const imgClearBtn = body.querySelector('#btnClearEvImg');
-        const imgMeta = body.querySelector('#evImgMeta');
 
         const syncImgPreview = () => {
           if (currentImageData) {
             imgPreview.innerHTML = `<img src="${esc(currentImageData)}" alt="" />`;
             imgClearBtn.style.display = '';
-            imgMeta.textContent = `登録済（約 ${Math.max(1, Math.round(currentImageData.length * 0.75 / 1024))} KB・シート自動同期）`;
           } else {
             imgPreview.textContent = '未設定';
             imgClearBtn.style.display = 'none';
-            imgMeta.textContent = 'YouTube Music風にランキングへ表示';
           }
         };
 
         imgFileIn.addEventListener('change', async (e) => {
           const f = e.target.files && e.target.files[0];
           if (!f) return;
-          imgMeta.textContent = '圧縮中…';
           try {
             currentImageData = await compressEvalImage(f);
             SFX.tap();
@@ -5570,7 +5873,9 @@
         });
 
         bindAutoResize(memoIn, 84);
-        bindAutoResize(body.querySelector('#evQuote'), 84);
+        bindAutoResize(body.querySelector('#evQuote1'), 54);
+        bindAutoResize(body.querySelector('#evQuote2'), 54);
+        bindAutoResize(body.querySelector('#evQuote3'), 54);
 
         const updateCompare = () => {
           const wrap = body.querySelector('#evCompareWrap');
@@ -5578,7 +5883,7 @@
           if (statusSel.value !== '評価済' || sVal === '') { wrap.innerHTML = ''; return; }
           const target = Math.max(0, Math.min(100, Math.round(Number(sVal))));
           const peers = getRows('05_評価_進行')
-            .filter(r => r.status === '評価済' && r.category === catSel.value && (!existing || r.id !== existing.id))
+            .filter(r => r.status === '評価済' && normalizeEvalCat(r.category) === catSel.value && (!existing || r.id !== existing.id))
             .map(r => ({ title: r.title, score: Math.round(Number(r.score) || 0), diff: Math.abs((Number(r.score) || 0) - target) }))
             .sort((a, b) => a.diff - b.diff || b.score - a.score)
             .slice(0, 3);
@@ -5598,7 +5903,7 @@
           updateCompare();
         });
         catSel.addEventListener('change', () => {
-          body.querySelector('#evCharWrap').style.display = catSel.value === 'キャラクター' ? '' : 'none';
+          body.querySelector('#evCharWrap').style.display = catSel.value === '人物' ? '' : 'none';
           updateCompare();
         });
         scoreIn.addEventListener('input', updateCompare);
@@ -5616,13 +5921,20 @@
             if (scoreIn.value === '') { showSnack('点数を入力してください'); return; }
             score = Math.max(0, Math.min(100, Math.round(Number(scoreIn.value))));
           }
+          const combinedQuotes = ct === '人物'
+            ? joinEvalQuotes([
+                body.querySelector('#evQuote1').value,
+                body.querySelector('#evQuote2').value,
+                body.querySelector('#evQuote3').value
+              ])
+            : '';
           vibrate(12);
           if (score === 100) SFX.fanfare(); else SFX.success();
           upsertLocalAndSync('05_評価_進行', Object.assign({}, existing || {}, {
             status: st, category: ct, title, score,
-            work_title: ct === 'キャラクター' ? body.querySelector('#evWork').value.trim() : '',
-            volume: ct === 'キャラクター' ? body.querySelector('#evVol').value.trim() : '',
-            quote: ct === 'キャラクター' ? body.querySelector('#evQuote').value.trim() : '',
+            work_title: ct === '人物' ? body.querySelector('#evWork').value.trim() : '',
+            volume: ct === '人物' ? body.querySelector('#evVol').value.trim() : '',
+            quote: combinedQuotes,
             memo: memoIn.value.trim(),
             completed_at: st === '評価済' ? (existing?.completed_at || todayStr()) : '',
             image_data: currentImageData
@@ -6324,7 +6636,7 @@
             <label class="switch"><input type="checkbox" id="swAmoled" ${state.ui.amoled ? 'checked' : ''} /><span class="slider"></span></label>
           </div>
           <div class="event-row">
-            <div style="min-width:0;flex:1;overflow:hidden;"><div class="fit-line" style="font-weight:700;">背景ドット絵アニメーション</div><div class="tiny fit-line">季節ジオラマ30種×摂津市天気連動＆暦小物＆4人200種行動</div></div>
+            <div style="min-width:0;flex:1;overflow:hidden;"><div class="fit-line" style="font-weight:700;">背景ドット絵アニメーション</div><div class="tiny fit-line">背面投影＋下部68px専用窓（2倍・GBA風落ち着いた200種行動）</div></div>
             <label class="switch"><input type="checkbox" id="swPixelBg" ${state.ui.pixelBg ? 'checked' : ''} /><span class="slider"></span></label>
           </div>
           <div class="event-row">
@@ -6588,7 +6900,7 @@
           if (q) {
             getRows('05_評価_進行').forEach(r => {
               if (`${r.title} ${r.work_title} ${r.volume} ${r.quote} ${r.memo}`.toLowerCase().includes(q)) {
-                hits.push({ type: `評価(${r.category})`, title: r.title, sub: r.status === '評価済' ? `${r.score}点` : '進行中', onClick: () => { closeModal(); navigateTab('eval'); openEvalModal(r); } });
+                hits.push({ type: `評価(${normalizeEvalCat(r.category)})`, title: r.title, sub: r.status === '評価済' ? `${r.score}点` : '進行中', onClick: () => { closeModal(); navigateTab('eval'); openEvalModal(r); } });
               }
             });
             getRows('04_学習クイズ').forEach(r => {
