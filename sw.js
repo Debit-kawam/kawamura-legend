@@ -1,4 +1,4 @@
-const CACHE_NAME = 'kawamura-legend-v2.8.0';
+const CACHE_NAME = 'kawamura-legend-v3.0.0';
 const APP_SHELL = [
   './',
   './index.html',
