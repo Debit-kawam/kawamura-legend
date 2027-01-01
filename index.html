@@ -1949,7 +1949,7 @@
     // =========================================================================
     // 1. 定数・ストレージキー・グローバル状態
     // =========================================================================
-    const APP_VERSION = '3.2.0';
+    const APP_VERSION = '3.2.1';
     const WALK_COLOR_DEFAULT = '#38bdf8';
     const WALK_COLOR_OTHER = '#fbbf24';
     const FIXED_WALK_WEIGHT_KG = 60; // 60-70kgの下限値固定（消費カロリー過大評価防止）
@@ -2373,7 +2373,7 @@
       const safe = esc(text || '');
       const q = String(query || '').trim();
       if (!q) return safe;
-      const escapedQ = esc(q).replace(/[.*+?^${}()|[\]\]/g, '\$&');
+      const escapedQ = esc(q).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
       try {
         return safe.replace(new RegExp(`(${escapedQ})`, 'gi'), '<mark class="search-hl">$1</mark>');
       } catch (e) {
