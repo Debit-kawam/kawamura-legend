@@ -9,14 +9,14 @@
  */
 
 const TZ = 'Asia/Tokyo';
-const API_VERSION = '2.2.0';
+const API_VERSION = '2.7.0';
 
 // シート定義（03_体重体脂肪を削除済・既存シートに不足列があれば末尾へ安全に自動追加）
 const SHEET_SCHEMAS = {
   '01_設定': ['key', 'value', 'note', 'updated_at'],
   '02_ウォーキング': ['date', 'place', 'color', 'km', 'weight_kg', 'kcal', 'memo', 'id', 'updated_at'],
   '04_学習クイズ': ['category', 'unit', 'question', 'answer', 'explanation', 'level', 'next_review_date', 'last_reviewed_at', 'correct_count', 'wrong_count', 'id', 'updated_at'],
-  '05_評価_進行': ['status', 'category', 'title', 'score', 'work_title', 'quote', 'memo', 'completed_at', 'id', 'updated_at', 'volume'],
+  '05_評価_進行': ['status', 'category', 'title', 'score', 'work_title', 'quote', 'memo', 'completed_at', 'id', 'updated_at', 'volume', 'image_data'],
   '06_名言ストック': ['kind', 'quote', 'source', 'id', 'updated_at', 'explanation'],
   '07_ひな日記': ['date', 'section', 'body', 'is_milestone', 'id', 'updated_at'],
   '08_メモ': ['created_at', 'tag', 'body', 'url', 'pinned', 'id', 'updated_at'],
@@ -100,7 +100,7 @@ function ensureSheetHeaders_(sheet, sheetName, requiredHeaders) {
 }
 
 function hideSystemCols_(sheet, headers) {
-  ['id', 'updated_at'].forEach(colName => {
+  ['id', 'updated_at', 'image_data'].forEach(colName => {
     const idx = headers.indexOf(colName);
     if (idx !== -1) {
       sheet.hideColumns(idx + 1, 1);
@@ -783,6 +783,10 @@ function formatValueForSheet_(colName, val) {
   }
   if (colName === 'is_milestone' || colName === 'pinned' || colName === 'checked') {
     return Boolean(val);
+  }
+  if (colName === 'image_data') {
+    const s = String(val);
+    return s.length <= 45000 ? s : '';
   }
   return val;
 }
