@@ -2738,6 +2738,528 @@
       box-shadow: none;
     }
 
+
+    /* =====================================================================
+       v3.5.0 Evaluation Multi-Image (Max 5) + 5s Fantastical Carousel
+              + Interactive Cropper + Lightbox + Lantern Card Unification
+       ===================================================================== */
+
+    /* A) 統一ランタンカード（統計・【記録】歳月・【記録】積立・【各種設定】） */
+    .card.lantern-card {
+      padding: 0;
+      overflow: hidden;
+    }
+    .lantern-card-head {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--sp-2);
+      padding: var(--sp-3) var(--sp-4);
+      min-height: 48px;
+      background: radial-gradient(ellipse 65% 130% at 12% 50%, var(--lc-halo-soft, rgba(100, 150, 216, 0.16)), rgba(255, 255, 255, 0.015) 72%);
+      border-bottom: 1px solid var(--hairline);
+    }
+    .lantern-card-head::after {
+      content: "";
+      position: absolute;
+      bottom: -1px;
+      left: 8%;
+      right: 8%;
+      height: 2px;
+      border-radius: 2px;
+      background: linear-gradient(90deg, transparent, var(--lc-color, var(--accent-blue)) 24%, var(--lc-color, var(--accent-blue)) 76%, transparent);
+      box-shadow: 0 0 8px var(--lc-halo, rgba(100, 150, 216, 0.44));
+      pointer-events: none;
+    }
+    .lantern-card-title {
+      font-size: var(--fs-h2);
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      font-feature-settings: "palt" 1;
+      color: #f6f4ee;
+      text-shadow: 0 0 10px var(--lc-halo-soft, rgba(100, 150, 216, 0.24));
+      display: flex;
+      align-items: center;
+      gap: var(--sp-2);
+      min-width: 0;
+    }
+    .lantern-ic {
+      position: relative;
+      width: 22px;
+      height: 22px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex: 0 0 22px;
+      color: var(--lc-color, var(--accent-blue));
+      z-index: 1;
+    }
+    .lantern-ic svg {
+      width: 18px;
+      height: 18px;
+      display: block;
+      filter: drop-shadow(0 0 6px var(--lc-halo, rgba(100, 150, 216, 0.44)));
+    }
+    .lantern-ic::after {
+      content: "";
+      position: absolute;
+      inset: -5px;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--lc-halo-soft, rgba(100, 150, 216, 0.22)) 0%, transparent 72%);
+      pointer-events: none;
+      z-index: -1;
+    }
+    .lantern-card-body {
+      padding: var(--card-pad);
+    }
+    .bar-fill.glow-bar {
+      box-shadow: 0 0 8px var(--bar-glow, rgba(100, 150, 216, 0.44));
+    }
+    .donut-stage {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .donut-stage::before {
+      content: "";
+      position: absolute;
+      inset: 14px;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--donut-halo, rgba(100, 150, 216, 0.16)) 0%, transparent 68%);
+      pointer-events: none;
+    }
+    .life-kpi-card {
+      padding: 0;
+      overflow: hidden;
+    }
+    .life-kpi-card .kpi-grid-3 {
+      border-top: none;
+      border-bottom: none;
+      margin-bottom: 0;
+    }
+    .life-kpi-card .kpi-box {
+      padding: 13px var(--sp-2);
+      background: radial-gradient(ellipse 90% 95% at 50% 100%, var(--kpi-halo-soft, rgba(100, 150, 216, 0.08)), transparent 74%);
+    }
+    .life-kpi-card .kpi-val {
+      text-shadow: 0 0 8px var(--kpi-halo, rgba(100, 150, 216, 0.30));
+    }
+    .stat-overall-row {
+      padding: 10px 10px 12px;
+      margin: -4px -4px 6px;
+      border-radius: var(--radius-sm);
+      background: radial-gradient(ellipse 80% 110% at 18% 50%, rgba(217, 185, 104, 0.14), rgba(14, 20, 34, 0.48) 76%);
+      border: 1px solid rgba(217, 185, 104, 0.34);
+    }
+
+    /* B) 評価サムネイル 5秒幻想クロスフェード＆光のベール */
+    .eval-carousel {
+      position: relative;
+      overflow: hidden;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--hairline-strong);
+      background: #0a0f1d;
+      flex: 0 0 auto;
+      cursor: zoom-in;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+    }
+    .eval-carousel.eval-thumb { width: 48px; height: 48px; flex: 0 0 48px; }
+    .rank-card.rank-top3 .eval-carousel.eval-thumb { width: 58px; height: 58px; flex: 0 0 58px; }
+    .rank-card:not(.rank-top3) .eval-carousel.eval-thumb { width: 44px; height: 44px; flex: 0 0 44px; }
+    .rank-card.score-100 .eval-carousel.eval-thumb {
+      border-color: var(--gold-border);
+      box-shadow: 0 0 10px -2px rgba(217, 185, 104, 0.34);
+    }
+    .eval-carousel.eval-thumb-sm { width: 42px; height: 42px; flex: 0 0 42px; border-radius: 6px; }
+    .eval-carousel .ec-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      will-change: opacity, transform, filter;
+    }
+    .eval-carousel .ec-active {
+      opacity: 1;
+      transform: scale(1);
+      filter: blur(0px);
+      z-index: 1;
+      transition: opacity 0.82s cubic-bezier(0.22, 1, 0.36, 1), transform 0.95s ease, filter 0.72s ease;
+    }
+    .eval-carousel .ec-next {
+      opacity: 0;
+      transform: scale(1.07);
+      filter: blur(3px);
+      z-index: 2;
+      pointer-events: none;
+      transition: opacity 0.82s cubic-bezier(0.22, 1, 0.36, 1), transform 0.95s cubic-bezier(0.16, 1, 0.3, 1), filter 0.78s ease;
+    }
+    .eval-carousel.is-transitioning .ec-active {
+      opacity: 0;
+      transform: scale(1.04);
+      filter: blur(2px);
+    }
+    .eval-carousel.is-transitioning .ec-next {
+      opacity: 1;
+      transform: scale(1);
+      filter: blur(0px);
+    }
+    .eval-carousel .ec-veil {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+      opacity: 0;
+      background:
+        radial-gradient(circle at 30% 25%, rgba(237, 208, 133, 0.45), transparent 58%),
+        radial-gradient(circle at 75% 78%, rgba(100, 150, 216, 0.36), transparent 60%),
+        linear-gradient(135deg, rgba(247, 232, 184, 0.16), rgba(101, 181, 212, 0.14));
+      mix-blend-mode: screen;
+    }
+    @keyframes ecVeilBloom {
+      0%   { opacity: 0; transform: scale(0.96); }
+      40%  { opacity: 0.62; transform: scale(1.03); }
+      100% { opacity: 0; transform: scale(1.08); }
+    }
+    .eval-carousel.is-transitioning .ec-veil {
+      animation: ecVeilBloom 0.88s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .eval-carousel .ec-dots {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 3px;
+      z-index: 4;
+      display: flex;
+      justify-content: center;
+      gap: 2.5px;
+      pointer-events: none;
+    }
+    .eval-carousel .ec-dot {
+      width: 3.5px;
+      height: 3.5px;
+      border-radius: 50%;
+      background: rgba(243, 241, 234, 0.42);
+      transition: transform 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+    }
+    .eval-carousel .ec-dot.on {
+      background: var(--accent-gold-hi);
+      transform: scale(1.25);
+      box-shadow: 0 0 5px rgba(237, 208, 133, 0.85);
+    }
+
+    /* C) 評価モーダル内：複数画像サムネイル管理グリッド（最大5枚） */
+    .eval-img-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+    .eval-img-slot {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--hairline-strong);
+      background: rgba(8, 12, 21, 0.72);
+      overflow: hidden;
+    }
+    .eval-img-slot.is-cover {
+      border-color: rgba(217, 185, 104, 0.62);
+      box-shadow: 0 0 8px -2px rgba(217, 185, 104, 0.35);
+    }
+    .eval-img-slot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      cursor: pointer;
+    }
+    .eval-slot-badge {
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      padding: 1px 4px;
+      border-radius: 4px;
+      background: rgba(8, 12, 22, 0.82);
+      border: 1px solid rgba(217, 185, 104, 0.55);
+      color: var(--accent-gold-hi);
+      font-size: 9px;
+      font-weight: 800;
+      line-height: 1.2;
+      pointer-events: none;
+    }
+    .eval-slot-del {
+      position: absolute;
+      top: 2px;
+      right: 2px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 1px solid rgba(243, 241, 234, 0.28);
+      background: rgba(8, 12, 22, 0.86);
+      color: #fca5a5;
+      font-size: 11px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+    }
+    .eval-slot-bar {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      display: flex;
+      background: rgba(6, 10, 18, 0.84);
+      border-top: 1px solid rgba(243, 241, 234, 0.14);
+    }
+    .eval-slot-mini-btn {
+      flex: 1;
+      border: none;
+      background: transparent;
+      color: var(--text-sub);
+      font-size: 9.5px;
+      font-weight: 700;
+      padding: 3px 1px;
+      cursor: pointer;
+      text-align: center;
+    }
+    .eval-slot-mini-btn + .eval-slot-mini-btn {
+      border-left: 1px solid rgba(243, 241, 234, 0.14);
+    }
+    .eval-slot-mini-btn:active { color: var(--accent-blue); }
+
+    /* D) タップ拡大ライトボックス（元比率保持・5秒幻想切替・スワイプ・左右ボタン） */
+    .lightbox-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 90;
+      background: rgba(4, 6, 12, 0.90);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--sp-4);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.22s ease, visibility 0.22s ease;
+    }
+    .lightbox-backdrop.open { opacity: 1; visibility: visible; pointer-events: auto; }
+    .lightbox-panel {
+      width: 100%;
+      max-width: 520px;
+      background: #101624;
+      border: 1px solid var(--hairline-strong);
+      border-radius: 14px;
+      overflow: hidden;
+      position: relative;
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.65);
+    }
+    .lightbox-panel::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 14%;
+      right: 14%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--accent-gold-hi) 24%, var(--accent-gold-hi) 76%, transparent);
+      box-shadow: 0 0 10px rgba(237, 208, 133, 0.45);
+      pointer-events: none;
+      z-index: 5;
+    }
+    .lightbox-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--hairline);
+    }
+    .lightbox-stage {
+      position: relative;
+      width: 100%;
+      height: min(62dvh, 420px);
+      background: #060911;
+      overflow: hidden;
+      touch-action: pan-y;
+    }
+    .lightbox-stage .ec-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      padding: 8px;
+    }
+    .lightbox-stage .ec-active {
+      opacity: 1;
+      transform: scale(1);
+      filter: blur(0px);
+      z-index: 1;
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.95s ease, filter 0.72s ease;
+    }
+    .lightbox-stage .ec-next {
+      opacity: 0;
+      transform: scale(1.04);
+      filter: blur(4px);
+      z-index: 2;
+      pointer-events: none;
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.95s cubic-bezier(0.16, 1, 0.3, 1), filter 0.78s ease;
+    }
+    .lightbox-stage.is-transitioning .ec-active { opacity: 0; transform: scale(1.02); filter: blur(3px); }
+    .lightbox-stage.is-transitioning .ec-next { opacity: 1; transform: scale(1); filter: blur(0px); }
+    .lightbox-stage .ec-veil {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+      opacity: 0;
+      background:
+        radial-gradient(circle at 28% 24%, rgba(237, 208, 133, 0.38), transparent 56%),
+        radial-gradient(circle at 74% 76%, rgba(100, 150, 216, 0.34), transparent 58%);
+      mix-blend-mode: screen;
+    }
+    .lightbox-stage.is-transitioning .ec-veil {
+      animation: ecVeilBloom 0.9s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    .lb-nav-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 4;
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid rgba(243, 241, 234, 0.24);
+      background: rgba(8, 12, 22, 0.74);
+      color: var(--text);
+      font-size: 18px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .lb-nav-btn.prev { left: 10px; }
+    .lb-nav-btn.next { right: 10px; }
+    .lb-nav-btn:active { border-color: var(--accent-gold-hi); color: var(--accent-gold-hi); }
+    .lightbox-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 14px;
+      border-top: 1px solid var(--hairline);
+    }
+    .lb-dots {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .lb-dot-btn {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      border: none;
+      padding: 0;
+      background: rgba(243, 241, 234, 0.28);
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+    .lb-dot-btn.on {
+      background: var(--accent-gold-hi);
+      transform: scale(1.25);
+      box-shadow: 0 0 8px rgba(237, 208, 133, 0.75);
+    }
+
+    /* E) インタラクティブ高画質トリミングモーダル */
+    .crop-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 95;
+      background: rgba(4, 6, 12, 0.88);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: var(--sp-3);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 0.2s ease, visibility 0.2s ease;
+    }
+    .crop-backdrop.open { opacity: 1; visibility: visible; pointer-events: auto; }
+    .crop-sheet {
+      width: 100%;
+      max-width: 440px;
+      max-height: 92dvh;
+      overflow-y: auto;
+      background: #121826;
+      border: 1px solid var(--hairline-strong);
+      border-radius: 14px;
+      padding: 14px;
+      position: relative;
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.65);
+    }
+    .crop-sheet::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 14%;
+      right: 14%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--accent-sky) 24%, var(--accent-sky) 76%, transparent);
+      box-shadow: 0 0 8px rgba(101, 181, 212, 0.48);
+    }
+    .crop-stage-wrap {
+      display: flex;
+      justify-content: center;
+      margin: 10px 0;
+    }
+    .crop-canvas {
+      width: min(304px, 80vw);
+      height: min(304px, 80vw);
+      border-radius: 10px;
+      border: 1px solid var(--hairline-strong);
+      background: #060912;
+      touch-action: none;
+      cursor: grab;
+      display: block;
+    }
+    .crop-canvas:active { cursor: grabbing; }
+
+    /* F) AMOLED Pure-Black 連動抑制（v3.5.0 追加分） */
+    body.amoled .lantern-card-head { background: transparent; }
+    body.amoled .lantern-card-head::after,
+    body.amoled .lantern-ic::after,
+    body.amoled .bar-fill.glow-bar,
+    body.amoled .lightbox-panel::before,
+    body.amoled .crop-sheet::before,
+    body.amoled .eval-carousel .ec-dot.on,
+    body.amoled .lb-dot-btn.on {
+      box-shadow: none;
+    }
+    body.amoled .lantern-ic::after,
+    body.amoled .donut-stage::before,
+    body.amoled .eval-carousel .ec-veil,
+    body.amoled .lightbox-stage .ec-veil {
+      display: none;
+    }
+    body.amoled .lantern-ic svg { filter: none; }
+    body.amoled .lantern-card-title,
+    body.amoled .life-kpi-card .kpi-val { text-shadow: none; }
+    body.amoled .life-kpi-card .kpi-box,
+    body.amoled .stat-overall-row { background: transparent; }
+
     /* #29 Full prefers-reduced-motion compliance */
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
@@ -2758,7 +3280,7 @@
         border: none !important;
       }
       .app-header, .bottom-nav, #hd2dDustCanvas, .film-grain, #bgPixelStage, .pixel-dock-wrap, #fgPixelStage,
-      .ptr-slot, .update-banner, .snackbar, .inline-status-bar, .btn, .more-btn, .hero-next-btn, .seg-bar, .pill-row {
+      .ptr-slot, .update-banner, .snackbar, .lightbox-backdrop, .crop-backdrop, .inline-status-bar, .btn, .more-btn, .hero-next-btn, .seg-bar, .pill-row {
         display: none !important;
       }
       .app-main { padding: 0 !important; }
@@ -2868,6 +3390,16 @@
     <div class="modal-sheet" id="modalSheet"></div>
   </div>
 
+  <!-- Evaluation Image Lightbox -->
+  <div class="lightbox-backdrop" id="lightboxBackdrop" aria-hidden="true">
+    <div class="lightbox-panel" id="lightboxPanel"></div>
+  </div>
+
+  <!-- Interactive Image Cropper -->
+  <div class="crop-backdrop" id="cropBackdrop" aria-hidden="true">
+    <div class="crop-sheet" id="cropSheet"></div>
+  </div>
+
   <!-- Snackbar -->
   <div class="snackbar" id="snackbar" role="status" aria-live="polite">
     <span id="snackText"></span>
@@ -2881,7 +3413,7 @@
     // =========================================================================
     // 1. 定数・ストレージキー・グローバル状態
     // =========================================================================
-    const APP_VERSION = '3.4.0';
+    const APP_VERSION = '3.5.0';
     const WALK_COLOR_DEFAULT = '#38bdf8';
     const WALK_COLOR_OTHER = '#fbbf24';
     const FIXED_WALK_WEIGHT_KG = 60; // 60-70kgの下限値固定（消費カロリー過大評価防止）
@@ -3052,7 +3584,7 @@
 
       // 評価
       evalSubTab: 'list',
-      evalCat: 'ゲーム',
+      evalCat: 'ALL',
       evalSort: 'score',
       evalSearch: '',
 
@@ -3094,47 +3626,643 @@
       }
     }
 
-    // 評価サムネイル自動正方形トリミング＋超軽量圧縮（120x120px・約3〜6KB）
-    function compressEvalImage(file) {
+    // =========================================================================
+    // 2B. 評価画像ユーティリティ（最大5枚・Googleドライブ高画質配信・トリミング・5秒幻想切替）
+    // =========================================================================
+    const MAX_EVAL_IMAGES = 5;
+
+    function parseEvalImages(raw) {
+      if (!raw) return [];
+      const s = String(raw).trim();
+      if (!s) return [];
+      if (s.startsWith('[')) {
+        try {
+          const arr = JSON.parse(s);
+          if (Array.isArray(arr)) {
+            return arr.map(v => String(v || '').trim()).filter(Boolean).slice(0, MAX_EVAL_IMAGES);
+          }
+        } catch (e) {}
+      }
+      return [s];
+    }
+
+    function serializeEvalImages(arr) {
+      const clean = (arr || []).map(v => String(v || '').trim()).filter(Boolean).slice(0, MAX_EVAL_IMAGES);
+      return clean.length ? JSON.stringify(clean) : '';
+    }
+
+    function getEvalImgUrls(entry, width = 480) {
+      const s = String(entry || '').trim();
+      if (!s) return { primary: '', fallback: '', isDrive: false };
+      if (s.startsWith('drv:')) {
+        const id = encodeURIComponent(s.slice(4));
+        return {
+          primary: `https://lh3.googleusercontent.com/d/${id}=w${width}`,
+          fallback: `https://drive.google.com/thumbnail?id=${id}&sz=w${width}`,
+          isDrive: true
+        };
+      }
+      return { primary: s, fallback: '', isDrive: false };
+    }
+
+    // Drive画像フォールバック（lh3失敗時にthumbnailエンドポイントへ自動切替）
+    document.addEventListener('error', (e) => {
+      const img = e.target;
+      if (!img || img.tagName !== 'IMG') return;
+      const fb = img.dataset && img.dataset.fallback;
+      if (fb && img.dataset.fbTried !== '1') {
+        img.dataset.fbTried = '1';
+        img.src = fb;
+        return;
+      }
+      if (img.classList.contains('ec-layer') || img.classList.contains('eval-thumb') || img.classList.contains('eval-thumb-sm')) {
+        img.classList.add('img-broken');
+      }
+    }, true);
+
+    function readFileAsDataUrl(file) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
         reader.onerror = () => reject(new Error('READ_ERROR'));
-        reader.onload = () => {
-          const img = new Image();
-          img.onerror = () => reject(new Error('IMG_DECODE_ERROR'));
-          img.onload = () => {
-            try {
-              const size = 120;
-              const cv = document.createElement('canvas');
-              cv.width = size;
-              cv.height = size;
-              const ctx = cv.getContext('2d');
-              const minSide = Math.min(img.width, img.height);
-              const sx = Math.floor((img.width - minSide) / 2);
-              const sy = Math.floor((img.height - minSide) / 2);
-              ctx.imageSmoothingEnabled = true;
-              ctx.imageSmoothingQuality = 'high';
-              ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
-
-              // WebP優先（軽量）、非対応ブラウザはJPEGへ自動フォールバック
-              let out = cv.toDataURL('image/webp', 0.72);
-              if (!out.startsWith('data:image/webp')) {
-                out = cv.toDataURL('image/jpeg', 0.72);
-              }
-              if (out.length > 14000) {
-                const mime = out.startsWith('data:image/webp') ? 'image/webp' : 'image/jpeg';
-                out = cv.toDataURL(mime, 0.52);
-              }
-              resolve(out);
-            } catch (err) {
-              reject(err);
-            }
-          };
-          img.src = reader.result;
-        };
+        reader.onload = () => resolve(reader.result);
         reader.readAsDataURL(file);
       });
     }
+
+    function loadImageForCanvas(src, tryCors = false) {
+      return new Promise((resolve, reject) => {
+        const img = new Image();
+        if (tryCors) img.crossOrigin = 'anonymous';
+        img.onerror = () => reject(new Error('IMG_LOAD_ERROR'));
+        img.onload = () => resolve(img);
+        img.src = src;
+      });
+    }
+
+    // 高画質エクスポート（元画像から直接切り出し・長辺最大960px・WebP 0.88／JPEG 0.88）
+    function exportHighResImage(img, cropRect = null, maxLongEdge = 960) {
+      const natW = img.naturalWidth || img.width;
+      const natH = img.naturalHeight || img.height;
+      const sx = cropRect ? Math.max(0, Math.min(natW - 1, cropRect.sx)) : 0;
+      const sy = cropRect ? Math.max(0, Math.min(natH - 1, cropRect.sy)) : 0;
+      const sw = cropRect ? Math.max(1, Math.min(natW - sx, cropRect.sw)) : natW;
+      const sh = cropRect ? Math.max(1, Math.min(natH - sy, cropRect.sh)) : natH;
+
+      const longEdge = Math.max(sw, sh);
+      const scale = longEdge > maxLongEdge ? (maxLongEdge / longEdge) : 1;
+      const outW = Math.max(1, Math.round(sw * scale));
+      const outH = Math.max(1, Math.round(sh * scale));
+
+      const cv = document.createElement('canvas');
+      cv.width = outW;
+      cv.height = outH;
+      const ctx = cv.getContext('2d');
+      ctx.imageSmoothingEnabled = true;
+      ctx.imageSmoothingQuality = 'high';
+      ctx.drawImage(img, sx, sy, sw, sh, 0, 0, outW, outH);
+
+      let out = cv.toDataURL('image/webp', 0.88);
+      if (!out.startsWith('data:image/webp')) {
+        out = cv.toDataURL('image/jpeg', 0.88);
+      }
+      if (out.length > 420000) {
+        const mime = out.startsWith('data:image/webp') ? 'image/webp' : 'image/jpeg';
+        out = cv.toDataURL(mime, 0.78);
+      }
+      return out;
+    }
+
+    // インタラクティブ高画質トリミングモーダル（1:1 / 元比率 / 4:3 / 16:9・ドラッグ＆ピンチ＆ズーム対応）
+    function openImageCropperModal(imgSrc, opts = {}) {
+      const { stepLabel = '', isRecrop = false } = opts;
+      return new Promise(async (resolve) => {
+        let img = null;
+        try {
+          const isExternal = /^https?:\/\//i.test(imgSrc);
+          img = await loadImageForCanvas(imgSrc, isExternal);
+        } catch (err) {
+          showSnack('画像の読み込みに失敗しました');
+          resolve(null);
+          return;
+        }
+
+        const natW = img.naturalWidth || img.width;
+        const natH = img.naturalHeight || img.height;
+        let ratioKey = '1:1';
+        let zoom = 1;
+        let offsetX = 0;
+        let offsetY = 0;
+        const STAGE_CSS = Math.min(304, Math.round(window.innerWidth * 0.80));
+        const BOX_MAX = Math.round(STAGE_CSS * 0.84);
+
+        const getRatioValue = () => {
+          if (ratioKey === '1:1') return 1;
+          if (ratioKey === '4:3') return 4 / 3;
+          if (ratioKey === '16:9') return 16 / 9;
+          return natW / Math.max(1, natH);
+        };
+
+        const getBoxDims = () => {
+          const r = getRatioValue();
+          if (r >= 1) return { bw: BOX_MAX, bh: Math.max(60, Math.round(BOX_MAX / r)) };
+          return { bw: Math.max(60, Math.round(BOX_MAX * r)), bh: BOX_MAX };
+        };
+
+        const clampOffsets = () => {
+          const { bw, bh } = getBoxDims();
+          const baseScale = Math.max(bw / natW, bh / natH);
+          const dispScale = baseScale * zoom;
+          const dw = natW * dispScale;
+          const dh = natH * dispScale;
+          const maxX = Math.max(0, (dw - bw) / 2);
+          const maxY = Math.max(0, (dh - bh) / 2);
+          offsetX = Math.max(-maxX, Math.min(maxX, offsetX));
+          offsetY = Math.max(-maxY, Math.min(maxY, offsetY));
+          return { bw, bh, dispScale, dw, dh };
+        };
+
+        const bd = document.getElementById('cropBackdrop');
+        const sheet = document.getElementById('cropSheet');
+        sheet.innerHTML = `
+          <div class="row-between" style="margin-bottom:8px;">
+            <div>
+              <div style="font-size:15px;font-weight:800;color:var(--text);">画像トリミング ${stepLabel ? `<span class="tiny num" style="color:var(--accent-sky);">${esc(stepLabel)}</span>` : ''}</div>
+              <div class="tiny">ドラッグで位置調整・ピンチ／スライダーで拡大縮小</div>
+            </div>
+            <button type="button" class="icon-btn" id="btnCropCancel" style="width:34px;height:34px;" aria-label="閉じる">✕</button>
+          </div>
+
+          <div class="pill-row" style="margin-bottom:6px;padding-bottom:2px;">
+            <button type="button" class="pill active" data-cratio="1:1">1:1 正方形</button>
+            <button type="button" class="pill" data-cratio="free">元比率</button>
+            <button type="button" class="pill" data-cratio="4:3">4:3</button>
+            <button type="button" class="pill" data-cratio="16:9">16:9</button>
+          </div>
+
+          <div class="crop-stage-wrap">
+            <canvas id="cropCanvas" class="crop-canvas"></canvas>
+          </div>
+
+          <div class="row-gap" style="margin-bottom:10px;">
+            <span class="tiny num" style="width:42px;" id="cropZoomVal">1.0×</span>
+            <input type="range" id="cropZoomRange" min="1" max="3" step="0.02" value="1" style="flex:1;" />
+            <button type="button" class="btn btn-xs btn-subtle" id="btnCropReset">リセット</button>
+          </div>
+
+          <div class="row-gap" style="gap:7px;">
+            <button type="button" class="btn btn-subtle btn-sm" id="btnCropSkip" style="flex:0 0 auto;">${isRecrop ? '中止' : 'スキップ'}</button>
+            <button type="button" class="btn btn-sky btn-sm" id="btnCropOriginal" style="flex:1;">そのまま採用</button>
+            <button type="button" class="btn btn-primary btn-sm" id="btnCropApply" style="flex:1.2;">この範囲で決定</button>
+          </div>
+        `;
+
+        bd.classList.add('open');
+        bd.setAttribute('aria-hidden', 'false');
+
+        const cv = sheet.querySelector('#cropCanvas');
+        const zoomIn = sheet.querySelector('#cropZoomRange');
+        const zoomLbl = sheet.querySelector('#cropZoomVal');
+        const dpr = Math.min(window.devicePixelRatio || 1, 3);
+        cv.width = Math.round(STAGE_CSS * dpr);
+        cv.height = Math.round(STAGE_CSS * dpr);
+        cv.style.width = STAGE_CSS + 'px';
+        cv.style.height = STAGE_CSS + 'px';
+
+        const drawCropStage = () => {
+          const { bw, bh, dw, dh } = clampOffsets();
+          const g = cv.getContext('2d');
+          g.setTransform(dpr, 0, 0, dpr, 0, 0);
+          g.clearRect(0, 0, STAGE_CSS, STAGE_CSS);
+          g.fillStyle = '#060912';
+          g.fillRect(0, 0, STAGE_CSS, STAGE_CSS);
+
+          const cx = STAGE_CSS / 2;
+          const cy = STAGE_CSS / 2;
+          const imgX = cx - dw / 2 + offsetX;
+          const imgY = cy - dh / 2 + offsetY;
+
+          g.imageSmoothingEnabled = true;
+          g.imageSmoothingQuality = 'high';
+          g.drawImage(img, imgX, imgY, dw, dh);
+
+          // 切り抜き外側のダークベール
+          const bx = Math.round(cx - bw / 2);
+          const by = Math.round(cy - bh / 2);
+          g.fillStyle = 'rgba(4, 7, 14, 0.64)';
+          g.fillRect(0, 0, STAGE_CSS, by);
+          g.fillRect(0, by + bh, STAGE_CSS, STAGE_CSS - (by + bh));
+          g.fillRect(0, by, bx, bh);
+          g.fillRect(bx + bw, by, STAGE_CSS - (bx + bw), bh);
+
+          // 三分割ガイド線
+          g.strokeStyle = 'rgba(243, 241, 234, 0.22)';
+          g.lineWidth = 1;
+          for (let i = 1; i <= 2; i++) {
+            const gx = bx + (bw * i) / 3;
+            const gy = by + (bh * i) / 3;
+            g.beginPath(); g.moveTo(gx, by); g.lineTo(gx, by + bh); g.stroke();
+            g.beginPath(); g.moveTo(bx, gy); g.lineTo(bx + bw, gy); g.stroke();
+          }
+
+          // 金色のトリミング枠
+          g.strokeStyle = '#edd085';
+          g.lineWidth = 1.6;
+          g.strokeRect(bx + 0.5, by + 0.5, bw - 1, bh - 1);
+          zoomLbl.textContent = zoom.toFixed(1) + '×';
+          zoomIn.value = String(zoom);
+        };
+
+        drawCropStage();
+
+        // マウス＆タッチ操作（ドラッグ移動＋2本指ピンチズーム＋ホイールズーム）
+        const activePointers = new Map();
+        let lastPanX = 0, lastPanY = 0;
+        let pinchStartDist = 0, pinchStartZoom = 1;
+
+        const getPinchDist = () => {
+          const pts = Array.from(activePointers.values());
+          if (pts.length < 2) return 0;
+          return Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y);
+        };
+
+        cv.addEventListener('pointerdown', (e) => {
+          cv.setPointerCapture(e.pointerId);
+          activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+          if (activePointers.size === 1) {
+            lastPanX = e.clientX; lastPanY = e.clientY;
+          } else if (activePointers.size === 2) {
+            pinchStartDist = getPinchDist();
+            pinchStartZoom = zoom;
+          }
+        });
+        cv.addEventListener('pointermove', (e) => {
+          if (!activePointers.has(e.pointerId)) return;
+          activePointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+          if (activePointers.size === 1) {
+            offsetX += (e.clientX - lastPanX);
+            offsetY += (e.clientY - lastPanY);
+            lastPanX = e.clientX; lastPanY = e.clientY;
+            drawCropStage();
+          } else if (activePointers.size === 2 && pinchStartDist > 0) {
+            const dist = getPinchDist();
+            zoom = Math.max(1, Math.min(3, pinchStartZoom * (dist / pinchStartDist)));
+            drawCropStage();
+          }
+        });
+        const endPtr = (e) => {
+          activePointers.delete(e.pointerId);
+          if (activePointers.size === 1) {
+            const rem = Array.from(activePointers.values())[0];
+            lastPanX = rem.x; lastPanY = rem.y;
+          }
+        };
+        cv.addEventListener('pointerup', endPtr);
+        cv.addEventListener('pointercancel', endPtr);
+        cv.addEventListener('wheel', (e) => {
+          e.preventDefault();
+          zoom = Math.max(1, Math.min(3, zoom - e.deltaY * 0.0015));
+          drawCropStage();
+        }, { passive: false });
+
+        zoomIn.addEventListener('input', () => {
+          zoom = Number(zoomIn.value) || 1;
+          drawCropStage();
+        });
+        sheet.querySelector('#btnCropReset').addEventListener('click', () => {
+          SFX.tap(); zoom = 1; offsetX = 0; offsetY = 0; drawCropStage();
+        });
+        sheet.querySelectorAll('[data-cratio]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            SFX.tap();
+            ratioKey = btn.dataset.cratio;
+            sheet.querySelectorAll('[data-cratio]').forEach(b => b.classList.toggle('active', b === btn));
+            zoom = 1; offsetX = 0; offsetY = 0;
+            drawCropStage();
+          });
+        });
+
+        const cleanupAndFinish = (val) => {
+          bd.classList.remove('open');
+          bd.setAttribute('aria-hidden', 'true');
+          sheet.innerHTML = '';
+          resolve(val);
+        };
+
+        sheet.querySelector('#btnCropCancel').addEventListener('click', () => { SFX.tap(); cleanupAndFinish(null); });
+        sheet.querySelector('#btnCropSkip').addEventListener('click', () => { SFX.tap(); cleanupAndFinish(null); });
+
+        sheet.querySelector('#btnCropOriginal').addEventListener('click', () => {
+          try {
+            SFX.tap();
+            const out = exportHighResImage(img, null, 960);
+            cleanupAndFinish(out);
+          } catch (err) {
+            showSnack('この画像は再選択してからトリミングしてください');
+            cleanupAndFinish(null);
+          }
+        });
+
+        sheet.querySelector('#btnCropApply').addEventListener('click', () => {
+          try {
+            SFX.success();
+            const { bw, bh, dispScale, dw, dh } = clampOffsets();
+            const sx = (dw / 2 - offsetX - bw / 2) / dispScale;
+            const sy = (dh / 2 - offsetY - bh / 2) / dispScale;
+            const sw = bw / dispScale;
+            const sh = bh / dispScale;
+            const out = exportHighResImage(img, { sx, sy, sw, sh }, 960);
+            cleanupAndFinish(out);
+          } catch (err) {
+            showSnack('この画像は再選択してからトリミングしてください');
+            cleanupAndFinish(null);
+          }
+        });
+      });
+    }
+
+    // 評価サムネイル 5秒幻想クロスフェード（光のベール）エンジン
+    const EvalCarousel = (() => {
+      const visibleSet = new Set();
+      let observer = null;
+      let timerId = null;
+
+      function ensureObserver() {
+        if (observer || !('IntersectionObserver' in window)) return;
+        observer = new IntersectionObserver((entries) => {
+          entries.forEach(ent => {
+            if (ent.isIntersecting) visibleSet.add(ent.target);
+            else visibleSet.delete(ent.target);
+          });
+        }, { threshold: 0.15 });
+      }
+
+      function advanceEl(el) {
+        if (!el || !el.isConnected) { visibleSet.delete(el); return; }
+        const itemId = el.dataset.evalCarousel;
+        const item = getRows('05_評価_進行').find(r => r.id === itemId);
+        if (!item) return;
+        const imgs = parseEvalImages(item.image_data);
+        if (imgs.length <= 1) return;
+
+        const curIdx = Number(el.dataset.imgIdx || 0) % imgs.length;
+        const nextIdx = (curIdx + 1) % imgs.length;
+        const w = Number(el.dataset.imgWidth || 360);
+        const urls = getEvalImgUrls(imgs[nextIdx], w);
+        const activeImg = el.querySelector('.ec-active');
+        const nextImg = el.querySelector('.ec-next');
+        if (!activeImg || !nextImg || !urls.primary) return;
+
+        const runSwap = () => {
+          if (!el.isConnected) return;
+          el.classList.add('is-transitioning');
+          el.dataset.imgIdx = String(nextIdx);
+          el.querySelectorAll('.ec-dot').forEach((d, i) => d.classList.toggle('on', i === nextIdx));
+
+          setTimeout(() => {
+            if (!el.isConnected) return;
+            activeImg.dataset.fbTried = '0';
+            activeImg.dataset.fallback = urls.fallback || '';
+            activeImg.src = nextImg.currentSrc || nextImg.src || urls.primary;
+            activeImg.classList.remove('img-broken');
+            el.classList.remove('is-transitioning');
+          }, 860);
+        };
+
+        nextImg.onload = runSwap;
+        nextImg.onerror = () => {
+          if (urls.fallback && nextImg.dataset.fbTried !== '1') {
+            nextImg.dataset.fbTried = '1';
+            nextImg.src = urls.fallback;
+          }
+        };
+        nextImg.dataset.fbTried = '0';
+        nextImg.dataset.fallback = urls.fallback || '';
+        nextImg.src = urls.primary;
+        if (nextImg.complete && nextImg.naturalWidth > 0) {
+          nextImg.onload = null;
+          runSwap();
+        }
+      }
+
+      function startTimer() {
+        if (timerId) return;
+        timerId = setInterval(() => {
+          if (document.hidden || prefersReducedMotion()) return;
+          const lb = document.getElementById('lightboxBackdrop');
+          if (lb && lb.classList.contains('open')) return;
+          const targets = visibleSet.size > 0
+            ? Array.from(visibleSet)
+            : Array.from(document.querySelectorAll('.eval-carousel[data-img-count]'));
+          targets.forEach(el => {
+            if (Number(el.dataset.imgCount || 0) > 1) advanceEl(el);
+          });
+        }, 5000);
+      }
+
+      function refresh(root = document) {
+        visibleSet.clear();
+        if (observer) observer.disconnect();
+        ensureObserver();
+        const nodes = root.querySelectorAll('.eval-carousel');
+        let hasMulti = false;
+        nodes.forEach(el => {
+          if (Number(el.dataset.imgCount || 0) > 1) {
+            hasMulti = true;
+            if (observer) observer.observe(el);
+            else visibleSet.add(el);
+          }
+        });
+        if (hasMulti) startTimer();
+      }
+
+      return { refresh };
+    })();
+
+    function renderEvalCarouselHtml(item, sizeCls = 'eval-thumb', imgWidth = 360) {
+      const imgs = parseEvalImages(item && item.image_data);
+      if (!imgs.length) return '';
+      const first = getEvalImgUrls(imgs[0], imgWidth);
+      const multi = imgs.length > 1;
+      return `
+        <div class="eval-carousel ${sizeCls}" data-eval-carousel="${esc(item.id)}" data-img-count="${imgs.length}" data-img-idx="0" data-img-width="${imgWidth}" title="タップで拡大表示">
+          <img class="ec-layer ec-active" src="${esc(first.primary)}" data-fallback="${esc(first.fallback)}" alt="" loading="lazy" decoding="async" />
+          ${multi ? `<img class="ec-layer ec-next" alt="" decoding="async" />` : ''}
+          ${multi ? `<span class="ec-veil" aria-hidden="true"></span>` : ''}
+          ${multi ? `<span class="ec-dots" aria-hidden="true">${imgs.map((_, i) => `<span class="ec-dot ${i === 0 ? 'on' : ''}"></span>`).join('')}</span>` : ''}
+        </div>
+      `;
+    }
+
+    // タップ拡大ライトボックス（切り抜き比率のまま表示・5秒幻想切替・スワイプ・左右ボタン）
+    let lightboxState = null;
+
+    function closeEvalLightbox() {
+      const bd = document.getElementById('lightboxBackdrop');
+      const panel = document.getElementById('lightboxPanel');
+      if (lightboxState && lightboxState.timer) {
+        clearInterval(lightboxState.timer);
+      }
+      lightboxState = null;
+      if (bd) {
+        bd.classList.remove('open');
+        bd.setAttribute('aria-hidden', 'true');
+      }
+      if (panel) panel.innerHTML = '';
+    }
+
+    function openEvalLightbox(item, startIdx = 0) {
+      const imgs = parseEvalImages(item && item.image_data);
+      if (!imgs.length) return;
+      SFX.page();
+      closeEvalLightbox();
+
+      const bd = document.getElementById('lightboxBackdrop');
+      const panel = document.getElementById('lightboxPanel');
+      let curIdx = Math.max(0, Math.min(imgs.length - 1, Number(startIdx) || 0));
+      let autoPlay = imgs.length > 1;
+      let busy = false;
+      const firstUrls = getEvalImgUrls(imgs[curIdx], 1000);
+      const catName = normalizeEvalCat(item.category);
+      const scText = item.status === '評価済' && item.score !== '' ? `${Math.round(Number(item.score) || 0)}点` : '進行中';
+
+      panel.innerHTML = `
+        <div class="lightbox-head">
+          <div style="min-width:0;flex:1;">
+            <div class="fit-line" style="font-size:14.5px;font-weight:800;color:var(--text);">${esc(item.title || '')}</div>
+            <div class="row-gap" style="gap:6px;margin-top:3px;">
+              <span class="tag" style="padding:1px 6px;font-size:10.5px;">${esc(catName)}</span>
+              <span class="tag ${Number(item.score) >= 100 ? 'tag-gold' : ''} num" style="padding:1px 6px;font-size:10.5px;">${esc(scText)}</span>
+              <span class="tiny num" id="lbCounter">${curIdx + 1} / ${imgs.length}</span>
+            </div>
+          </div>
+          <button type="button" class="icon-btn" id="btnCloseLb" style="width:36px;height:36px;flex-shrink:0;" aria-label="閉じる">✕</button>
+        </div>
+
+        <div class="lightbox-stage" id="lbStage">
+          <img class="ec-layer ec-active" id="lbImgActive" src="${esc(firstUrls.primary)}" data-fallback="${esc(firstUrls.fallback)}" alt="" />
+          ${imgs.length > 1 ? `<img class="ec-layer ec-next" id="lbImgNext" alt="" />` : ''}
+          ${imgs.length > 1 ? `<span class="ec-veil" aria-hidden="true"></span>` : ''}
+          ${imgs.length > 1 ? `<button type="button" class="lb-nav-btn prev" id="btnLbPrev" aria-label="前へ">‹</button>` : ''}
+          ${imgs.length > 1 ? `<button type="button" class="lb-nav-btn next" id="btnLbNext" aria-label="次へ">›</button>` : ''}
+        </div>
+
+        ${imgs.length > 1 ? `
+          <div class="lightbox-foot">
+            <div class="lb-dots" id="lbDots">
+              ${imgs.map((_, i) => `<button type="button" class="lb-dot-btn ${i === curIdx ? 'on' : ''}" data-lb-dot="${i}" aria-label="${i + 1}枚目"></button>`).join('')}
+            </div>
+            <button type="button" class="btn btn-xs btn-sky" id="btnLbAuto">5秒切替: ON</button>
+          </div>
+        ` : ''}
+      `;
+
+      bd.classList.add('open');
+      bd.setAttribute('aria-hidden', 'false');
+
+      const stage = panel.querySelector('#lbStage');
+      const imgA = panel.querySelector('#lbImgActive');
+      const imgB = panel.querySelector('#lbImgNext');
+      const counter = panel.querySelector('#lbCounter');
+      const autoBtn = panel.querySelector('#btnLbAuto');
+
+      const goTo = (nextIdx) => {
+        if (imgs.length <= 1 || busy) return;
+        const targetIdx = ((nextIdx % imgs.length) + imgs.length) % imgs.length;
+        if (targetIdx === curIdx) return;
+        busy = true;
+        const urls = getEvalImgUrls(imgs[targetIdx], 1000);
+        const runSwap = () => {
+          if (!stage.isConnected) return;
+          stage.classList.add('is-transitioning');
+          curIdx = targetIdx;
+          if (counter) counter.textContent = `${curIdx + 1} / ${imgs.length}`;
+          panel.querySelectorAll('[data-lb-dot]').forEach((d, i) => d.classList.toggle('on', i === curIdx));
+          setTimeout(() => {
+            if (!stage.isConnected) return;
+            imgA.dataset.fbTried = '0';
+            imgA.dataset.fallback = urls.fallback || '';
+            imgA.src = imgB.currentSrc || imgB.src || urls.primary;
+            imgA.classList.remove('img-broken');
+            stage.classList.remove('is-transitioning');
+            busy = false;
+          }, 860);
+        };
+        imgB.onload = runSwap;
+        imgB.onerror = () => {
+          if (urls.fallback && imgB.dataset.fbTried !== '1') {
+            imgB.dataset.fbTried = '1';
+            imgB.src = urls.fallback;
+          } else {
+            busy = false;
+          }
+        };
+        imgB.dataset.fbTried = '0';
+        imgB.dataset.fallback = urls.fallback || '';
+        imgB.src = urls.primary;
+        if (imgB.complete && imgB.naturalWidth > 0) {
+          imgB.onload = null;
+          runSwap();
+        }
+      };
+
+      const restartTimer = () => {
+        if (lightboxState && lightboxState.timer) clearInterval(lightboxState.timer);
+        if (!lightboxState) return;
+        lightboxState.timer = autoPlay ? setInterval(() => {
+          if (!document.hidden) goTo(curIdx + 1);
+        }, 5000) : null;
+      };
+
+      lightboxState = {
+        timer: null,
+        step: (delta) => { goTo(curIdx + delta); restartTimer(); }
+      };
+      restartTimer();
+
+      panel.querySelector('#btnCloseLb').addEventListener('click', () => { SFX.tap(); closeEvalLightbox(); });
+      if (imgs.length > 1) {
+        panel.querySelector('#btnLbPrev').addEventListener('click', () => { SFX.tap(); goTo(curIdx - 1); restartTimer(); });
+        panel.querySelector('#btnLbNext').addEventListener('click', () => { SFX.tap(); goTo(curIdx + 1); restartTimer(); });
+        panel.querySelectorAll('[data-lb-dot]').forEach(d => {
+          d.addEventListener('click', () => { SFX.tap(); goTo(Number(d.dataset.lbDot)); restartTimer(); });
+        });
+        autoBtn.addEventListener('click', () => {
+          SFX.tap();
+          autoPlay = !autoPlay;
+          autoBtn.textContent = autoPlay ? '5秒切替: ON' : '5秒切替: OFF';
+          restartTimer();
+        });
+        // ライトボックス内スワイプ切替
+        let swX = 0, swY = 0;
+        stage.addEventListener('touchstart', (e) => {
+          if (e.touches && e.touches.length === 1) { swX = e.touches[0].clientX; swY = e.touches[0].clientY; }
+        }, { passive: true });
+        stage.addEventListener('touchend', (e) => {
+          const ch = e.changedTouches && e.changedTouches[0];
+          if (!ch) return;
+          const dx = ch.clientX - swX, dy = ch.clientY - swY;
+          if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+            SFX.tap();
+            goTo(dx < 0 ? curIdx + 1 : curIdx - 1);
+            restartTimer();
+          }
+        }, { passive: true });
+      }
+    }
+
+    document.getElementById('lightboxBackdrop').addEventListener('click', (e) => {
+      if (e.target.id === 'lightboxBackdrop') closeEvalLightbox();
+    });
+
+    // グローバル委任：どの画面のサムネイル（一覧・進行中・統計）をタップしても拡大プレビューを開く
+    document.addEventListener('click', (e) => {
+      const car = e.target && e.target.closest('.eval-carousel');
+      if (!car) return;
+      e.stopPropagation();
+      const itemId = car.dataset.evalCarousel;
+      const item = getRows('05_評価_進行').find(r => r.id === itemId);
+      if (item) openEvalLightbox(item, Number(car.dataset.imgIdx || 0));
+    });
 
     // 摂津市リアルタイム天気取得（Open-Meteo無料API・30分キャッシュ・オフライン自動フォールバック）
     function mapWmoWeather(code, isDay) {
@@ -6001,10 +7129,27 @@
 
     function applyServerPayload(json) {
       if (json.settings) state.cache.settings = Object.assign({}, DEFAULT_SETTINGS, json.settings);
+      const hasDriveImages = Boolean(json.features && json.features.evalDriveImages);
+      state.gasSupportsEvalDrive = hasDriveImages;
       if (json.data) {
+        const prevEvalImgMap = {};
+        if (!hasDriveImages) {
+          getRows('05_評価_進行').forEach(r => {
+            if (r && r.id && r.image_data) prevEvalImgMap[r.id] = r.image_data;
+          });
+        }
         Object.keys(json.data).forEach(k => {
           if (k === '03_体重体脂肪') return;
-          state.cache.data[k] = json.data[k];
+          let rows = json.data[k];
+          if (k === '05_評価_進行' && !hasDriveImages && Array.isArray(rows)) {
+            rows = rows.map(r => {
+              if (r && r.id && !r.image_data && prevEvalImgMap[r.id]) {
+                return Object.assign({}, r, { image_data: prevEvalImgMap[r.id] });
+              }
+              return r;
+            });
+          }
+          state.cache.data[k] = rows;
         });
       }
       if (json.calendar) state.cache.calendar = json.calendar;
@@ -7696,8 +8841,47 @@
       });
     }
 
+
+    // 統一ランタンカード見出しビルダー（統計・歳月・積立・設定共通）
+    const LC_IC = {
+      stats:   '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 3a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h17a1 1 0 1 0 0-2H5V4a1 1 0 0 0-1-1zm3 9.5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1V18H7v-5.5zm5-4a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1V18h-4V8.5zm5-3a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1V18h-4V5.5z"/></svg>',
+      dist:    '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 6a1.5 1.5 0 0 1 1.5-1.5h13a1.5 1.5 0 1 1 0 3h-13A1.5 1.5 0 0 1 4 6zm0 6a1.5 1.5 0 0 1 1.5-1.5h9a1.5 1.5 0 1 1 0 3h-9A1.5 1.5 0 0 1 4 12zm0 6a1.5 1.5 0 0 1 1.5-1.5h5a1.5 1.5 0 1 1 0 3h-5A1.5 1.5 0 0 1 4 18z"/></svg>',
+      crown:   '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 18.5h18a1 1 0 0 0 .97-1.24l-2.1-8.5a1 1 0 0 0-1.64-.5l-3.45 3.1-2-4.65a1 1 0 0 0-1.84 0l-2 4.65-3.45-3.1a1 1 0 0 0-1.64.5l-2.1 8.5A1 1 0 0 0 3 18.5z"/></svg>',
+      clock:   '<svg viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2.5a9.5 9.5 0 1 0 0 19 9.5 9.5 0 0 0 0-19zm.9 4.5a.9.9 0 1 0-1.8 0v5c0 .3.15.58.4.75l3.2 2.1a.9.9 0 1 0 1-1.5l-2.8-1.84V7z"/></svg>',
+      flag:    '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 3a1 1 0 0 1 1 1v1h12.2a1 1 0 0 1 .85 1.53L16.9 10l2.15 3.47a1 1 0 0 1-.85 1.53H6v6a1 1 0 1 1-2 0V4a1 1 0 0 1 1-1z"/></svg>',
+      wallet:  '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 6a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v1.5h-4.5a3 3 0 0 0 0 6H20V18a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V6zm11.5 3.5H21v2h-5.5a1 1 0 1 1 0-2z"/></svg>',
+      tower:   '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.4l6.5 6.1a1 1 0 0 1 .32.73V20a1 1 0 0 1-1 1H6.18a1 1 0 0 1-1-1V9.23a1 1 0 0 1 .32-.73L12 2.4zm-2 10.6v2h4v-2h-4zm0 4v2h4v-2h-4z"/></svg>',
+      link:    '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M10.6 13.4a1 1 0 0 1 0-1.4l2.8-2.8a1 1 0 1 1 1.4 1.4l-2.8 2.8a1 1 0 0 1-1.4 0zm-4.2 4.2a4.5 4.5 0 0 1 0-6.36l2.12-2.12a4.5 4.5 0 0 1 6.36 0 1 1 0 1 1-1.41 1.41 2.5 2.5 0 0 0-3.54 0L7.8 12.65a2.5 2.5 0 0 0 3.54 3.54l.7-.71a1 1 0 1 1 1.42 1.41l-.71.71a4.5 4.5 0 0 1-6.36 0zm11.2-11.2a4.5 4.5 0 0 1 0 6.36l-2.12 2.12a4.5 4.5 0 0 1-6.36 0 1 1 0 1 1 1.41-1.41 2.5 2.5 0 0 0 3.54 0l2.12-2.12a2.5 2.5 0 0 0-3.54-3.54l-.7.71a1 1 0 0 1-1.42-1.41l.71-.71a4.5 4.5 0 0 1 6.36 0z"/></svg>',
+      spark:   '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.4 6.2L21 10.5l-6.6 2.3L12 19l-2.4-6.2L3 10.5l6.6-2.3L12 2zm6.5 13l1.1 2.9 2.9 1.1-2.9 1.1-1.1 2.9-1.1-2.9-2.9-1.1 2.9-1.1 1.1-2.9z"/></svg>',
+      sliders: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 4a1 1 0 0 1 1 1v4h2v2H4V9h1V5a1 1 0 0 1 0-1zm0 9h2v6a1 1 0 1 1-2 0v-6zm6-9a1 1 0 0 1 1 1v8h2v2h-4v-2h1V5a1 1 0 0 1 0-1zm0 13h2v2a1 1 0 1 1-2 0v-2zm6-13a1 1 0 0 1 1 1v2h2v2h-4V7h1V5a1 1 0 0 1 0-1zm0 7h2v8a1 1 0 1 1-2 0v-8z"/></svg>',
+      layout:  '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v4H4V5zm0 6h7v10H6a2 2 0 0 1-2-2v-8zm9 0h7v8a2 2 0 0 1-2 2h-5V11z"/></svg>',
+      backup:  '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 3a1 1 0 0 1 1 1v8.6l2.3-2.3a1 1 0 1 1 1.4 1.42l-4 4a1 1 0 0 1-1.4 0l-4-4a1 1 0 0 1 1.4-1.42L11 12.6V4a1 1 0 0 1 1-1zM4 16a1 1 0 0 1 1 1v2h14v-2a1 1 0 1 1 2 0v3a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1z"/></svg>',
+      shield:  '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.4l7.5 3.2v5.9c0 4.8-3.2 8.2-7.5 10.1-4.3-1.9-7.5-5.3-7.5-10.1V5.6L12 2.4z"/></svg>'
+    };
+
+    function wrapLanternCard(title, bodyHtml, opts = {}) {
+      const col = opts.color || '#6496d8';
+      const halo = opts.halo || 'rgba(100, 150, 216, 0.44)';
+      const soft = opts.soft || 'rgba(100, 150, 216, 0.20)';
+      const icon = opts.icon || LC_IC.stats;
+      const right = opts.right || '';
+      const extraCls = opts.cls || '';
+      return `
+        <section class="card lantern-card ${extraCls}" style="--lc-color:${col};--lc-halo:${halo};--lc-halo-soft:${soft};">
+          <div class="lantern-card-head">
+            <h2 class="lantern-card-title" style="margin:0;">
+              <span class="lantern-ic">${icon}</span>
+              <span class="fit-line">${esc(title)}</span>
+            </h2>
+            ${right ? `<div class="row-gap" style="gap:6px;flex:0 0 auto;">${right}</div>` : ''}
+          </div>
+          <div class="lantern-card-body">${bodyHtml}</div>
+        </section>
+      `;
+    }
+
     // =========================================================================
-    // 10. 評価タブ（好評デザイン維持＋100点ホログラム＋ファンファーレSE）
+    // 10. 評価タブ（ALL追加・最大5枚Drive画像・5秒幻想切替・トリミング・統計ランタンUI）
     // =========================================================================
     function getTierMeta(score) {
       const s = Number(score) || 0;
@@ -7715,15 +8899,18 @@
 
     function renderEval(main) {
       const allItems = getRows('05_評価_進行');
+      const evalPills = ['ALL', ...EVAL_CATEGORIES];
+      if (!evalPills.includes(state.evalCat)) state.evalCat = 'ALL';
+      const isAll = state.evalCat === 'ALL';
       let bodyHtml = '';
 
       if (state.evalSubTab === 'list') {
         const filtered = allItems
-          .filter(r => r.status === '評価済' && normalizeEvalCat(r.category) === state.evalCat)
+          .filter(r => r.status === '評価済' && (isAll || normalizeEvalCat(r.category) === state.evalCat))
           .filter(r => {
             if (!state.evalSearch) return true;
             const q = state.evalSearch.toLowerCase();
-            return `${r.title} ${r.work_title} ${r.volume} ${r.quote} ${r.memo}`.toLowerCase().includes(q);
+            return `${r.title} ${r.category} ${r.work_title} ${r.volume} ${r.quote} ${r.memo}`.toLowerCase().includes(q);
           });
 
         const isScoreSort = state.evalSort === 'score';
@@ -7737,7 +8924,6 @@
         });
 
         let lastScore = null, lastRank = 0, lastTierKey = null;
-        const catColor = CAT_COLORS[state.evalCat] || 'var(--accent-blue)';
 
         const cardsHtml = list.map((item, idx) => {
           const sc = Math.round(Number(item.score) || 0);
@@ -7754,20 +8940,27 @@
             }
           }
 
-          const isPerson = normalizeEvalCat(item.category) === '人物';
+          const itemCat = normalizeEvalCat(item.category);
+          const catColor = CAT_COLORS[itemCat] || 'var(--accent-blue)';
+          const isPerson = itemCat === '人物';
           const charSub = isPerson
             ? [item.work_title ? `作品: ${item.work_title}` : '', item.volume ? `（${item.volume}）` : ''].filter(Boolean).join(' ')
             : '';
           const itemQuotes = isPerson ? splitEvalQuotes(item.quote) : [];
 
-          const thumbHtml = item.image_data ? `<img class="eval-thumb" src="${esc(item.image_data)}" alt="" loading="lazy" decoding="async" onerror="this.classList.add('img-broken');this.removeAttribute('src');" />` : '';
+          const thumbHtml = renderEvalCarouselHtml(item, 'eval-thumb', 320);
           const isTop3 = isScoreSort && (rank <= 3 || sc === 100);
+          const catBadgeHtml = isAll
+            ? `<span class="tag" style="padding:1px 6px;font-size:10px;margin-bottom:3px;border-color:${catColor}66;color:${catColor};">${esc(itemCat)}</span>`
+            : '';
+
           return `${sep}
             <div class="rank-card ${isTop3 ? 'rank-top3' : ''} ${sc === 100 ? 'score-100 holo-card' : ''}" style="border-left-color:${sc === 100 ? 'var(--gold)' : catColor};" data-edit-eval="${esc(item.id)}">
               ${sc === 100 ? '<div class="holo-sheen"></div>' : ''}
               ${isScoreSort ? `<div class="rank-num num">${sc === 100 ? crownSvg() + ' ' : ''}${rank}位</div>` : ''}
               ${thumbHtml}
               <div style="flex:1;min-width:0;overflow:hidden;">
+                ${catBadgeHtml}
                 <div class="clamp-2 rank-title" style="font-weight:700;font-size:14.5px;">${highlightMatch(item.title, state.evalSearch)}</div>
                 ${charSub ? `<div class="tiny fit-line" style="margin-top:2px;">${esc(charSub)}</div>` : ''}
                 ${!isScoreSort && item.completed_at ? `<div class="tiny num fit-line" style="margin-top:2px;">${esc(formatDateJp(item.completed_at))}</div>` : ''}
@@ -7781,43 +8974,46 @@
 
         bodyHtml = `
           <div class="pill-row" style="margin-bottom:9px;">
-            ${EVAL_CATEGORIES.map(c => `<button class="pill ${state.evalCat === c ? 'active' : ''}" data-ecat="${esc(c)}">${esc(c)}</button>`).join('')}
+            ${evalPills.map(c => `<button class="pill ${state.evalCat === c ? 'active' : ''}" data-ecat="${esc(c)}">${esc(c)}</button>`).join('')}
           </div>
           <div class="row-gap" style="margin-bottom:9px;">
-            <input type="text" id="evalSearchInput" placeholder="${esc(state.evalCat)}内を検索" value="${esc(state.evalSearch)}" />
+            <input type="text" id="evalSearchInput" placeholder="${isAll ? 'ALL（全ジャンル）を検索' : esc(state.evalCat) + '内を検索'}" value="${esc(state.evalSearch)}" />
             <button class="btn btn-primary" id="btnAddEval" style="flex:0 0 auto;">+ 追加</button>
           </div>
           <div class="row-between" style="margin-bottom:6px;">
-            <span class="tiny num">${esc(state.evalCat)}：全${list.length}件</span>
+            <span class="tiny num">${isAll ? 'ALL（全ジャンル総合）' : esc(state.evalCat)}：全${list.length}件</span>
             <button class="btn btn-xs btn-sky" id="btnEvalSortToggle">${isScoreSort ? '点数順 ↓' : '新着順 ↓'}</button>
           </div>
-          ${cardsHtml || renderEmptyState(`「${state.evalCat}」の評価なし`, '「+ 追加」から最初の1件を登録できます')}
+          ${cardsHtml || renderEmptyState(isAll ? '評価データなし' : `「${state.evalCat}」の評価なし`, '「+ 追加」から最初の1件を登録できます')}
         `;
       } else if (state.evalSubTab === 'ongoing') {
         const list = allItems
-          .filter(r => r.status === '現在進行形' && normalizeEvalCat(r.category) === state.evalCat)
+          .filter(r => r.status === '現在進行形' && (isAll || normalizeEvalCat(r.category) === state.evalCat))
           .sort((a, b) => String(b.updated_at || '').localeCompare(String(a.updated_at || '')));
         const today = todayStr();
 
         bodyHtml = `
           <div class="pill-row" style="margin-bottom:9px;">
-            ${EVAL_CATEGORIES.map(c => `<button class="pill ${state.evalCat === c ? 'active' : ''}" data-ecat="${esc(c)}">${esc(c)}</button>`).join('')}
+            ${evalPills.map(c => `<button class="pill ${state.evalCat === c ? 'active' : ''}" data-ecat="${esc(c)}">${esc(c)}</button>`).join('')}
           </div>
           <div class="row-between" style="margin-bottom:9px;">
-            <span class="muted num">${esc(state.evalCat)} の現在進行形：${list.length}件</span>
+            <span class="muted num">${isAll ? 'ALL（全ジャンル）' : esc(state.evalCat)} の現在進行形：${list.length}件</span>
             <button class="btn btn-primary btn-sm" id="btnAddOngoing">+ 進行中を追加</button>
           </div>
           ${list.length ? list.map(item => {
             const baseDate = String(item.updated_at || item.completed_at || today).slice(0, 10);
             const elapsed = Math.max(0, daysBetween(baseDate, today));
+            const itemCat = normalizeEvalCat(item.category);
+            const catColor = CAT_COLORS[itemCat] || 'var(--accent-blue)';
+            const thumbHtml = renderEvalCarouselHtml(item, 'eval-thumb', 320);
             return `
-              <div class="card" style="margin-bottom:9px;">
-                <div class="row-between" style="margin-bottom:5px;">
-                  <span class="tag">${esc(normalizeEvalCat(item.category))}</span>
+              <div class="card" style="margin-bottom:10px;border-left:3px solid ${catColor};">
+                <div class="row-between" style="margin-bottom:6px;">
+                  <span class="tag" style="border-color:${catColor}66;color:${catColor};">${esc(itemCat)}</span>
                   <span class="tiny num">最終更新から ${elapsed}日経過</span>
                 </div>
                 <div class="row-gap" style="align-items:flex-start;gap:10px;cursor:pointer;" data-edit-eval="${esc(item.id)}">
-                  ${item.image_data ? `<img class="eval-thumb" src="${esc(item.image_data)}" alt="" loading="lazy" decoding="async" onerror="this.classList.add('img-broken');this.removeAttribute('src');" />` : ''}
+                  ${thumbHtml}
                   <div style="min-width:0;flex:1;overflow:hidden;">
                     <div class="clamp-2" style="font-weight:700;font-size:15px;">${esc(item.title)}</div>
                     ${item.memo ? `<div class="muted eval-memo" style="margin-top:5px;white-space:pre-wrap;word-break:break-word;">${esc(item.memo)}</div>` : ''}
@@ -7829,17 +9025,17 @@
                 </div>
               </div>
             `;
-          }).join('') : renderEmptyState(`「${state.evalCat}」の進行中なし`, 'プレイ中・視聴中の作品を登録できます')}
+          }).join('') : renderEmptyState(isAll ? '進行中の作品なし' : `「${state.evalCat}」の進行中なし`, 'プレイ中・視聴中の作品を登録できます')}
         `;
       } else {
         const rated = allItems.filter(r => r.status === '評価済');
         const bands = [
-          { label: '100点', min: 100, max: 100, color: 'var(--gold)' },
-          { label: '95〜99点', min: 95, max: 99, color: 'var(--accent-blue)' },
-          { label: '90〜94点', min: 90, max: 94, color: 'var(--accent-green)' },
-          { label: '80〜89点', min: 80, max: 89, color: '#a78bfa' },
-          { label: '70〜79点', min: 70, max: 79, color: 'var(--text-sub)' },
-          { label: '69点以下', min: 0, max: 69, color: 'var(--text-mute)' }
+          { label: '100点',    min: 100, max: 100, color: 'var(--gold)',          glow: 'rgba(217, 185, 104, 0.50)' },
+          { label: '95〜99点', min: 95,  max: 99,  color: 'var(--accent-blue)',   glow: 'rgba(100, 150, 216, 0.48)' },
+          { label: '90〜94点', min: 90,  max: 94,  color: 'var(--accent-green)',  glow: 'rgba(90, 184, 140, 0.48)' },
+          { label: '80〜89点', min: 80,  max: 89,  color: 'var(--accent-purple)', glow: 'rgba(162, 143, 214, 0.46)' },
+          { label: '70〜79点', min: 70,  max: 79,  color: 'var(--text-sub)',      glow: 'rgba(212, 210, 201, 0.28)' },
+          { label: '69点以下', min: 0,   max: 69,  color: 'var(--text-mute)',     glow: 'rgba(157, 164, 179, 0.22)' }
         ];
         const bandCounts = bands.map(b => rated.filter(r => {
           const s = Number(r.score) || 0;
@@ -7847,68 +9043,111 @@
         }).length);
         const maxBand = Math.max(1, ...bandCounts);
 
-        bodyHtml = `
-          <div class="card">
-            <div class="card-title" style="margin-bottom:10px;">カテゴリー別件数・平均点</div>
-            ${EVAL_CATEGORIES.map(cat => {
-              const items = rated.filter(r => normalizeEvalCat(r.category) === cat);
-              const avg = items.length ? (items.reduce((s, r) => s + (Number(r.score) || 0), 0) / items.length).toFixed(1) : '—';
-              return `
-                <div class="event-row">
-                  <div class="row-gap">
-                    <span class="cal-dot" style="background:${CAT_COLORS[cat]};width:9px;height:9px;"></span>
-                    <span style="font-weight:700;">${esc(cat)}</span>
-                  </div>
-                  <div class="num">
-                    <span class="muted">${items.length}件</span>
-                    <span style="font-weight:800;margin-left:10px;">平均 ${avg}</span>
-                  </div>
-                </div>
-              `;
-            }).join('')}
-          </div>
+        const allRanked = [...rated].sort((a, b) => (Number(b.score) || 0) - (Number(a.score) || 0) || String(a.title || '').localeCompare(String(b.title || ''), 'ja'));
+        const overallTop = allRanked[0] || null;
+        const overallScore = overallTop ? Math.round(Number(overallTop.score) || 0) : 0;
+        const overallTies = overallTop ? allRanked.filter(x => Math.round(Number(x.score) || 0) === overallScore) : [];
+        const overallAvg = rated.length ? (rated.reduce((s, r) => s + (Number(r.score) || 0), 0) / rated.length).toFixed(1) : '—';
 
-          <div class="card">
-            <div class="card-title" style="margin-bottom:10px;">点数帯分布（全${rated.length}件）</div>
-            ${bands.map((b, i) => {
-              const cnt = bandCounts[i];
-              const pct = Math.round((cnt / maxBand) * 100);
-              return `
-                <div style="margin-bottom:10px;">
-                  <div class="row-between tiny num" style="margin-bottom:4px;">
-                    <span style="font-weight:700;">${esc(b.label)}</span>
-                    <span>${cnt}件</span>
-                  </div>
-                  <div class="bar-track"><div class="bar-fill" style="width:${pct}%;background:${b.color};"></div></div>
-                </div>
-              `;
-            }).join('')}
+        const catStatsBody = `
+          <div class="event-row" style="padding-top:0;">
+            <div class="row-gap">
+              <span class="cal-dot" style="background:var(--accent-gold-hi);width:9px;height:9px;box-shadow:0 0 6px rgba(237,208,133,0.6);"></span>
+              <span style="font-weight:800;color:var(--accent-gold-hi);">ALL（全ジャンル）</span>
+            </div>
+            <div class="num">
+              <span class="muted">${rated.length}件</span>
+              <span style="font-weight:800;margin-left:10px;color:var(--accent-gold-hi);">平均 ${overallAvg}</span>
+            </div>
           </div>
-
-          <div class="card">
-            <div class="card-title" style="margin-bottom:10px;">各カテゴリー1位まとめ</div>
-            ${EVAL_CATEGORIES.map(cat => {
-              const items = rated.filter(r => normalizeEvalCat(r.category) === cat)
-                .sort((a, b) => (Number(b.score) || 0) - (Number(a.score) || 0) || String(a.title || '').localeCompare(String(b.title || ''), 'ja'));
-              const top = items[0];
-              if (!top) return `<div class="event-row"><span class="muted">${esc(cat)}</span><span class="tiny">未登録</span></div>`;
-              const topScore = Math.round(Number(top.score) || 0);
-              const ties = items.filter(x => Math.round(Number(x.score) || 0) === topScore);
-              return `
-                <div class="event-row">
-                  <div class="row-gap" style="min-width:0;flex:1;overflow:hidden;gap:9px;">
-                    ${top.image_data ? `<img class="eval-thumb-sm" src="${esc(top.image_data)}" alt="" loading="lazy" decoding="async" onerror="this.classList.add('img-broken');this.removeAttribute('src');" />` : ''}
-                    <div style="min-width:0;flex:1;overflow:hidden;">
-                      <div class="tiny">${esc(cat)}</div>
-                      <div class="fit-line" style="font-weight:700;margin-top:2px;">${esc(top.title)}${ties.length > 1 ? ` ほか${ties.length - 1}件` : ''}</div>
-                    </div>
-                  </div>
-                  <span class="tag num ${topScore === 100 ? 'tag-gold' : ''}">${topScore}点</span>
+          ${EVAL_CATEGORIES.map(cat => {
+            const items = rated.filter(r => normalizeEvalCat(r.category) === cat);
+            const avg = items.length ? (items.reduce((s, r) => s + (Number(r.score) || 0), 0) / items.length).toFixed(1) : '—';
+            return `
+              <div class="event-row">
+                <div class="row-gap">
+                  <span class="cal-dot" style="background:${CAT_COLORS[cat]};width:9px;height:9px;"></span>
+                  <span style="font-weight:700;">${esc(cat)}</span>
                 </div>
-              `;
-            }).join('')}
-          </div>
+                <div class="num">
+                  <span class="muted">${items.length}件</span>
+                  <span style="font-weight:800;margin-left:10px;">平均 ${avg}</span>
+                </div>
+              </div>
+            `;
+          }).join('')}
         `;
+
+        const distBody = bands.map((b, i) => {
+          const cnt = bandCounts[i];
+          const pct = Math.round((cnt / maxBand) * 100);
+          return `
+            <div style="margin-bottom:${i === bands.length - 1 ? '0' : '11px'};">
+              <div class="row-between tiny num" style="margin-bottom:5px;">
+                <span style="font-weight:700;color:${cnt > 0 ? 'var(--text)' : 'var(--text-mute)'};">${esc(b.label)}</span>
+                <span style="color:${cnt > 0 ? 'var(--text-sub)' : 'var(--text-mute)'};">${cnt}件</span>
+              </div>
+              <div class="bar-track"><div class="bar-fill ${cnt > 0 ? 'glow-bar' : ''}" style="width:${pct}%;background:${b.color};--bar-glow:${b.glow};"></div></div>
+            </div>
+          `;
+        }).join('');
+
+        const overallTopRow = overallTop ? `
+          <div class="stat-overall-row">
+            <div class="row-between" style="gap:10px;">
+              <div class="row-gap" style="min-width:0;flex:1;overflow:hidden;gap:10px;">
+                ${renderEvalCarouselHtml(overallTop, 'eval-thumb-sm', 240)}
+                <div style="min-width:0;flex:1;overflow:hidden;">
+                  <div class="row-gap" style="gap:5px;margin-bottom:2px;">
+                    <span class="tag tag-gold" style="padding:1px 6px;font-size:10px;">${crownSvg()} 総合1位（ALL）</span>
+                    <span class="tiny">${esc(normalizeEvalCat(overallTop.category))}</span>
+                  </div>
+                  <div class="fit-line" style="font-weight:800;font-size:14.5px;color:var(--accent-gold-hi);">${esc(overallTop.title)}${overallTies.length > 1 ? ` ほか${overallTies.length - 1}件` : ''}</div>
+                </div>
+              </div>
+              <span class="tag num tag-gold">${overallScore}点</span>
+            </div>
+          </div>
+        ` : `<div class="event-row" style="padding-top:0;"><span class="muted">総合1位（ALL）</span><span class="tiny">未登録</span></div>`;
+
+        const topSummaryBody = `
+          ${overallTopRow}
+          ${EVAL_CATEGORIES.map(cat => {
+            const items = rated.filter(r => normalizeEvalCat(r.category) === cat)
+              .sort((a, b) => (Number(b.score) || 0) - (Number(a.score) || 0) || String(a.title || '').localeCompare(String(b.title || ''), 'ja'));
+            const top = items[0];
+            if (!top) return `<div class="event-row"><span class="muted">${esc(cat)}</span><span class="tiny">未登録</span></div>`;
+            const topScore = Math.round(Number(top.score) || 0);
+            const ties = items.filter(x => Math.round(Number(x.score) || 0) === topScore);
+            return `
+              <div class="event-row">
+                <div class="row-gap" style="min-width:0;flex:1;overflow:hidden;gap:9px;">
+                  ${renderEvalCarouselHtml(top, 'eval-thumb-sm', 240)}
+                  <div style="min-width:0;flex:1;overflow:hidden;">
+                    <div class="tiny" style="color:${CAT_COLORS[cat]};font-weight:700;">${esc(cat)}</div>
+                    <div class="fit-line" style="font-weight:700;margin-top:2px;">${esc(top.title)}${ties.length > 1 ? ` ほか${ties.length - 1}件` : ''}</div>
+                  </div>
+                </div>
+                <span class="tag num ${topScore === 100 ? 'tag-gold' : ''}">${topScore}点</span>
+              </div>
+            `;
+          }).join('')}
+        `;
+
+        bodyHtml =
+          wrapLanternCard('カテゴリー別件数・平均点', catStatsBody, {
+            icon: LC_IC.stats,
+            color: '#6496d8', halo: 'rgba(100, 150, 216, 0.44)', soft: 'rgba(100, 150, 216, 0.20)',
+            right: `<span class="count-pill num">${rated.length}件</span>`
+          }) +
+          wrapLanternCard(`点数帯分布（全${rated.length}件）`, distBody, {
+            icon: LC_IC.dist,
+            color: '#a28fd6', halo: 'rgba(162, 143, 214, 0.44)', soft: 'rgba(162, 143, 214, 0.20)'
+          }) +
+          wrapLanternCard('各カテゴリー1位まとめ', topSummaryBody, {
+            icon: LC_IC.crown,
+            color: '#edd085', halo: 'rgba(237, 208, 133, 0.46)', soft: 'rgba(237, 208, 133, 0.20)'
+          });
       }
 
       main.innerHTML = `
@@ -7931,13 +9170,15 @@
       const sortBtn = main.querySelector('#btnEvalSortToggle');
       if (sortBtn) sortBtn.addEventListener('click', () => { SFX.tap(); state.evalSort = state.evalSort === 'score' ? 'newest' : 'score'; render(); });
 
+      const defaultAddCat = isAll ? 'ゲーム' : state.evalCat;
       const addEv = main.querySelector('#btnAddEval');
-      if (addEv) addEv.addEventListener('click', () => { SFX.tap(); openEvalModal(null, '評価済', state.evalCat); });
+      if (addEv) addEv.addEventListener('click', () => { SFX.tap(); openEvalModal(null, '評価済', defaultAddCat); });
       const addOn = main.querySelector('#btnAddOngoing');
-      if (addOn) addOn.addEventListener('click', () => { SFX.tap(); openEvalModal(null, '現在進行形', state.evalCat); });
+      if (addOn) addOn.addEventListener('click', () => { SFX.tap(); openEvalModal(null, '現在進行形', defaultAddCat); });
 
       main.querySelectorAll('[data-edit-eval]').forEach(el => {
-        el.addEventListener('click', () => {
+        el.addEventListener('click', (e) => {
+          if (e.target && e.target.closest('.eval-carousel')) return;
           const item = allItems.find(x => x.id === el.dataset.editEval);
           if (item) openEvalModal(item);
         });
@@ -7952,12 +9193,14 @@
 
     function openEvalModal(existing = null, defaultStatus = '評価済', defaultCat = 'ゲーム', isCompleting = false, prefillTitle = '') {
       const status = existing ? existing.status : defaultStatus;
-      const cat = normalizeEvalCat(existing ? existing.category : defaultCat);
+      const rawCat = existing ? existing.category : defaultCat;
+      const cat = EVAL_CATEGORIES.includes(normalizeEvalCat(rawCat)) ? normalizeEvalCat(rawCat) : 'ゲーム';
       const draftKey = existing ? null : `eval_memo_${status}`;
       const existingWorks = Array.from(new Set(
         getRows('05_評価_進行').filter(r => normalizeEvalCat(r.category) !== '人物' && r.title).map(r => r.title)
       ));
       const initQuotes = splitEvalQuotes(existing?.quote || '');
+      const initImages = parseEvalImages(existing?.image_data);
 
       openModal(isCompleting ? '完了して評価を登録' : (existing ? '評価・進行を編集' : (status === '現在進行形' ? '現在進行形を追加' : '評価を追加')), `
         <div class="row-gap">
@@ -8004,19 +9247,19 @@
           </div>
         </div>
         <div class="field">
-          <label class="field-label">サムネイル画像（任意）</label>
-          <div class="eval-img-picker">
-            <div class="eval-img-preview" id="evImgPreview">
-              ${existing?.image_data ? `<img src="${esc(existing.image_data)}" alt="" />` : '未設定'}
-            </div>
-            <div class="row-gap" style="flex:1;min-width:0;gap:6px;flex-wrap:wrap;">
-              <label class="btn btn-xs btn-sky" style="cursor:pointer;">
-                画像を選択
-                <input type="file" id="evImgFile" accept="image/*" style="display:none;" />
-              </label>
-              <button type="button" class="btn btn-xs btn-ghost" id="btnClearEvImg" style="${existing?.image_data ? '' : 'display:none;'}">削除</button>
-            </div>
+          <div class="row-between" style="margin-bottom:6px;">
+            <label class="field-label" style="margin-bottom:0;">画像（最大${MAX_EVAL_IMAGES}枚・2枚以上で5秒ごと幻想切替）</label>
+            <span class="tiny num" id="evImgCountLbl">${initImages.length} / ${MAX_EVAL_IMAGES}枚</span>
           </div>
+          <div id="evImgGridWrap"></div>
+          <div class="row-gap" style="gap:7px;flex-wrap:wrap;">
+            <label class="btn btn-xs btn-sky" id="btnPickEvImgWrap" style="cursor:pointer;">
+              + 画像を追加（複数選択・トリミング可）
+              <input type="file" id="evImgFile" accept="image/*" multiple style="display:none;" />
+            </label>
+            <button type="button" class="btn btn-xs btn-ghost" id="btnClearAllEvImg" style="${initImages.length ? '' : 'display:none;'}">全削除</button>
+          </div>
+          <div class="tiny" style="margin-top:4px;">※画像はGoogleドライブへ高画質自動保存。タップで拡大・下の「切抜」「表紙」で調整できます。</div>
         </div>
         <div class="field">
           <label class="field-label">感想・メモ</label>
@@ -8032,44 +9275,156 @@
         const scoreIn = body.querySelector('#evScore');
         const memoIn = body.querySelector('#evMemo');
         const titleIn = body.querySelector('#evTitle');
-        let currentImageData = existing?.image_data || '';
+        const imgGridWrap = body.querySelector('#evImgGridWrap');
+        const imgCountLbl = body.querySelector('#evImgCountLbl');
         const imgFileIn = body.querySelector('#evImgFile');
-        const imgPreview = body.querySelector('#evImgPreview');
-        const imgClearBtn = body.querySelector('#btnClearEvImg');
+        const imgPickWrap = body.querySelector('#btnPickEvImgWrap');
+        const imgClearAllBtn = body.querySelector('#btnClearAllEvImg');
+        const saveBtn = body.querySelector('#btnSaveEv');
 
-        const syncImgPreview = () => {
-          if (currentImageData) {
-            imgPreview.innerHTML = `<img src="${esc(currentImageData)}" alt="" />`;
-            imgClearBtn.style.display = '';
-          } else {
-            imgPreview.textContent = '未設定';
-            imgClearBtn.style.display = 'none';
-          }
-        };
+        // 画像配列：{ val: 'drv:...' | 'data:image/...', raw: originalDataUrlForRecrop | null }
+        let currentImgs = initImages.map(v => ({ val: v, raw: v.startsWith('data:') ? v : null }));
+        let isProcessingImg = false;
 
-        if (currentImageData) {
-          extractDominantColor(currentImageData).then(col => {
+        const applyModalAccentFromFirst = () => {
+          const first = currentImgs[0];
+          if (!first || !first.val.startsWith('data:')) return;
+          extractDominantColor(first.val).then(col => {
             const sh = document.getElementById('modalSheet');
             if (col && sh) sh.style.setProperty('--modal-accent', col);
           });
-        }
+        };
+
+        const renderImgGrid = () => {
+          imgCountLbl.textContent = `${currentImgs.length} / ${MAX_EVAL_IMAGES}枚`;
+          imgClearAllBtn.style.display = currentImgs.length ? '' : 'none';
+          imgPickWrap.style.opacity = currentImgs.length >= MAX_EVAL_IMAGES ? '0.45' : '1';
+          imgPickWrap.style.pointerEvents = currentImgs.length >= MAX_EVAL_IMAGES ? 'none' : '';
+
+          if (!currentImgs.length) {
+            imgGridWrap.innerHTML = '';
+            return;
+          }
+          imgGridWrap.innerHTML = `
+            <div class="eval-img-grid">
+              ${currentImgs.map((obj, idx) => {
+                const urls = getEvalImgUrls(obj.val, 240);
+                return `
+                  <div class="eval-img-slot ${idx === 0 ? 'is-cover' : ''}">
+                    <img src="${esc(urls.primary)}" data-fallback="${esc(urls.fallback)}" data-slot-pv="${idx}" alt="" />
+                    ${idx === 0 ? `<span class="eval-slot-badge">表紙</span>` : `<span class="eval-slot-badge" style="color:var(--text-sub);border-color:var(--hairline-strong);">${idx + 1}</span>`}
+                    <button type="button" class="eval-slot-del" data-slot-del="${idx}" aria-label="削除">×</button>
+                    <div class="eval-slot-bar">
+                      <button type="button" class="eval-slot-mini-btn" data-slot-crop="${idx}">切抜</button>
+                      ${idx > 0 ? `<button type="button" class="eval-slot-mini-btn" data-slot-cover="${idx}">表紙</button>` : ''}
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          `;
+
+          imgGridWrap.querySelectorAll('[data-slot-pv]').forEach(el => {
+            el.addEventListener('click', () => {
+              const idx = Number(el.dataset.slotPv);
+              const previewItem = {
+                title: titleIn.value.trim() || 'プレビュー',
+                category: catSel.value,
+                status: statusSel.value,
+                score: scoreIn.value,
+                image_data: serializeEvalImages(currentImgs.map(x => x.val))
+              };
+              openEvalLightbox(previewItem, idx);
+            });
+          });
+          imgGridWrap.querySelectorAll('[data-slot-del]').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+              e.stopPropagation();
+              SFX.tap();
+              currentImgs.splice(Number(btn.dataset.slotDel), 1);
+              modalDirty = true;
+              renderImgGrid();
+            });
+          });
+          imgGridWrap.querySelectorAll('[data-slot-cover]').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+              e.stopPropagation();
+              SFX.tap();
+              const idx = Number(btn.dataset.slotCover);
+              if (idx > 0 && idx < currentImgs.length) {
+                const [picked] = currentImgs.splice(idx, 1);
+                currentImgs.unshift(picked);
+                modalDirty = true;
+                renderImgGrid();
+                applyModalAccentFromFirst();
+              }
+            });
+          });
+          imgGridWrap.querySelectorAll('[data-slot-crop]').forEach(btn => {
+            btn.addEventListener('click', async (e) => {
+              e.stopPropagation();
+              const idx = Number(btn.dataset.slotCrop);
+              const target = currentImgs[idx];
+              if (!target) return;
+              const src = target.raw || getEvalImgUrls(target.val, 1000).primary;
+              isProcessingImg = true;
+              const cropped = await openImageCropperModal(src, { stepLabel: `${idx + 1}枚目を再トリミング`, isRecrop: true });
+              isProcessingImg = false;
+              if (cropped) {
+                target.val = cropped;
+                modalDirty = true;
+                renderImgGrid();
+                applyModalAccentFromFirst();
+              }
+            });
+          });
+        };
+
+        renderImgGrid();
+        applyModalAccentFromFirst();
+
         imgFileIn.addEventListener('change', async (e) => {
-          const f = e.target.files && e.target.files[0];
-          if (!f) return;
+          const files = Array.from((e.target && e.target.files) || []);
+          imgFileIn.value = '';
+          if (!files.length) return;
+          const remain = MAX_EVAL_IMAGES - currentImgs.length;
+          if (remain <= 0) {
+            showSnack(`画像は最大${MAX_EVAL_IMAGES}枚までです`);
+            return;
+          }
+          const pickedFiles = files.slice(0, remain);
+          if (files.length > remain) {
+            showSnack(`最大${MAX_EVAL_IMAGES}枚のため先頭${remain}枚を読み込みます`);
+          }
+
+          isProcessingImg = true;
+          saveBtn.disabled = true;
           try {
-            currentImageData = await compressEvalImage(f);
-            SFX.tap();
-            syncImgPreview();
+            for (let i = 0; i < pickedFiles.length; i++) {
+              const rawUrl = await readFileAsDataUrl(pickedFiles[i]);
+              const label = pickedFiles.length > 1 ? `(${i + 1} / ${pickedFiles.length}枚目)` : '';
+              const cropped = await openImageCropperModal(rawUrl, { stepLabel: label, isRecrop: false });
+              if (cropped) {
+                currentImgs.push({ val: cropped, raw: rawUrl });
+                modalDirty = true;
+                renderImgGrid();
+              }
+            }
+            applyModalAccentFromFirst();
           } catch (err) {
             showSnack('画像の読み込みに失敗しました');
-            syncImgPreview();
+          } finally {
+            isProcessingImg = false;
+            saveBtn.disabled = false;
           }
         });
-        imgClearBtn.addEventListener('click', () => {
+
+        imgClearAllBtn.addEventListener('click', () => {
           SFX.tap();
-          currentImageData = '';
+          currentImgs = [];
           imgFileIn.value = '';
-          syncImgPreview();
+          modalDirty = true;
+          renderImgGrid();
         });
 
         bindAutoResize(memoIn, 84);
@@ -8111,7 +9466,8 @@
         if (draftKey) memoIn.addEventListener('input', () => setDraft(draftKey, memoIn.value));
         updateCompare();
 
-        body.querySelector('#btnSaveEv').addEventListener('click', () => {
+        saveBtn.addEventListener('click', () => {
+          if (isProcessingImg) return;
           const st = statusSel.value;
           const ct = catSel.value;
           const title = titleIn.value.trim();
@@ -8128,6 +9484,7 @@
                 body.querySelector('#evQuote3').value
               ])
             : '';
+          const serializedImgs = serializeEvalImages(currentImgs.map(x => x.val));
           vibrate(12);
           if (score === 100) SFX.fanfare(); else SFX.success();
           upsertLocalAndSync('05_評価_進行', Object.assign({}, existing || {}, {
@@ -8137,13 +9494,17 @@
             quote: combinedQuotes,
             memo: memoIn.value.trim(),
             completed_at: st === '評価済' ? (existing?.completed_at || todayStr()) : '',
-            image_data: currentImageData
+            image_data: serializedImgs
           }));
           if (draftKey) setDraft(draftKey, '');
-          state.evalCat = ct;
+          if (state.evalCat !== 'ALL') state.evalCat = ct;
           closeModal(true);
           if (st === '評価済') PixelWorld.trigger('eval_react', { score });
-          showSnack(score === 100 ? '殿堂入り100点を登録しました！' : (isCompleting ? '評価へ移行しました' : '保存しました'));
+          if (serializedImgs && isConnected() && state.gasSupportsEvalDrive === false) {
+            showSnack('保存済（※画像をDriveへ同期するためGASのv3.5.0更新が必要です）');
+          } else {
+            showSnack(score === 100 ? '殿堂入り100点を登録しました！' : (isCompleting ? '評価へ移行しました' : '保存しました'));
+          }
           render();
         });
 
@@ -8450,72 +9811,79 @@
       const finalGain = Math.max(0, finalPt.total - finalPt.principal);
       const towerCap = state.towerSource === 'current' ? totalVal : finalPt.total;
 
-      main.innerHTML = `
-        <div class="card">
-          <div class="row-between" style="margin-bottom:10px;">
-            <span class="card-title">保有銘柄・評価額</span>
-            <button class="btn btn-primary btn-sm" id="btnAddAsset">+ 銘柄追加</button>
+      const assetsBody = `
+        <div class="kpi-grid-3">
+          <div class="kpi-box center"><div class="kpi-label">評価額合計</div><div class="kpi-val num" style="font-size:13.5px;">${formatYen(totalVal)}</div></div>
+          <div class="kpi-box center"><div class="kpi-label">評価損益</div><div class="kpi-val num" style="font-size:13.5px;color:${totalPL >= 0 ? 'var(--accent-green)' : 'var(--accent-red)'};">${totalPL >= 0 ? '+' : ''}${formatYen(totalPL)}</div></div>
+          <div class="kpi-box center"><div class="kpi-label">毎月積立</div><div class="kpi-val num" style="font-size:13.5px;">${formatYen(totalMonthly)}</div></div>
+        </div>
+        ${assets.length ? assets.map(a => `
+          <div class="event-row">
+            <div style="min-width:0;flex:1;overflow:hidden;cursor:pointer;" data-edit-asset="${esc(a.id)}">
+              <div class="fit-line" style="font-weight:700;font-size:14px;">${esc(a.name)}</div>
+              <div class="tiny num fit-line">積立 ${formatYen(a.monthly_amount)}/月${a.memo ? '・' + esc(a.memo) : ''}</div>
+            </div>
+            <div style="text-align:right;" class="num">
+              <div style="font-weight:800;font-size:14px;">${formatYen(a.valuation)}</div>
+              <div class="tiny" style="color:${(Number(a.profit_loss) || 0) >= 0 ? 'var(--accent-green)' : 'var(--accent-red)'};">
+                ${(Number(a.profit_loss) || 0) >= 0 ? '+' : ''}${formatYen(a.profit_loss)}
+              </div>
+            </div>
           </div>
+        `).join('') : `<div class="muted">例：eMAXIS Slim 全世界株式などを登録して評価額を管理できます</div>`}
+        ${assets.length ? `<button class="btn btn-sky btn-sm btn-block" id="btnApplyAssetsToSim" style="margin-top:10px;">保有合計を下のシミュレーターへ反映</button>` : ''}
+      `;
+
+      const simBody = `
+        <div id="simOutputWrap">
           <div class="kpi-grid-3">
-            <div class="kpi-box center"><div class="kpi-label">評価額合計</div><div class="kpi-val num" style="font-size:13.5px;">${formatYen(totalVal)}</div></div>
-            <div class="kpi-box center"><div class="kpi-label">評価損益</div><div class="kpi-val num" style="font-size:13.5px;color:${totalPL >= 0 ? 'var(--accent-green)' : 'var(--accent-red)'};">${totalPL >= 0 ? '+' : ''}${formatYen(totalPL)}</div></div>
-            <div class="kpi-box center"><div class="kpi-label">毎月積立</div><div class="kpi-val num" style="font-size:13.5px;">${formatYen(totalMonthly)}</div></div>
+            <div class="kpi-box center"><div class="kpi-label">${years}年後 合計</div><div class="kpi-val num" style="font-size:14px;color:var(--accent-blue);">${Math.round(finalPt.total / 10000).toLocaleString()}万円</div></div>
+            <div class="kpi-box center"><div class="kpi-label">元本合計</div><div class="kpi-val num" style="font-size:14px;">${Math.round(finalPt.principal / 10000).toLocaleString()}万円</div></div>
+            <div class="kpi-box center"><div class="kpi-label">運用益</div><div class="kpi-val num" style="font-size:14px;color:var(--accent-green);">+${Math.round(finalGain / 10000).toLocaleString()}万円</div></div>
           </div>
-          ${assets.length ? assets.map(a => `
-            <div class="event-row">
-              <div style="min-width:0;flex:1;overflow:hidden;cursor:pointer;" data-edit-asset="${esc(a.id)}">
-                <div class="fit-line" style="font-weight:700;font-size:14px;">${esc(a.name)}</div>
-                <div class="tiny num fit-line">積立 ${formatYen(a.monthly_amount)}/月${a.memo ? '・' + esc(a.memo) : ''}</div>
-              </div>
-              <div style="text-align:right;" class="num">
-                <div style="font-weight:800;font-size:14px;">${formatYen(a.valuation)}</div>
-                <div class="tiny" style="color:${(Number(a.profit_loss) || 0) >= 0 ? 'var(--accent-green)' : 'var(--accent-red)'};">
-                  ${(Number(a.profit_loss) || 0) >= 0 ? '+' : ''}${formatYen(a.profit_loss)}
-                </div>
-              </div>
-            </div>
-          `).join('') : `<div class="muted">例：eMAXIS Slim 全世界株式などを登録して評価額を管理できます</div>`}
-          ${assets.length ? `<button class="btn btn-sky btn-sm btn-block" id="btnApplyAssetsToSim" style="margin-top:10px;">保有合計を下のシミュレーターへ反映</button>` : ''}
+          <div class="chart-wrap" style="margin-bottom:12px;">${buildSimChartSvg(yearlyPoints)}</div>
         </div>
 
-        <div class="card">
-          <div class="card-title" style="margin-bottom:10px;">オフライン複利・積立シミュレーター</div>
-          <div id="simOutputWrap">
-            <div class="kpi-grid-3">
-              <div class="kpi-box center"><div class="kpi-label">${years}年後 合計</div><div class="kpi-val num" style="font-size:14px;color:var(--accent-blue);">${Math.round(finalPt.total / 10000).toLocaleString()}万円</div></div>
-              <div class="kpi-box center"><div class="kpi-label">元本合計</div><div class="kpi-val num" style="font-size:14px;">${Math.round(finalPt.principal / 10000).toLocaleString()}万円</div></div>
-              <div class="kpi-box center"><div class="kpi-label">運用益</div><div class="kpi-val num" style="font-size:14px;color:var(--accent-green);">+${Math.round(finalGain / 10000).toLocaleString()}万円</div></div>
-            </div>
-            <div class="chart-wrap" style="margin-bottom:12px;">${buildSimChartSvg(yearlyPoints)}</div>
-          </div>
-
-          <div class="field">
-            <div class="row-between muted num"><span>初期元本</span><span id="simValInitial" style="font-weight:700;">${Math.round(initial / 10000).toLocaleString()}万円</span></div>
-            <input type="range" id="simInitial" min="0" max="20000000" step="100000" value="${initial}" />
-          </div>
-          <div class="field">
-            <div class="row-between muted num"><span>毎月積立額</span><span id="simValMonthly" style="font-weight:700;">${(monthly / 10000).toFixed(1)}万円</span></div>
-            <input type="range" id="simMonthly" min="0" max="300000" step="5000" value="${monthly}" />
-          </div>
-          <div class="field">
-            <div class="row-between muted num"><span>想定年利</span><span id="simValRate" style="font-weight:700;">${Number(rate).toFixed(1)}%</span></div>
-            <input type="range" id="simRate" min="0.5" max="10" step="0.5" value="${rate}" />
-          </div>
-          <div class="field" style="margin-bottom:0;">
-            <div class="row-between muted num"><span>運用年数</span><span id="simValYears" style="font-weight:700;">${years}年</span></div>
-            <input type="range" id="simYears" min="1" max="40" step="1" value="${years}" />
-          </div>
+        <div class="field">
+          <div class="row-between muted num"><span>初期元本</span><span id="simValInitial" style="font-weight:700;">${Math.round(initial / 10000).toLocaleString()}万円</span></div>
+          <input type="range" id="simInitial" min="0" max="20000000" step="100000" value="${initial}" />
         </div>
-
-        <div class="card">
-          <div class="card-title" style="margin-bottom:10px;">${IC.tower} 生活費攻略タワー</div>
-          <div class="seg-bar">
-            <button class="seg-btn ${state.towerSource === 'sim' ? 'active' : ''}" data-tsrc="sim">${years}年後シミュレーション</button>
-            <button class="seg-btn ${state.towerSource === 'current' ? 'active' : ''}" data-tsrc="current">現在の保有評価額</button>
-          </div>
-          <div id="rpgTowerBody">${buildRpgTowerHtml(towerCap, rate, totalPL)}</div>
+        <div class="field">
+          <div class="row-between muted num"><span>毎月積立額</span><span id="simValMonthly" style="font-weight:700;">${(monthly / 10000).toFixed(1)}万円</span></div>
+          <input type="range" id="simMonthly" min="0" max="300000" step="5000" value="${monthly}" />
+        </div>
+        <div class="field">
+          <div class="row-between muted num"><span>想定年利</span><span id="simValRate" style="font-weight:700;">${Number(rate).toFixed(1)}%</span></div>
+          <input type="range" id="simRate" min="0.5" max="10" step="0.5" value="${rate}" />
+        </div>
+        <div class="field" style="margin-bottom:0;">
+          <div class="row-between muted num"><span>運用年数</span><span id="simValYears" style="font-weight:700;">${years}年</span></div>
+          <input type="range" id="simYears" min="1" max="40" step="1" value="${years}" />
         </div>
       `;
+
+      const towerBody = `
+        <div class="seg-bar">
+          <button class="seg-btn ${state.towerSource === 'sim' ? 'active' : ''}" data-tsrc="sim">${years}年後シミュレーション</button>
+          <button class="seg-btn ${state.towerSource === 'current' ? 'active' : ''}" data-tsrc="current">現在の保有評価額</button>
+        </div>
+        <div id="rpgTowerBody">${buildRpgTowerHtml(towerCap, rate, totalPL)}</div>
+      `;
+
+      main.innerHTML =
+        wrapLanternCard('保有銘柄・評価額', assetsBody, {
+          icon: LC_IC.wallet,
+          color: '#65b5d4', halo: 'rgba(101, 181, 212, 0.44)', soft: 'rgba(101, 181, 212, 0.20)',
+          right: `<button class="btn btn-primary btn-xs" id="btnAddAsset">+ 銘柄追加</button>`
+        }) +
+        wrapLanternCard('オフライン複利・積立シミュレーター', simBody, {
+          icon: LC_IC.stats,
+          color: '#6496d8', halo: 'rgba(100, 150, 216, 0.44)', soft: 'rgba(100, 150, 216, 0.20)'
+        }) +
+        wrapLanternCard('生活費攻略タワー', towerBody, {
+          icon: LC_IC.tower,
+          color: '#edd085', halo: 'rgba(237, 208, 133, 0.46)', soft: 'rgba(237, 208, 133, 0.20)'
+        });
 
       main.querySelector('#btnAddAsset').addEventListener('click', () => { SFX.tap(); openAssetModal(); });
       main.querySelectorAll('[data-edit-asset]').forEach(el => {
@@ -8711,6 +10079,67 @@
         return `あと ${m}ヶ月`;
       };
 
+      const lifeColor = isSelf ? '#6496d8' : '#de88af';
+      const lifeHalo = isSelf ? 'rgba(100, 150, 216, 0.46)' : 'rgba(222, 136, 175, 0.46)';
+      const lifeSoft = isSelf ? 'rgba(100, 150, 216, 0.20)' : 'rgba(222, 136, 175, 0.20)';
+
+      const donutBody = `
+        <div class="donut-wrap">
+          <div class="donut-stage" style="--donut-halo:${lifeSoft};">
+            <svg viewBox="0 0 210 210" width="210" height="210" style="display:block;">
+              <defs>
+                <linearGradient id="lifeDonutGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="${accentMain}" />
+                  <stop offset="100%" stop-color="${accentHi}" />
+                </linearGradient>
+                <filter id="lifeDonutGlow" x="-20%" y="-20%" width="140%" height="140%">
+                  <feDropShadow dx="0" dy="0" stdDeviation="3.5" flood-color="${accentMain}" flood-opacity="0.45" />
+                </filter>
+              </defs>
+              <circle cx="105" cy="105" r="${radius}" fill="none" stroke="rgba(148,163,184,0.14)" stroke-width="18" />
+              <circle cx="105" cy="105" r="${radius}" fill="none" stroke="url(#lifeDonutGrad)" stroke-width="18"
+                stroke-linecap="round"
+                stroke-dasharray="${circ.toFixed(2)}"
+                stroke-dashoffset="${dashOffset.toFixed(2)}"
+                transform="rotate(-90 105 105)"
+                filter="${state.ui.amoled ? '' : 'url(#lifeDonutGlow)'}" />
+              <text x="105" y="78" text-anchor="middle" fill="#cbd5e1" font-size="12" font-weight="700">経過率</text>
+              <text x="105" y="114" text-anchor="middle" fill="${accentHi}" font-size="32" font-weight="900">${pctStr}%</text>
+              <text x="105" y="138" text-anchor="middle" fill="#f8fafc" font-size="13.5" font-weight="700">残り ${remainYears.toFixed(1)}年</text>
+            </svg>
+          </div>
+          <div class="row-gap tiny num" style="margin-top:8px;gap:14px;flex-wrap:wrap;justify-content:center;">
+            <span><span style="color:${accentMain};">●</span> 経過 ${livedYears.toFixed(1)}年（${livedDays.toLocaleString()}日）</span>
+            <span><span style="color:#64748b;">●</span> 残り ${remainYears.toFixed(1)}年（${remainDays.toLocaleString()}日）</span>
+          </div>
+        </div>
+        <div style="margin-top:12px;">
+          <div class="tiny fit-line" style="margin-bottom:5px;color:var(--accent-gold-hi);font-weight:700;">${isSelf ? '人生の道（現在地から未来を見つめる）' : '陽菜の成長の道（家族みんなで見守りウォーク）'}</div>
+          <canvas id="lifeRoadCanvas" class="mini-pixel-strip" width="380" height="68" data-pct="${pctNum.toFixed(1)}" data-mode="${isSelf ? 'self' : 'hina'}"></canvas>
+        </div>
+      `;
+
+      const milestonesBody = milestones.map(ms => {
+        const reached = livedYears >= ms.age;
+        const mPct = Math.min(100, (livedYears / ms.age) * 100);
+        const mPctStr = mPct.toFixed(1);
+        const remY = Math.max(0, ms.age - livedYears);
+        const barGlow = reached ? 'rgba(237, 208, 133, 0.50)' : lifeHalo;
+        return `
+          <div class="milestone-row">
+            <div class="row-between" style="margin-bottom:5px;">
+              <span style="font-weight:800;font-size:13.5px;color:${reached ? 'var(--accent-gold-hi)' : 'var(--text)'};">${esc(ms.label)}</span>
+              <span class="num tiny" style="font-weight:700;color:${reached ? 'var(--accent-green)' : 'var(--text-sub)'};">
+                ${reached ? '到達済 ✓（100%）' : `${formatRemainYm(remY)}（${mPctStr}%）`}
+              </span>
+            </div>
+            <div class="bar-track">
+              <div class="bar-fill glow-bar" style="width:${mPct.toFixed(1)}%;background:${reached ? 'var(--accent-gold-hi)' : accentMain};--bar-glow:${barGlow};"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
       main.innerHTML = `
         <div class="page-banner">
           <div>
@@ -8725,73 +10154,33 @@
           <button class="seg-btn ${!isSelf ? 'active' : ''}" data-lmode="hina">ひなちゃん（18歳まで）</button>
         </div>
 
-        <div class="card">
-          <div class="donut-wrap">
-            <svg viewBox="0 0 210 210" width="210" height="210" style="display:block;">
-              <defs>
-                <linearGradient id="lifeDonutGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                  <stop offset="0%" stop-color="${accentMain}" />
-                  <stop offset="100%" stop-color="${accentHi}" />
-                </linearGradient>
-              </defs>
-              <circle cx="105" cy="105" r="${radius}" fill="none" stroke="rgba(148,163,184,0.16)" stroke-width="18" />
-              <circle cx="105" cy="105" r="${radius}" fill="none" stroke="url(#lifeDonutGrad)" stroke-width="18"
-                stroke-linecap="round"
-                stroke-dasharray="${circ.toFixed(2)}"
-                stroke-dashoffset="${dashOffset.toFixed(2)}"
-                transform="rotate(-90 105 105)" />
-              <text x="105" y="78" text-anchor="middle" fill="#cbd5e1" font-size="12" font-weight="700">経過率</text>
-              <text x="105" y="114" text-anchor="middle" fill="${accentHi}" font-size="32" font-weight="900">${pctStr}%</text>
-              <text x="105" y="138" text-anchor="middle" fill="#f8fafc" font-size="13.5" font-weight="700">残り ${remainYears.toFixed(1)}年</text>
-            </svg>
-            <div class="row-gap tiny num" style="margin-top:8px;gap:14px;flex-wrap:wrap;justify-content:center;">
-              <span><span style="color:${accentMain};">●</span> 経過 ${livedYears.toFixed(1)}年（${livedDays.toLocaleString()}日）</span>
-              <span><span style="color:#64748b;">●</span> 残り ${remainYears.toFixed(1)}年（${remainDays.toLocaleString()}日）</span>
+        ${wrapLanternCard(isSelf ? '人生の進捗' : '成長の進捗', donutBody, {
+          icon: LC_IC.clock,
+          color: lifeColor, halo: lifeHalo, soft: lifeSoft,
+          right: `<span class="tag tag-gold num">${pctStr}%</span>`
+        })}
+
+        <div class="card life-kpi-card">
+          <div class="kpi-grid-3">
+            <div class="kpi-box center" style="--kpi-halo:rgba(237,208,133,0.40);--kpi-halo-soft:rgba(237,208,133,0.12);">
+              <div class="kpi-label">経過した週</div>
+              <div class="kpi-val num" style="color:var(--accent-gold-hi);">${livedWeeks.toLocaleString()}<span class="num-unit">週</span></div>
+            </div>
+            <div class="kpi-box center" style="--kpi-halo:rgba(101,181,212,0.42);--kpi-halo-soft:rgba(101,181,212,0.12);">
+              <div class="kpi-label">残りの週</div>
+              <div class="kpi-val num" style="color:var(--accent-sky);">${remainWeeks.toLocaleString()}<span class="num-unit">週</span></div>
+            </div>
+            <div class="kpi-box center" style="--kpi-halo:rgba(222,136,175,0.42);--kpi-halo-soft:rgba(222,136,175,0.12);">
+              <div class="kpi-label">${isSelf ? '残り夏休み' : '残りの週末'}</div>
+              <div class="kpi-val num" style="color:var(--accent-pink);">${isSelf ? remainSummers : remainWeeks.toLocaleString()}<span class="num-unit">回</span></div>
             </div>
           </div>
-          <div style="margin-top:11px;">
-            <div class="tiny fit-line" style="margin-bottom:5px;color:var(--accent-gold-hi);font-weight:700;">${isSelf ? '人生の道（現在地から未来を見つめる）' : '陽菜の成長の道（家族みんなで見守りウォーク）'}</div>
-            <canvas id="lifeRoadCanvas" class="mini-pixel-strip" width="380" height="68" data-pct="${pctNum.toFixed(1)}" data-mode="${isSelf ? 'self' : 'hina'}"></canvas>
-          </div>
         </div>
 
-        <div class="kpi-grid-3">
-          <div class="kpi-box center" style="--kpi-color:#fcd34d;">
-            <div class="kpi-label">経過した週</div>
-            <div class="kpi-val num" style="color:var(--accent-gold-hi);">${livedWeeks.toLocaleString()} 週</div>
-          </div>
-          <div class="kpi-box center" style="--kpi-color:#38bdf8;">
-            <div class="kpi-label">残りの週</div>
-            <div class="kpi-val num" style="color:#7dd3fc;">${remainWeeks.toLocaleString()} 週</div>
-          </div>
-          <div class="kpi-box center" style="--kpi-color:#f472b6;">
-            <div class="kpi-label">${isSelf ? '残り夏休み' : '残りの週末'}</div>
-            <div class="kpi-val num" style="color:#fbcfe8;">${isSelf ? remainSummers + ' 回' : remainWeeks.toLocaleString() + ' 回'}</div>
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="card-title" style="margin-bottom:10px;">${isSelf ? '人生の節目' : '成長の節目'}</div>
-          ${milestones.map(ms => {
-            const reached = livedYears >= ms.age;
-            const mPct = Math.min(100, (livedYears / ms.age) * 100);
-            const mPctStr = mPct.toFixed(1);
-            const remY = Math.max(0, ms.age - livedYears);
-            return `
-              <div class="milestone-row">
-                <div class="row-between" style="margin-bottom:5px;">
-                  <span style="font-weight:800;font-size:13.5px;color:${reached ? 'var(--accent-gold-hi)' : 'var(--text)'};">${esc(ms.label)}</span>
-                  <span class="num tiny" style="font-weight:700;color:${reached ? 'var(--accent-green)' : 'var(--text-sub)'};">
-                    ${reached ? '到達済 ✓（100%）' : `${formatRemainYm(remY)}（${mPctStr}%）`}
-                  </span>
-                </div>
-                <div class="bar-track">
-                  <div class="bar-fill" style="width:${mPct.toFixed(1)}%;background:${reached ? 'var(--accent-gold-hi)' : accentMain};"></div>
-                </div>
-              </div>
-            `;
-          }).join('')}
-        </div>
+        ${wrapLanternCard(isSelf ? '人生の節目' : '成長の節目', milestonesBody, {
+          icon: LC_IC.flag,
+          color: '#edd085', halo: 'rgba(237, 208, 133, 0.46)', soft: 'rgba(237, 208, 133, 0.20)'
+        })}
       `;
 
       main.querySelectorAll('[data-lmode]').forEach(b => {
@@ -8826,131 +10215,140 @@
       const hidden = state.ui.hiddenHome || {};
       const courses = getSettingJson('walking_courses', [{ name: '定番コース', km: 8.6, color: '#38bdf8' }]);
 
-      main.innerHTML = `
-        <div class="card">
-          <div class="card-title" style="margin-bottom:10px;">GAS API 接続設定（この端末内のみ保存）</div>
-          <div class="field">
-            <label class="field-label">ウェブアプリ URL（末尾が /exec）</label>
-            <input type="url" id="cfgUrl" value="${esc(state.cfg.apiUrl)}" placeholder="https://script.google.com/macros/s/.../exec" />
-          </div>
-          <div class="field">
-            <label class="field-label">秘密トークン（01_設定 の B2 セル）</label>
-            <input type="text" id="cfgToken" value="${esc(state.cfg.token)}" placeholder="32文字の英数字" />
-          </div>
-          <button class="btn btn-primary btn-block" id="btnSaveCfg">保存して接続テスト＆同期</button>
+      const gasBody = `
+        <div class="field">
+          <label class="field-label">ウェブアプリ URL（末尾が /exec）</label>
+          <input type="url" id="cfgUrl" value="${esc(state.cfg.apiUrl)}" placeholder="https://script.google.com/macros/s/.../exec" />
         </div>
-
-        <div class="card">
-          <div class="card-title" style="margin-bottom:10px;">HD-2D演出・表示・操作設定</div>
-          <div class="event-row">
-            <div style="min-width:0;flex:1;overflow:hidden;"><div class="fit-line" style="font-weight:700;">完全ブラック（AMOLED）モード</div><div class="tiny fit-line">純黒 #000000 優先（粒子・背景光彩を自動OFF）</div></div>
-            <label class="switch"><input type="checkbox" id="swAmoled" ${state.ui.amoled ? 'checked' : ''} /><span class="slider"></span></label>
-          </div>
-          <div class="event-row">
-            <div style="min-width:0;flex:1;overflow:hidden;"><div class="fit-line" style="font-weight:700;">背景ドット絵アニメーション</div><div class="tiny fit-line">季節×時間帯×天気の幻想景色＆下部68px厳選10ストーリー</div></div>
-            <label class="switch"><input type="checkbox" id="swPixelBg" ${state.ui.pixelBg ? 'checked' : ''} /><span class="slider"></span></label>
-          </div>
-          <div class="event-row">
-            <div style="min-width:0;flex:1;overflow:hidden;"><div class="fit-line" style="font-weight:700;">HD-2D 光の粒子エフェクト</div><div class="tiny fit-line">黄金の浮遊粒子で奥行きを演出</div></div>
-            <label class="switch"><input type="checkbox" id="swDust" ${state.ui.dust ? 'checked' : ''} /><span class="slider"></span></label>
-          </div>
-          <div class="event-row">
-            <div style="min-width:0;flex:1;overflow:hidden;"><div class="fit-line" style="font-weight:700;">手触り効果音（SE）</div><div class="tiny fit-line">決定音・古書めくり・100点ファンファーレ</div></div>
-            <label class="switch"><input type="checkbox" id="swSfx" ${state.ui.sfx ? 'checked' : ''} /><span class="slider"></span></label>
-          </div>
-          <div class="event-row">
-            <div style="min-width:0;flex:1;overflow:hidden;"><div class="fit-line" style="font-weight:700;">3Dホログラム・レアカード</div><div class="tiny fit-line">スマホの傾きで100点＆格言カードが光沢反射</div></div>
-            <label class="switch"><input type="checkbox" id="swHolo" ${state.ui.holo ? 'checked' : ''} /><span class="slider"></span></label>
-          </div>
-          <div class="event-row">
-            <div style="min-width:0;flex:1;overflow:hidden;"><div class="fit-line" style="font-weight:700;">画面スリープ防止（学習中）</div><div class="tiny fit-line">学習タブ表示中の自動消灯を防止</div></div>
-            <label class="switch"><input type="checkbox" id="swWake" ${state.ui.wakeLock ? 'checked' : ''} /><span class="slider"></span></label>
-          </div>
-          <div class="event-row">
-            <div style="min-width:0;flex:1;overflow:hidden;"><div class="fit-line" style="font-weight:700;">コンパクト密度表示</div><div class="tiny fit-line">余白と行高を詰めて一覧性を向上</div></div>
-            <label class="switch"><input type="checkbox" id="swCompact" ${state.ui.density === 'compact' ? 'checked' : ''} /><span class="slider"></span></label>
-          </div>
-          <div class="event-row">
-            <div style="min-width:0;flex:1;overflow:hidden;"><div class="fit-line" style="font-weight:700;">PC・タブレット 2カラム表示</div><div class="tiny fit-line">横幅840px以上でホームを2列レイアウトへ自動適応</div></div>
-            <label class="switch"><input type="checkbox" id="swWide2Col" ${state.ui.wideTwoCol !== false ? 'checked' : ''} /><span class="slider"></span></label>
-          </div>
-          <div class="row-gap" style="margin-top:12px;">
-            <button type="button" class="btn btn-subtle btn-sm" id="btnOpenPixelGallery" style="flex:1;">ドット絵図鑑（49枚）</button>
-            <button type="button" class="btn btn-subtle btn-sm" id="btnOpenDesignBook" style="flex:1;">デザイン見本帳</button>
-          </div>
+        <div class="field">
+          <label class="field-label">秘密トークン（01_設定 の B2 セル）</label>
+          <input type="text" id="cfgToken" value="${esc(state.cfg.token)}" placeholder="32文字の英数字" />
         </div>
+        <button class="btn btn-primary btn-block" id="btnSaveCfg">保存して接続テスト＆同期</button>
+      `;
 
-        <div class="card">
-          <div class="card-title" style="margin-bottom:10px;">ホーム画面セクション表示 ON/OFF</div>
-          ${HOME_SECTIONS.map(sec => `
-            <div class="event-row">
-              <span class="fit-line" style="font-weight:600;flex:1;min-width:0;">${esc(sec.label)}</span>
-              <label class="switch">
-                <input type="checkbox" data-hsec-sw="${sec.id}" ${!hidden[sec.id] ? 'checked' : ''} />
-                <span class="slider"></span>
-              </label>
-            </div>
-          `).join('')}
+      const uiBody = `
+        <div class="event-row">
+          <div style="min-width:0;flex:1;overflow:hidden;"><div class="fit-line" style="font-weight:700;">完全ブラック（AMOLED）モード</div><div class="tiny fit-line">純黒 #000000 優先（粒子・背景光彩を自動OFF）</div></div>
+          <label class="switch"><input type="checkbox" id="swAmoled" ${state.ui.amoled ? 'checked' : ''} /><span class="slider"></span></label>
         </div>
-
-        <div class="card">
-          <div class="card-title" style="margin-bottom:10px;">基本パラメータ（01_設定シートと同期）</div>
-          <div class="field">
-            <label class="field-label fit-line">誕生日（ひな日記 月齢＆【記録】歳月計算）</label>
-            <input type="date" id="setBirth" value="${esc(getSetting('hina_birthday', '2025-07-30'))}" />
-          </div>
-          <div class="field">
-            <label class="field-label fit-line">いつものコース名 / 距離 (km)</label>
-            <div class="row-gap">
-              <input type="text" id="setCourseName" value="${esc(getQuickCourseName(courses))}" style="flex:2;" />
-              <input type="number" step="0.1" id="setCourseKm" value="${esc(courses[0]?.km || 8.6)}" style="flex:1;" />
-            </div>
-          </div>
-          <div class="tiny fit-line" style="margin-bottom:10px;">※消費カロリーは体重60kg・早歩き4.3 METs固定で算出します。</div>
-          <button class="btn btn-sky btn-block" id="btnSaveSheetSettings">設定シートへ保存</button>
+        <div class="event-row">
+          <div style="min-width:0;flex:1;overflow:hidden;"><div class="fit-line" style="font-weight:700;">背景ドット絵アニメーション</div><div class="tiny fit-line">季節×時間帯×天気の幻想景色＆下部68px厳選10ストーリー</div></div>
+          <label class="switch"><input type="checkbox" id="swPixelBg" ${state.ui.pixelBg ? 'checked' : ''} /><span class="slider"></span></label>
         </div>
-
-        <div class="card">
-          <div class="card-title" style="margin-bottom:10px;">JSONバックアップ＆復元</div>
-          <div class="row-gap">
-            <button class="btn" id="btnExportJson" style="flex:1;">JSON書き出し</button>
-            <label class="btn" style="flex:1;cursor:pointer;">
-              JSON復元
-              <input type="file" id="inImportJson" accept=".json" style="display:none;" />
-            </label>
-          </div>
-          <div class="tiny fit-line" style="margin-top:9px;">※毎週日曜3〜4時にDrive「川村伝説_自動バックアップ」へ自動保存中</div>
+        <div class="event-row">
+          <div style="min-width:0;flex:1;overflow:hidden;"><div class="fit-line" style="font-weight:700;">HD-2D 光の粒子エフェクト</div><div class="tiny fit-line">黄金の浮遊粒子で奥行きを演出</div></div>
+          <label class="switch"><input type="checkbox" id="swDust" ${state.ui.dust ? 'checked' : ''} /><span class="slider"></span></label>
         </div>
-
-        <div class="card">
-          <div class="card-title fit-line" style="margin-bottom:10px;color:var(--accent-gold-hi);">【手順】復元方法（引っ越し・緊急復旧）</div>
-
-          <div class="guide-step">
-            <div class="fit-line" style="font-weight:800;color:var(--accent-sky);margin-bottom:4px;">① 最速30秒引っ越し：Cloudflare Pages（無料・推奨）</div>
-            <div class="guide-line fit-line">1. Drive「川村伝説_自動バックアップ」の「01_最新アプリ本体_そのままアップロード用」をPCへDL</div>
-            <div class="guide-line fit-line">2. Cloudflare（dash.cloudflare.com）＞ Workers &amp; Pages ＞ 作成 ＞ Pages ＞ アセットをアップロード</div>
-            <div class="guide-line fit-line">3. DLしたフォルダをドラッグ＆ドロップ → 発行された新URLをスマホで開きホーム画面へ追加</div>
-            <div class="guide-line fit-line">4. 【各種設定】へ既存のGAS URLと秘密トークン（01_設定 B2）を入力し同期で全データ即復活</div>
-          </div>
-
-          <div class="guide-step">
-            <div class="fit-line" style="font-weight:800;color:var(--accent-green);margin-bottom:4px;">② 第2候補：別アカウントの GitHub Pages（無料）</div>
-            <div class="guide-line fit-line">1. 新規Publicリポジトリを作成し、上記フォルダ内のファイル一式（＋アイコン画像）をルート配置</div>
-            <div class="guide-line fit-line">2. Settings ＞ Pages ＞ Branch: main / (root) を保存して新URLを発行</div>
-            <div class="guide-line fit-line">3. 【各種設定】でGAS URLと秘密トークンを再入力して同期</div>
-          </div>
-
-          <div class="guide-step">
-            <div class="fit-line" style="font-weight:800;color:var(--accent-amber);margin-bottom:4px;">③ サイトも元チャットも消えた時（新Geminiへ引き継ぐ）</div>
-            <div class="guide-line fit-line">Driveの「00_復元手順_まずこれを読む.txt」か下の保存テキストを新Geminiへ貼ればゼロから復旧可能</div>
-          </div>
-
-          <div class="row-gap" style="margin-top:10px;">
-            <button class="btn btn-primary btn-sm" id="btnCopyRecoveryPrompt" style="flex:1;"><span class="fit-line-inline">復元プロンプトをコピー</span></button>
-            <button class="btn btn-subtle btn-sm" id="btnDownloadRecoveryTxt" style="flex:1;"><span class="fit-line-inline">手順書(.txt)保存</span></button>
-          </div>
+        <div class="event-row">
+          <div style="min-width:0;flex:1;overflow:hidden;"><div class="fit-line" style="font-weight:700;">手触り効果音（SE）</div><div class="tiny fit-line">決定音・古書めくり・100点ファンファーレ</div></div>
+          <label class="switch"><input type="checkbox" id="swSfx" ${state.ui.sfx ? 'checked' : ''} /><span class="slider"></span></label>
+        </div>
+        <div class="event-row">
+          <div style="min-width:0;flex:1;overflow:hidden;"><div class="fit-line" style="font-weight:700;">3Dホログラム・レアカード</div><div class="tiny fit-line">スマホの傾きで100点＆格言カードが光沢反射</div></div>
+          <label class="switch"><input type="checkbox" id="swHolo" ${state.ui.holo ? 'checked' : ''} /><span class="slider"></span></label>
+        </div>
+        <div class="event-row">
+          <div style="min-width:0;flex:1;overflow:hidden;"><div class="fit-line" style="font-weight:700;">画面スリープ防止（学習中）</div><div class="tiny fit-line">学習タブ表示中の自動消灯を防止</div></div>
+          <label class="switch"><input type="checkbox" id="swWake" ${state.ui.wakeLock ? 'checked' : ''} /><span class="slider"></span></label>
+        </div>
+        <div class="event-row">
+          <div style="min-width:0;flex:1;overflow:hidden;"><div class="fit-line" style="font-weight:700;">コンパクト密度表示</div><div class="tiny fit-line">余白と行高を詰めて一覧性を向上</div></div>
+          <label class="switch"><input type="checkbox" id="swCompact" ${state.ui.density === 'compact' ? 'checked' : ''} /><span class="slider"></span></label>
+        </div>
+        <div class="event-row">
+          <div style="min-width:0;flex:1;overflow:hidden;"><div class="fit-line" style="font-weight:700;">PC・タブレット 2カラム表示</div><div class="tiny fit-line">横幅840px以上でホームを2列レイアウトへ自動適応</div></div>
+          <label class="switch"><input type="checkbox" id="swWide2Col" ${state.ui.wideTwoCol !== false ? 'checked' : ''} /><span class="slider"></span></label>
+        </div>
+        <div class="row-gap" style="margin-top:12px;">
+          <button type="button" class="btn btn-subtle btn-sm" id="btnOpenPixelGallery" style="flex:1;">ドット絵図鑑（49枚）</button>
+          <button type="button" class="btn btn-subtle btn-sm" id="btnOpenDesignBook" style="flex:1;">デザイン見本帳</button>
         </div>
       `;
+
+      const homeSecBody = HOME_SECTIONS.map(sec => `
+        <div class="event-row">
+          <span class="fit-line" style="font-weight:600;flex:1;min-width:0;">${esc(sec.label)}</span>
+          <label class="switch">
+            <input type="checkbox" data-hsec-sw="${sec.id}" ${!hidden[sec.id] ? 'checked' : ''} />
+            <span class="slider"></span>
+          </label>
+        </div>
+      `).join('');
+
+      const paramsBody = `
+        <div class="field">
+          <label class="field-label fit-line">誕生日（ひな日記 月齢＆【記録】歳月計算）</label>
+          <input type="date" id="setBirth" value="${esc(getSetting('hina_birthday', '2025-07-30'))}" />
+        </div>
+        <div class="field">
+          <label class="field-label fit-line">いつものコース名 / 距離 (km)</label>
+          <div class="row-gap">
+            <input type="text" id="setCourseName" value="${esc(getQuickCourseName(courses))}" style="flex:2;" />
+            <input type="number" step="0.1" id="setCourseKm" value="${esc(courses[0]?.km || 8.6)}" style="flex:1;" />
+          </div>
+        </div>
+        <div class="tiny fit-line" style="margin-bottom:10px;">※消費カロリーは体重60kg・早歩き4.3 METs固定で算出します。</div>
+        <button class="btn btn-sky btn-block" id="btnSaveSheetSettings">設定シートへ保存</button>
+      `;
+
+      const backupBody = `
+        <div class="row-gap">
+          <button class="btn" id="btnExportJson" style="flex:1;">JSON書き出し</button>
+          <label class="btn" style="flex:1;cursor:pointer;">
+            JSON復元
+            <input type="file" id="inImportJson" accept=".json" style="display:none;" />
+          </label>
+        </div>
+        <div class="tiny fit-line" style="margin-top:9px;">※毎週日曜3〜4時にDrive「川村伝説_自動バックアップ」へ自動保存中</div>
+      `;
+
+      const recoveryBody = `
+        <div class="guide-step">
+          <div class="fit-line" style="font-weight:800;color:var(--accent-sky);margin-bottom:4px;">① 最速30秒引っ越し：Cloudflare Pages（無料・推奨）</div>
+          <div class="guide-line fit-line">1. Drive「川村伝説_自動バックアップ」の「01_最新アプリ本体_そのままアップロード用」をPCへDL</div>
+          <div class="guide-line fit-line">2. Cloudflare（dash.cloudflare.com）＞ Workers &amp; Pages ＞ 作成 ＞ Pages ＞ アセットをアップロード</div>
+          <div class="guide-line fit-line">3. DLしたフォルダをドラッグ＆ドロップ → 発行された新URLをスマホで開きホーム画面へ追加</div>
+          <div class="guide-line fit-line">4. 【各種設定】へ既存のGAS URLと秘密トークン（01_設定 B2）を入力し同期で全データ即復活</div>
+        </div>
+
+        <div class="guide-step">
+          <div class="fit-line" style="font-weight:800;color:var(--accent-green);margin-bottom:4px;">② 第2候補：別アカウントの GitHub Pages（無料）</div>
+          <div class="guide-line fit-line">1. 新規Publicリポジトリを作成し、上記フォルダ内のファイル一式（＋アイコン画像）をルート配置</div>
+          <div class="guide-line fit-line">2. Settings ＞ Pages ＞ Branch: main / (root) を保存して新URLを発行</div>
+          <div class="guide-line fit-line">3. 【各種設定】でGAS URLと秘密トークンを再入力して同期</div>
+        </div>
+
+        <div class="guide-step">
+          <div class="fit-line" style="font-weight:800;color:var(--accent-amber);margin-bottom:4px;">③ サイトも元チャットも消えた時（新Geminiへ引き継ぐ）</div>
+          <div class="guide-line fit-line">Driveの「00_復元手順_まずこれを読む.txt」か下の保存テキストを新Geminiへ貼ればゼロから復旧可能</div>
+        </div>
+
+        <div class="row-gap" style="margin-top:10px;">
+          <button class="btn btn-primary btn-sm" id="btnCopyRecoveryPrompt" style="flex:1;"><span class="fit-line-inline">復元プロンプトをコピー</span></button>
+          <button class="btn btn-subtle btn-sm" id="btnDownloadRecoveryTxt" style="flex:1;"><span class="fit-line-inline">手順書(.txt)保存</span></button>
+        </div>
+      `;
+
+      main.innerHTML =
+        wrapLanternCard('GAS API 接続設定（この端末内のみ保存）', gasBody, {
+          icon: LC_IC.link, color: '#6496d8', halo: 'rgba(100, 150, 216, 0.44)', soft: 'rgba(100, 150, 216, 0.20)'
+        }) +
+        wrapLanternCard('HD-2D演出・表示・操作設定', uiBody, {
+          icon: LC_IC.spark, color: '#a28fd6', halo: 'rgba(162, 143, 214, 0.44)', soft: 'rgba(162, 143, 214, 0.20)'
+        }) +
+        wrapLanternCard('ホーム画面セクション表示 ON/OFF', homeSecBody, {
+          icon: LC_IC.layout, color: '#65b5d4', halo: 'rgba(101, 181, 212, 0.44)', soft: 'rgba(101, 181, 212, 0.20)'
+        }) +
+        wrapLanternCard('基本パラメータ（01_設定シートと同期）', paramsBody, {
+          icon: LC_IC.sliders, color: '#5ab88c', halo: 'rgba(90, 184, 140, 0.44)', soft: 'rgba(90, 184, 140, 0.20)'
+        }) +
+        wrapLanternCard('JSONバックアップ＆復元', backupBody, {
+          icon: LC_IC.backup, color: '#6496d8', halo: 'rgba(100, 150, 216, 0.44)', soft: 'rgba(100, 150, 216, 0.20)'
+        }) +
+        wrapLanternCard('【手順】復元方法（引っ越し・緊急復旧）', recoveryBody, {
+          icon: LC_IC.shield, color: '#edd085', halo: 'rgba(237, 208, 133, 0.46)', soft: 'rgba(237, 208, 133, 0.20)'
+        });
 
       main.querySelector('#btnSaveCfg').addEventListener('click', async () => {
         const apiUrl = main.querySelector('#cfgUrl').value.trim();
@@ -9196,7 +10594,16 @@
       const isTyping = tag === 'input' || tag === 'textarea' || tag === 'select';
 
       if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openCommandPalette(); return; }
-      if (e.key === 'Escape') { closeModal(false); closeDrawer(); return; }
+      if (e.key === 'Escape') {
+        const lb = document.getElementById('lightboxBackdrop');
+        if (lb && lb.classList.contains('open')) { closeEvalLightbox(); return; }
+        closeModal(false); closeDrawer(); return;
+      }
+      if (lightboxState && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) {
+        e.preventDefault();
+        lightboxState.step(e.key === 'ArrowLeft' ? -1 : 1);
+        return;
+      }
       if (!isTyping && !state.drawerView && state.tab === 'study' && state.studySession) {
         const ses = state.studySession;
         const card = getRows('04_学習クイズ').find(c => c.id === ses.queue[ses.idx]);
@@ -9288,6 +10695,7 @@
 
       requestAnimationFrame(() => {
         initSegSliders(main);
+        EvalCarousel.refresh(main);
         if (state.tab !== 'hina' && state.tab !== 'study' && state.tab !== 'memo') {
           fitSingleLines(main);
         }

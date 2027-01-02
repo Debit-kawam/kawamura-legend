@@ -1,15 +1,17 @@
 /**
- * Debit_kawam（川村伝説） - Backend API & Setup Script (v2.2.0)
+ * Debit_kawam（川村伝説） - Backend API & Setup Script (v3.5.0)
  * コンテナバインドスクリプト（スプレッドシートの「拡張機能 > Apps Script」に配置）
  *
- * 【v2.2.0 主な変更点】
- * - カレンダー取得範囲を400日先（約1年1ヶ月先）まで拡張し、アルビレックス新潟の全登録試合を取得
- * - 【管理】スケジュール用に 8つ目ボタン用データ（monthAfterEvents：7日後〜31日後・予定がある日のみ・複数日予定は開始日と最終日のみ表示）を生成
- * - 不要となった【一覧】スケジュール用（countdownEvents）の生成を廃止しレスポンス軽量化
+ * 【v3.5.0 主な変更点】
+ * - 評価タブ画像（最大5枚）の Googleドライブ自動保存に対応（専用フォルダ「川村伝説_評価画像」を自動作成）
+ * - 画像ファイルのみ「リンクを知っている全員が閲覧可」を自動付与し、高画質・高速表示＆容量パンク防止を実現
+ * - 画像削除・作品削除時に不要になったドライブ画像を自動でゴミ箱へ整理
+ * - 同期レスポンスへ features.evalDriveImages フラグを追加
  */
 
 const TZ = 'Asia/Tokyo';
-const API_VERSION = '2.7.0';
+const API_VERSION = '3.5.0';
+const EVAL_IMG_FOLDER_NAME = '川村伝説_評価画像';
 
 // シート定義（03_体重体脂肪を削除済・既存シートに不足列があれば末尾へ安全に自動追加）
 const SHEET_SCHEMAS = {
@@ -56,10 +58,11 @@ function setupAll() {
   initSettings_(ss, now);
   initQuotes_(ss, now);
   setupWeeklyBackupTrigger_();
+  getOrCreateEvalImageFolder_();
 
   const token = getSettingMap_(ss)['api_token'];
   Logger.log('===============================================');
-  Logger.log('【セットアップ / v2.2.0 更新完了】既存データを保持したまま構成を更新しました。');
+  Logger.log('【セットアップ / v3.5.0 更新完了】既存データを保持したまま構成＆評価画像フォルダを更新しました。');
   Logger.log('秘密トークン (api_token): ' + token);
   Logger.log('===============================================');
 }
@@ -415,6 +418,7 @@ function buildSyncPayload_(ss, settings) {
   return {
     ok: true,
     version: API_VERSION,
+    features: { evalDriveImages: true },
     serverTime: nowIso_(),
     settings: safeSettings,
     data: data,
@@ -628,6 +632,12 @@ function applyMutation_(ss, op) {
       }
     }
 
+    if (sheetName === '05_評価_進行') {
+      const imgCol = headers.indexOf('image_data');
+      const prevImgRaw = (targetRowIndex > 1 && imgCol !== -1) ? String(values[targetRowIndex - 1][imgCol] || '') : '';
+      rowObj.image_data = processEvalImagesForUpsert_(rowObj.id, rowObj.image_data, prevImgRaw);
+    }
+
     const rowArray = headers.map(h => formatValueForSheet_(h, rowObj[h]));
     if (targetRowIndex > 1) {
       sheet.getRange(targetRowIndex, 1, 1, headers.length).setValues([rowArray]);
@@ -647,9 +657,13 @@ function applyMutation_(ss, op) {
     const headers = ensureSheetHeaders_(sheet, sheetName, schema);
     const values = sheet.getDataRange().getValues();
     const idCol = headers.indexOf('id');
+    const imgCol = headers.indexOf('image_data');
     const targetId = String(op.id || '');
     for (let i = values.length - 1; i >= 1; i--) {
       if (String(values[i][idCol]) === targetId) {
+        if (sheetName === '05_評価_進行' && imgCol !== -1) {
+          trashEvalImagesForRaw_(String(values[i][imgCol] || ''));
+        }
         sheet.deleteRow(i + 1);
         break;
       }
@@ -703,6 +717,102 @@ function applyMutation_(ss, op) {
   }
 
   throw new Error('UNKNOWN_MUTATION: ' + action);
+}
+
+// ============================================================================
+// 5B. 評価画像 Googleドライブ自動保存＆クリーンアップ（最大5枚・高画質高速配信）
+// ============================================================================
+function getOrCreateEvalImageFolder_() {
+  const it = DriveApp.getFoldersByName(EVAL_IMG_FOLDER_NAME);
+  return it.hasNext() ? it.next() : DriveApp.createFolder(EVAL_IMG_FOLDER_NAME);
+}
+
+function parseEvalImageList_(raw) {
+  if (!raw) return [];
+  const s = String(raw).trim();
+  if (!s) return [];
+  if (s.charAt(0) === '[') {
+    try {
+      const arr = JSON.parse(s);
+      if (Array.isArray(arr)) {
+        return arr.map(v => String(v || '').trim()).filter(Boolean).slice(0, 5);
+      }
+    } catch (e) {}
+  }
+  return [s];
+}
+
+function saveDataUriToDrive_(folder, dataUri, itemId, idx) {
+  const m = String(dataUri).match(/^data:(image\/[a-zA-Z0-9.+-]+);base64,([\s\S]+)$/);
+  if (!m) return '';
+  const mime = m[1].toLowerCase();
+  const b64 = m[2];
+  let ext = 'webp';
+  if (mime.indexOf('jpeg') !== -1 || mime.indexOf('jpg') !== -1) ext = 'jpg';
+  else if (mime.indexOf('png') !== -1) ext = 'png';
+  else if (mime.indexOf('gif') !== -1) ext = 'gif';
+
+  const bytes = Utilities.base64Decode(b64);
+  const safeId = String(itemId || 'item').replace(/[^a-zA-Z0-9_-]/g, '').slice(0, 24);
+  const fileName = 'eval_' + safeId + '_' + Date.now() + '_' + idx + '.' + ext;
+  const blob = Utilities.newBlob(bytes, mime, fileName);
+  const file = folder.createFile(blob);
+  try {
+    file.setSharing(DriveApp.Access.ANYONE_WITH_LINK, DriveApp.Permission.VIEW);
+  } catch (e) {
+    Logger.log('Drive画像共有設定スキップ: ' + e.message);
+  }
+  return 'drv:' + file.getId();
+}
+
+function processEvalImagesForUpsert_(itemId, nextRaw, prevRaw) {
+  const nextList = parseEvalImageList_(nextRaw);
+  const prevList = parseEvalImageList_(prevRaw);
+  let folder = null;
+  const finalList = [];
+
+  nextList.forEach((entry, idx) => {
+    if (entry.indexOf('data:image/') === 0) {
+      if (!folder) folder = getOrCreateEvalImageFolder_();
+      try {
+        const drvRef = saveDataUriToDrive_(folder, entry, itemId, idx);
+        if (drvRef) finalList.push(drvRef);
+      } catch (e) {
+        Logger.log('Drive画像保存エラー: ' + e.message);
+        if (entry.length <= 45000) finalList.push(entry);
+      }
+    } else if (entry.indexOf('drv:') === 0 || entry.indexOf('http://') === 0 || entry.indexOf('https://') === 0) {
+      finalList.push(entry);
+    }
+  });
+
+  // 削除された旧Drive画像をゴミ箱へ整理
+  const keepIds = {};
+  finalList.forEach(entry => {
+    if (entry.indexOf('drv:') === 0) keepIds[entry.slice(4)] = true;
+  });
+  prevList.forEach(entry => {
+    if (entry.indexOf('drv:') === 0) {
+      const oldId = entry.slice(4);
+      if (oldId && !keepIds[oldId]) {
+        try { DriveApp.getFileById(oldId).setTrashed(true); } catch (e) {}
+      }
+    }
+  });
+
+  return finalList.length ? JSON.stringify(finalList) : '';
+}
+
+function trashEvalImagesForRaw_(raw) {
+  const list = parseEvalImageList_(raw);
+  list.forEach(entry => {
+    if (entry.indexOf('drv:') === 0) {
+      const id = entry.slice(4);
+      if (id) {
+        try { DriveApp.getFileById(id).setTrashed(true); } catch (e) {}
+      }
+    }
+  });
 }
 
 // ============================================================================
