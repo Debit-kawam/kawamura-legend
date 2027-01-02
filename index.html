@@ -2087,6 +2087,657 @@
     .swatch-item { display: flex; flex-direction: column; gap: 4px; font-size: 10.5px; color: var(--text-sub); }
     .swatch-chip { height: 28px; border-radius: 6px; border: 1px solid var(--hairline-strong); }
 
+
+    /* =====================================================================
+       v3.4.0 Full-App Lantern UI Unification (Bottom-Nav Exact Aesthetic)
+       - Home Section Cards (Open=Solid+Halo+Line / Collapsed=Outline)
+       - All Primary & Secondary Buttons -> Lantern Glass
+       - Header, Page Banners, Weather, Switches, Study, Tags, Badges,
+         Inputs, Modals, Snackbars, Update Banner
+       - Auto-muted in AMOLED mode
+       ===================================================================== */
+
+    /* 1) Home Section Cards: Theme Variables + Open/Collapsed Lantern Switch */
+    .sec-card[data-home-sec="weather"] {
+      --sec-color: var(--accent-sky);
+      --sec-halo: rgba(101, 181, 212, 0.44);
+      --sec-halo-soft: rgba(101, 181, 212, 0.20);
+      --sec-border: rgba(101, 181, 212, 0.36);
+    }
+    .sec-card[data-home-sec="today"] {
+      --sec-color: var(--accent-blue);
+      --sec-halo: rgba(100, 150, 216, 0.44);
+      --sec-halo-soft: rgba(100, 150, 216, 0.20);
+      --sec-border: rgba(100, 150, 216, 0.36);
+    }
+    .sec-card[data-home-sec="albirex"] {
+      --sec-color: var(--accent-orange);
+      --sec-halo: rgba(223, 120, 64, 0.48);
+      --sec-halo-soft: rgba(223, 120, 64, 0.22);
+      --sec-border: rgba(223, 120, 64, 0.40);
+    }
+    .sec-card[data-home-sec="walk"] {
+      --sec-color: var(--accent-green);
+      --sec-halo: rgba(90, 184, 140, 0.44);
+      --sec-halo-soft: rgba(90, 184, 140, 0.20);
+      --sec-border: rgba(90, 184, 140, 0.36);
+    }
+
+    .sec-card .card-header {
+      position: relative;
+      transition: background 0.22s ease, border-color 0.22s ease;
+    }
+    .sec-card:not(.collapsed) .card-header {
+      background: radial-gradient(ellipse 65% 130% at 12% 50%, var(--sec-halo-soft, rgba(100, 150, 216, 0.16)), rgba(255, 255, 255, 0.015) 72%);
+      border-bottom-color: var(--hairline);
+    }
+    .sec-card:not(.collapsed) .card-header::after {
+      content: "";
+      position: absolute;
+      bottom: -1px;
+      left: 8%;
+      right: 8%;
+      height: 2px;
+      border-radius: 2px;
+      background: linear-gradient(90deg, transparent, var(--sec-color, var(--accent-blue)) 24%, var(--sec-color, var(--accent-blue)) 76%, transparent);
+      box-shadow: 0 0 8px var(--sec-halo, rgba(100, 150, 216, 0.44));
+      pointer-events: none;
+    }
+    .sec-card .sec-icon {
+      position: relative;
+      width: 22px;
+      height: 22px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-mute);
+      z-index: 1;
+      transition: color 0.2s ease;
+    }
+    .sec-card .sec-icon svg { width: 18px; height: 18px; display: block; }
+    .sec-card .sec-icon .icon-solid { display: none; }
+    .sec-card .sec-icon .icon-outline { display: block; opacity: 0.82; }
+    .sec-card:not(.collapsed) .sec-icon {
+      color: var(--sec-color, var(--accent-blue));
+    }
+    .sec-card:not(.collapsed) .sec-icon .icon-outline { display: none; }
+    .sec-card:not(.collapsed) .sec-icon .icon-solid {
+      display: block;
+      animation: navIconPop 0.34s cubic-bezier(0.22, 1.35, 0.36, 1);
+      filter: drop-shadow(0 0 6px var(--sec-halo, rgba(100, 150, 216, 0.44)));
+    }
+    .sec-card:not(.collapsed) .sec-icon::after {
+      content: "";
+      position: absolute;
+      inset: -5px;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--sec-halo-soft, rgba(100, 150, 216, 0.22)) 0%, transparent 72%);
+      pointer-events: none;
+      z-index: -1;
+    }
+    .sec-card:not(.collapsed) .card-title {
+      color: #f6f4ee;
+      text-shadow: 0 0 10px var(--sec-halo-soft, rgba(100, 150, 216, 0.24));
+    }
+    .sec-card.collapsed .card-title { color: var(--text-sub); }
+    .sec-card:not(.collapsed) .chevron { color: var(--sec-color, var(--text-sub)); opacity: 0.86; }
+    .sec-card.matchday-glow {
+      border-color: rgba(223, 120, 64, 0.62);
+      box-shadow: inset 0 1px 0 rgba(245, 146, 71, 0.34), 0 0 18px -6px rgba(223, 120, 64, 0.36);
+    }
+
+    /* 2) Buttons: Full Lantern Glass Unification (Zero Flat Solid Fills) */
+    .btn {
+      position: relative;
+      background: rgba(12, 17, 29, 0.72);
+      border: 1px solid var(--hairline-strong);
+      color: var(--text-sub);
+      box-shadow: inset 0 1px 0 rgba(243, 241, 234, 0.06);
+      transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease, opacity 0.15s ease, transform 0.14s cubic-bezier(0.22, 1.4, 0.36, 1);
+    }
+    .btn:active {
+      background: rgba(255, 255, 255, 0.09);
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+
+    .btn-primary, .btn-emerald, .btn-pink, .btn-amber, .btn-danger {
+      color: var(--btn-color);
+      border-color: var(--btn-border);
+      background: radial-gradient(ellipse 90% 105% at 50% 100%, var(--btn-halo-soft), rgba(11, 16, 28, 0.86) 76%);
+      text-shadow: 0 0 8px var(--btn-halo);
+      box-shadow: inset 0 1px 0 rgba(243, 241, 234, 0.08), 0 0 12px -3px var(--btn-halo-soft);
+    }
+    .btn-primary::before, .btn-emerald::before, .btn-pink::before, .btn-amber::before, .btn-danger::before {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 16%;
+      right: 16%;
+      height: 2px;
+      border-radius: 2px 2px 0 0;
+      background: linear-gradient(90deg, transparent, var(--btn-color) 22%, var(--btn-color) 78%, transparent);
+      box-shadow: 0 0 7px var(--btn-halo);
+      pointer-events: none;
+    }
+    .btn-primary:active, .btn-emerald:active, .btn-pink:active, .btn-amber:active, .btn-danger:active {
+      background: radial-gradient(ellipse 95% 110% at 50% 100%, var(--btn-halo-active), rgba(14, 21, 36, 0.92) 78%);
+      border-color: var(--btn-color);
+      color: var(--btn-color);
+      box-shadow: 0 0 14px -2px var(--btn-halo);
+    }
+
+    .btn-primary {
+      --btn-color: var(--accent-blue);
+      --btn-border: rgba(100, 150, 216, 0.48);
+      --btn-halo: rgba(100, 150, 216, 0.44);
+      --btn-halo-soft: rgba(100, 150, 216, 0.20);
+      --btn-halo-active: rgba(100, 150, 216, 0.30);
+    }
+    .btn-emerald {
+      --btn-color: var(--accent-green);
+      --btn-border: rgba(90, 184, 140, 0.48);
+      --btn-halo: rgba(90, 184, 140, 0.44);
+      --btn-halo-soft: rgba(90, 184, 140, 0.20);
+      --btn-halo-active: rgba(90, 184, 140, 0.30);
+    }
+    .btn-pink {
+      --btn-color: var(--accent-pink);
+      --btn-border: rgba(222, 136, 175, 0.48);
+      --btn-halo: rgba(222, 136, 175, 0.44);
+      --btn-halo-soft: rgba(222, 136, 175, 0.20);
+      --btn-halo-active: rgba(222, 136, 175, 0.30);
+    }
+    .btn-amber {
+      --btn-color: var(--accent-gold-hi);
+      --btn-border: rgba(217, 185, 104, 0.50);
+      --btn-halo: rgba(237, 208, 133, 0.44);
+      --btn-halo-soft: rgba(217, 185, 104, 0.20);
+      --btn-halo-active: rgba(217, 185, 104, 0.30);
+    }
+    .btn-danger {
+      --btn-color: #f39595;
+      --btn-border: rgba(222, 107, 107, 0.46);
+      --btn-halo: rgba(222, 107, 107, 0.42);
+      --btn-halo-soft: rgba(222, 107, 107, 0.18);
+      --btn-halo-active: rgba(222, 107, 107, 0.28);
+    }
+    .btn-sky {
+      border-color: rgba(101, 181, 212, 0.30);
+      color: #c7e6f5;
+      background: radial-gradient(ellipse 85% 95% at 50% 100%, rgba(101, 181, 212, 0.10), rgba(11, 16, 28, 0.72) 78%);
+    }
+    .btn-sky:active {
+      border-color: rgba(101, 181, 212, 0.54);
+      color: var(--accent-sky);
+      box-shadow: 0 0 10px -2px rgba(101, 181, 212, 0.28);
+    }
+    .btn-subtle {
+      background: rgba(11, 16, 28, 0.64);
+      border-color: var(--hairline-strong);
+      color: var(--text-sub);
+    }
+    .btn-ghost {
+      background: rgba(11, 16, 28, 0.36);
+      border-color: var(--hairline);
+      color: var(--text-sub);
+    }
+
+    /* Voice mic button & Hero next quote button */
+    .mic-btn {
+      background: rgba(11, 16, 28, 0.76);
+      border-color: var(--hairline-strong);
+      color: var(--text-sub);
+      transition: border-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+    }
+    .mic-btn:active {
+      border-color: rgba(100, 150, 216, 0.50);
+      color: var(--accent-blue);
+      box-shadow: 0 0 10px -2px rgba(100, 150, 216, 0.32);
+    }
+    .mic-btn.recording {
+      border-color: rgba(248, 113, 113, 0.66);
+      background: radial-gradient(ellipse 90% 100% at 50% 100%, rgba(248, 113, 113, 0.26), rgba(20, 12, 16, 0.88) 76%);
+      color: #fecaca;
+      box-shadow: 0 0 12px -1px rgba(248, 113, 113, 0.42);
+    }
+    .hero-quote-wrap {
+      border-left: none;
+    }
+    .hero-quote-wrap::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 8%;
+      bottom: 8%;
+      width: 2.5px;
+      border-radius: 3px;
+      background: linear-gradient(180deg, transparent, var(--accent-gold-hi) 18%, var(--accent-gold-hi) 82%, transparent);
+      box-shadow: 0 0 8px rgba(237, 208, 133, 0.42);
+      pointer-events: none;
+    }
+    .hero-next-btn {
+      border: 1px solid rgba(217, 185, 104, 0.44);
+      background: radial-gradient(ellipse 85% 95% at 50% 100%, rgba(217, 185, 104, 0.16), rgba(11, 16, 28, 0.72) 78%);
+      color: var(--accent-gold-hi);
+      text-shadow: 0 0 7px rgba(237, 208, 133, 0.36);
+      box-shadow: 0 0 10px -3px rgba(217, 185, 104, 0.28);
+    }
+    .hero-next-btn:active {
+      border-color: var(--accent-gold-hi);
+      background: radial-gradient(ellipse 90% 100% at 50% 100%, rgba(217, 185, 104, 0.26), rgba(14, 20, 34, 0.86) 78%);
+    }
+
+    /* 3) Header Controls (Menu, Search, Sync, Back-Top) */
+    .app-header {
+      box-shadow: 0 1px 0 rgba(243, 241, 234, 0.04);
+    }
+    .icon-btn {
+      background: rgba(13, 19, 32, 0.72);
+      border-color: var(--hairline-strong);
+      box-shadow: inset 0 1px 0 rgba(243, 241, 234, 0.06);
+      transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .icon-btn:active {
+      background: radial-gradient(circle at 50% 80%, rgba(100, 150, 216, 0.20), rgba(13, 19, 32, 0.90) 76%);
+      border-color: rgba(100, 150, 216, 0.50);
+      color: var(--accent-blue);
+      box-shadow: 0 0 10px -2px rgba(100, 150, 216, 0.38);
+    }
+    .sync-btn {
+      background: rgba(13, 19, 32, 0.76);
+      border-color: var(--hairline-strong);
+      box-shadow: inset 0 1px 0 rgba(243, 241, 234, 0.06);
+      transition: background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .sync-btn:active {
+      border-color: rgba(100, 150, 216, 0.48);
+      box-shadow: 0 0 10px -2px rgba(100, 150, 216, 0.34);
+    }
+    .sync-dot {
+      box-shadow: 0 0 7px rgba(90, 184, 140, 0.62);
+    }
+    .sync-dot.syncing { box-shadow: 0 0 8px rgba(100, 150, 216, 0.72); }
+    .sync-dot.pending { box-shadow: 0 0 7px rgba(223, 179, 86, 0.64); }
+    .sync-dot.error   { box-shadow: 0 0 7px rgba(222, 107, 107, 0.68); }
+
+    .back-top-pill {
+      position: relative;
+      overflow: hidden;
+      border-color: rgba(100, 150, 216, 0.42);
+      background: radial-gradient(ellipse 85% 95% at 50% 100%, rgba(100, 150, 216, 0.16), rgba(11, 16, 28, 0.84) 78%);
+      color: var(--accent-blue);
+      box-shadow: 0 0 10px -3px rgba(100, 150, 216, 0.30);
+    }
+    .back-top-pill::before {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 20%;
+      right: 20%;
+      height: 1.5px;
+      background: linear-gradient(90deg, transparent, var(--accent-blue) 25%, var(--accent-blue) 75%, transparent);
+    }
+
+    /* 4) Sub-page Title Banner (Glowing Left Bar + Soft Lantern Aura) */
+    .page-banner {
+      position: relative;
+      border-left: none;
+      padding: var(--sp-2) var(--sp-2) var(--sp-3) 14px;
+      border-radius: var(--radius-sm) var(--radius-sm) 0 0;
+      background: radial-gradient(ellipse 55% 130% at 4% 50%, var(--page-halo-soft, rgba(100, 150, 216, 0.14)), transparent 74%);
+    }
+    .page-banner::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 12%;
+      bottom: 14%;
+      width: 2.5px;
+      border-radius: 0 4px 4px 0;
+      background: linear-gradient(180deg, transparent, var(--page-accent, var(--accent-blue)) 20%, var(--page-accent, var(--accent-blue)) 80%, transparent);
+      box-shadow: 1px 0 8px var(--page-halo, rgba(100, 150, 216, 0.42));
+      pointer-events: none;
+    }
+
+    /* 5) Weather 3-Link Strip & Weather Now Pill */
+    .weather-link {
+      position: relative;
+      overflow: hidden;
+      transition: background 0.18s ease, color 0.18s ease;
+    }
+    .weather-link:hover, .weather-link:active {
+      background: radial-gradient(ellipse 85% 95% at 50% 100%, rgba(101, 181, 212, 0.16), rgba(12, 18, 30, 0.55) 78%);
+      color: var(--accent-sky);
+    }
+    .weather-link:hover::after, .weather-link:active::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 18%;
+      right: 18%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--accent-sky) 25%, var(--accent-sky) 75%, transparent);
+      box-shadow: 0 0 6px rgba(101, 181, 212, 0.44);
+    }
+    .weather-now-pill {
+      background: radial-gradient(ellipse 85% 95% at 50% 100%, rgba(101, 181, 212, 0.14), rgba(10, 15, 26, 0.80) 78%);
+      border-color: rgba(101, 181, 212, 0.34);
+      color: #dcf2fc;
+      box-shadow: 0 0 8px -3px rgba(101, 181, 212, 0.28);
+    }
+
+    /* 6) Settings Toggle Switch (Glowing Knob + Lantern Track) */
+    .slider {
+      background: rgba(12, 17, 29, 0.86);
+      border: 1px solid var(--hairline-strong);
+      transition: background 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+    .slider::before {
+      background: var(--text-mute);
+      transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), background 0.22s ease, box-shadow 0.22s ease;
+    }
+    .switch input:checked + .slider {
+      background: radial-gradient(ellipse 90% 110% at 75% 50%, rgba(100, 150, 216, 0.28), rgba(12, 19, 34, 0.90) 76%);
+      border-color: rgba(100, 150, 216, 0.56);
+      box-shadow: 0 0 10px -2px rgba(100, 150, 216, 0.36);
+    }
+    .switch input:checked + .slider::before {
+      background: var(--accent-blue);
+      box-shadow: 0 0 8px rgba(100, 150, 216, 0.72);
+    }
+
+    /* 7) Study: Accordion, Unit Chip, Blank Chip, Study Card */
+    .accordion-item {
+      transition: border-color 0.2s ease;
+    }
+    .accordion-item.is-open {
+      border-color: rgba(100, 150, 216, 0.30);
+    }
+    .accordion-item.is-open .accordion-head {
+      position: relative;
+      color: var(--accent-blue);
+      background: radial-gradient(ellipse 65% 130% at 10% 50%, rgba(100, 150, 216, 0.14), transparent 74%);
+      text-shadow: 0 0 8px rgba(100, 150, 216, 0.30);
+    }
+    .accordion-item.is-open .accordion-head::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 8%;
+      right: 8%;
+      height: 1.5px;
+      background: linear-gradient(90deg, transparent, var(--accent-blue) 24%, var(--accent-blue) 76%, transparent);
+      box-shadow: 0 0 6px rgba(100, 150, 216, 0.42);
+    }
+    .unit-chip {
+      background: rgba(11, 16, 28, 0.74);
+      border-color: var(--hairline-strong);
+      transition: background 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease, transform 0.14s cubic-bezier(0.22, 1.4, 0.36, 1);
+    }
+    .unit-chip:active {
+      background: radial-gradient(ellipse 85% 95% at 50% 100%, rgba(100, 150, 216, 0.18), rgba(14, 20, 34, 0.90) 76%);
+      border-color: rgba(100, 150, 216, 0.46);
+      box-shadow: 0 0 10px -2px rgba(100, 150, 216, 0.30);
+    }
+    .unit-bar {
+      box-shadow: 0 0 7px rgba(90, 184, 140, 0.56);
+    }
+    .study-card {
+      position: relative;
+      overflow: hidden;
+      border-top: 1px solid var(--border-strong);
+    }
+    .study-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 12%;
+      right: 12%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--accent-blue) 22%, var(--accent-blue) 78%, transparent);
+      box-shadow: 0 0 8px rgba(100, 150, 216, 0.48);
+      pointer-events: none;
+    }
+    .blank-chip {
+      position: relative;
+      background: radial-gradient(ellipse 85% 95% at 50% 100%, rgba(100, 150, 216, 0.18), rgba(11, 16, 28, 0.84) 76%);
+      border-color: rgba(100, 150, 216, 0.58);
+      color: var(--accent-blue);
+      text-shadow: 0 0 6px rgba(100, 150, 216, 0.32);
+    }
+    .blank-chip.revealed {
+      border-style: solid;
+      border-color: rgba(90, 184, 140, 0.52);
+      background: radial-gradient(ellipse 85% 95% at 50% 100%, rgba(90, 184, 140, 0.20), rgba(10, 18, 24, 0.88) 76%);
+      color: var(--accent-green);
+      text-shadow: 0 0 6px rgba(90, 184, 140, 0.34);
+      box-shadow: 0 0 8px -2px rgba(90, 184, 140, 0.28);
+    }
+
+    /* 8) Tags, Badges, Count Pills, Time Chips, Filter Bar */
+    .tag {
+      background: rgba(12, 17, 29, 0.72);
+      border-color: var(--hairline-strong);
+    }
+    .tag-gold {
+      background: radial-gradient(ellipse 85% 95% at 50% 100%, rgba(217, 185, 104, 0.18), rgba(14, 18, 28, 0.84) 78%);
+      border-color: rgba(217, 185, 104, 0.50);
+      color: var(--accent-gold-hi);
+      box-shadow: 0 0 8px -3px rgba(217, 185, 104, 0.34);
+    }
+    .tag-blue {
+      background: radial-gradient(ellipse 85% 95% at 50% 100%, rgba(100, 150, 216, 0.18), rgba(12, 17, 29, 0.84) 78%);
+      border-color: rgba(100, 150, 216, 0.44);
+      color: #c7dffc;
+    }
+    .tag-sky {
+      background: radial-gradient(ellipse 85% 95% at 50% 100%, rgba(101, 181, 212, 0.18), rgba(12, 17, 29, 0.84) 78%);
+      border-color: rgba(101, 181, 212, 0.44);
+      color: #c7ecfd;
+    }
+    .tag-green {
+      background: radial-gradient(ellipse 85% 95% at 50% 100%, rgba(90, 184, 140, 0.18), rgba(12, 17, 29, 0.84) 78%);
+      border-color: rgba(90, 184, 140, 0.44);
+      color: #b7eed5;
+    }
+    .tag-amber {
+      background: radial-gradient(ellipse 85% 95% at 50% 100%, rgba(223, 179, 86, 0.18), rgba(12, 17, 29, 0.84) 78%);
+      border-color: rgba(223, 179, 86, 0.46);
+      color: #fae0a4;
+    }
+    .tag-orange {
+      background: radial-gradient(ellipse 85% 95% at 50% 100%, rgba(223, 120, 64, 0.22), rgba(18, 14, 22, 0.86) 78%);
+      border-color: rgba(223, 120, 64, 0.50);
+      color: #ffd8bd;
+    }
+    .tag-pink {
+      background: radial-gradient(ellipse 85% 95% at 50% 100%, rgba(222, 136, 175, 0.18), rgba(16, 14, 24, 0.84) 78%);
+      border-color: rgba(222, 136, 175, 0.46);
+      color: #f9d4e6;
+    }
+    .tag-matchday {
+      background: radial-gradient(ellipse 90% 105% at 50% 100%, rgba(234, 88, 12, 0.34), rgba(24, 14, 12, 0.90) 76%);
+      border-color: rgba(251, 146, 60, 0.72);
+      color: #ffedd5;
+      text-shadow: 0 0 8px rgba(249, 115, 22, 0.55);
+      box-shadow: 0 0 12px -2px rgba(234, 88, 12, 0.48);
+    }
+
+    .count-pill {
+      background: rgba(12, 17, 29, 0.74);
+      border-color: var(--hairline-strong);
+    }
+    .sched-time-chip {
+      background: rgba(11, 16, 28, 0.74);
+    }
+    .sched-time-chip.allday {
+      background: radial-gradient(ellipse 85% 95% at 50% 100%, rgba(100, 150, 216, 0.16), rgba(11, 16, 28, 0.84) 78%);
+      border-color: rgba(100, 150, 216, 0.40);
+      color: #cfe4ff;
+    }
+    .days-badge {
+      position: relative;
+      overflow: hidden;
+      background: rgba(12, 17, 29, 0.78);
+    }
+    .days-badge.albirex {
+      background: radial-gradient(ellipse 88% 100% at 50% 100%, rgba(223, 120, 64, 0.20), rgba(14, 16, 26, 0.88) 78%);
+      border-color: rgba(223, 120, 64, 0.46);
+      color: #ffd8bd;
+    }
+    .days-badge.albirex::after, .days-badge.today::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 18%;
+      right: 18%;
+      height: 1.5px;
+      background: linear-gradient(90deg, transparent, var(--accent-orange) 24%, var(--accent-orange) 76%, transparent);
+      box-shadow: 0 0 6px rgba(223, 120, 64, 0.48);
+    }
+    .days-badge.today {
+      background: radial-gradient(ellipse 90% 105% at 50% 100%, rgba(234, 88, 12, 0.32), rgba(20, 14, 14, 0.90) 76%);
+      border-color: rgba(251, 146, 60, 0.70);
+      color: #ffedd5;
+      text-shadow: 0 0 8px rgba(249, 115, 22, 0.50);
+      box-shadow: 0 0 10px -2px rgba(234, 88, 12, 0.40);
+    }
+    .filter-active-bar {
+      position: relative;
+      overflow: hidden;
+      background: radial-gradient(ellipse 85% 100% at 50% 100%, rgba(222, 136, 175, 0.18), rgba(16, 14, 24, 0.86) 78%);
+      border-color: rgba(222, 136, 175, 0.44);
+      color: #f9d4e6;
+    }
+    .filter-active-bar::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 16%;
+      right: 16%;
+      height: 1.5px;
+      background: linear-gradient(90deg, transparent, var(--accent-pink) 24%, var(--accent-pink) 76%, transparent);
+      box-shadow: 0 0 6px rgba(222, 136, 175, 0.44);
+    }
+
+    /* 9) Inputs Focus Glow + Modals + Snackbar + Update Banner + Action Sheets */
+    input[type="text"], input[type="number"], input[type="date"], input[type="url"], select, textarea {
+      transition: border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
+    }
+    input:focus, select:focus, textarea:focus {
+      border-color: rgba(100, 150, 216, 0.62);
+      box-shadow: 0 0 0 2.5px rgba(100, 150, 216, 0.15), 0 0 12px -3px rgba(100, 150, 216, 0.34);
+    }
+    .modal-sheet {
+      position: relative;
+      overflow-x: hidden;
+      border-top: 1px solid var(--hairline-strong);
+    }
+    .modal-sheet::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 14%;
+      right: 14%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--modal-accent, var(--accent-blue)) 24%, var(--modal-accent, var(--accent-blue)) 76%, transparent);
+      box-shadow: 0 1px 10px var(--modal-accent, rgba(100, 150, 216, 0.44));
+      pointer-events: none;
+    }
+    .snackbar {
+      overflow: hidden;
+      background: rgba(12, 17, 29, 0.94);
+      border-color: rgba(217, 185, 104, 0.44);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55), 0 0 14px -4px rgba(217, 185, 104, 0.24);
+    }
+    .snackbar::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 16%;
+      right: 16%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--accent-gold-hi) 24%, var(--accent-gold-hi) 76%, transparent);
+      box-shadow: 0 0 7px rgba(237, 208, 133, 0.44);
+      pointer-events: none;
+    }
+    .update-banner {
+      overflow: hidden;
+      background: rgba(12, 17, 29, 0.94);
+      border-color: rgba(100, 150, 216, 0.48);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55), 0 0 14px -4px rgba(100, 150, 216, 0.30);
+    }
+    .update-banner::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 16%;
+      right: 16%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--accent-blue) 24%, var(--accent-blue) 76%, transparent);
+      box-shadow: 0 0 8px rgba(100, 150, 216, 0.48);
+      pointer-events: none;
+    }
+    .cmd-chip, .action-sheet-btn, .show-more-btn {
+      background: rgba(12, 17, 29, 0.72);
+      transition: background 0.16s ease, border-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+    }
+    .cmd-chip:active, .action-sheet-btn:active, .show-more-btn:active {
+      background: radial-gradient(ellipse 85% 95% at 50% 100%, rgba(100, 150, 216, 0.16), rgba(14, 20, 34, 0.90) 76%);
+      border-color: rgba(100, 150, 216, 0.44);
+      color: var(--accent-blue);
+    }
+    .action-sheet-btn.danger {
+      background: radial-gradient(ellipse 85% 95% at 50% 100%, rgba(222, 107, 107, 0.16), rgba(18, 12, 16, 0.88) 76%);
+      border-color: rgba(222, 107, 107, 0.44);
+      color: #f39595;
+    }
+    .show-more-btn:active { color: var(--accent-blue); }
+    .journey-fill {
+      box-shadow: 0 0 8px rgba(90, 184, 140, 0.40);
+    }
+
+    /* 10) AMOLED Pure-Black Mode: Automatic Halo & Glow Suppression */
+    body.amoled .sec-card:not(.collapsed) .card-header { background: transparent; }
+    body.amoled .sec-card:not(.collapsed) .card-header::after,
+    body.amoled .sec-card:not(.collapsed) .sec-icon::after,
+    body.amoled .page-banner::before,
+    body.amoled .hero-quote-wrap::before,
+    body.amoled .btn-primary::before, body.amoled .btn-emerald::before,
+    body.amoled .btn-pink::before, body.amoled .btn-amber::before, body.amoled .btn-danger::before,
+    body.amoled .study-card::before, body.amoled .modal-sheet::before,
+    body.amoled .snackbar::before, body.amoled .update-banner::before,
+    body.amoled .accordion-item.is-open .accordion-head::after,
+    body.amoled .days-badge.albirex::after, body.amoled .days-badge.today::after,
+    body.amoled .filter-active-bar::after {
+      box-shadow: none;
+    }
+    body.amoled .sec-card:not(.collapsed) .sec-icon::after { display: none; }
+    body.amoled .sec-card:not(.collapsed) .sec-icon .icon-solid { filter: none; }
+    body.amoled .sec-card:not(.collapsed) .card-title,
+    body.amoled .btn-primary, body.amoled .btn-emerald, body.amoled .btn-pink, body.amoled .btn-amber, body.amoled .btn-danger,
+    body.amoled .hero-next-btn, body.amoled .accordion-item.is-open .accordion-head,
+    body.amoled .blank-chip, body.amoled .blank-chip.revealed,
+    body.amoled .tag-matchday, body.amoled .days-badge.today {
+      text-shadow: none;
+    }
+    body.amoled .btn-primary, body.amoled .btn-emerald, body.amoled .btn-pink, body.amoled .btn-amber, body.amoled .btn-danger,
+    body.amoled .page-banner, body.amoled .weather-now-pill, body.amoled .back-top-pill,
+    body.amoled .switch input:checked + .slider, body.amoled .switch input:checked + .slider::before,
+    body.amoled .sync-dot, body.amoled .unit-bar, body.amoled .journey-fill,
+    body.amoled .snackbar, body.amoled .update-banner, body.amoled .sec-card.matchday-glow,
+    body.amoled .tag-gold, body.amoled .tag-matchday, body.amoled .days-badge.today {
+      box-shadow: none;
+    }
+    body.amoled .btn-primary, body.amoled .btn-emerald, body.amoled .btn-pink, body.amoled .btn-amber, body.amoled .btn-danger,
+    body.amoled .page-banner, body.amoled .accordion-item.is-open .accordion-head {
+      background: rgba(255, 255, 255, 0.05);
+    }
+    body.amoled input:focus, body.amoled select:focus, body.amoled textarea:focus {
+      box-shadow: none;
+    }
+
     /* #29 Full prefers-reduced-motion compliance */
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
@@ -2230,7 +2881,7 @@
     // =========================================================================
     // 1. 定数・ストレージキー・グローバル状態
     // =========================================================================
-    const APP_VERSION = '3.3.0';
+    const APP_VERSION = '3.4.0';
     const WALK_COLOR_DEFAULT = '#38bdf8';
     const WALK_COLOR_OTHER = '#fbbf24';
     const FIXED_WALK_WEIGHT_KG = 60; // 60-70kgの下限値固定（消費カロリー過大評価防止）
@@ -5426,11 +6077,20 @@
       PixelWorld.syncRunningState();
 
       const accentMap = {
-        quotes: '#fcd34d', sim: '#60a5fa', life: '#fbbf24', settings: '#94a3b8',
-        hina: '#f472b6', study: '#60a5fa', home: '#60a5fa', eval: '#e5c158', memo: '#38bdf8'
+        quotes:   { c: '#edd085', h: 'rgba(237, 208, 133, 0.46)', s: 'rgba(237, 208, 133, 0.16)' },
+        sim:      { c: '#65b5d4', h: 'rgba(101, 181, 212, 0.44)', s: 'rgba(101, 181, 212, 0.16)' },
+        life:     { c: '#dfb356', h: 'rgba(223, 179, 86, 0.44)',  s: 'rgba(223, 179, 86, 0.16)' },
+        settings: { c: '#d4d8e2', h: 'rgba(212, 216, 226, 0.36)', s: 'rgba(212, 216, 226, 0.12)' },
+        hina:     { c: '#de88af', h: 'rgba(222, 136, 175, 0.44)', s: 'rgba(222, 136, 175, 0.16)' },
+        study:    { c: '#6496d8', h: 'rgba(100, 150, 216, 0.44)', s: 'rgba(100, 150, 216, 0.16)' },
+        home:     { c: '#6496d8', h: 'rgba(100, 150, 216, 0.44)', s: 'rgba(100, 150, 216, 0.16)' },
+        eval:     { c: '#edd085', h: 'rgba(237, 208, 133, 0.46)', s: 'rgba(237, 208, 133, 0.16)' },
+        memo:     { c: '#65b5d4', h: 'rgba(101, 181, 212, 0.44)', s: 'rgba(101, 181, 212, 0.16)' }
       };
-      const curAccent = accentMap[state.drawerView || state.tab] || '#60a5fa';
-      document.documentElement.style.setProperty('--page-accent', curAccent);
+      const curAcc = accentMap[state.drawerView || state.tab] || accentMap.home;
+      document.documentElement.style.setProperty('--page-accent', curAcc.c);
+      document.documentElement.style.setProperty('--page-halo', curAcc.h);
+      document.documentElement.style.setProperty('--page-halo-soft', curAcc.s);
       const themeColor = state.ui.amoled ? '#000000' : (!state.drawerView && state.tab === 'study' ? '#05070c' : '#080a10');
       const meta = document.getElementById('metaThemeColor');
       if (meta) meta.setAttribute('content', themeColor);
@@ -5767,21 +6427,34 @@
       }
 
       const SEC_ICONS = {
-        weather: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>',
-        today:   '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>',
-        albirex: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polygon points="12 7 16 10 14.5 15 9.5 15 8 10"/></svg>',
-        walk:    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>'
+        weather: {
+          outline: '<svg class="icon-outline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>',
+          solid:   '<svg class="icon-solid" viewBox="0 0 24 24" fill="currentColor"><circle cx="12" cy="12" r="4.8"/><path d="M12 1.8a1 1 0 0 1 1 1v2a1 1 0 1 1-2 0v-2a1 1 0 0 1 1-1zm0 16.4a1 1 0 0 1 1 1v2a1 1 0 1 1-2 0v-2a1 1 0 0 1 1-1zM4.8 4.8a1 1 0 0 1 1.4 0l1.4 1.4a1 1 0 1 1-1.4 1.4L4.8 6.2a1 1 0 0 1 0-1.4zm11.6 11.6a1 1 0 0 1 1.4 0l1.4 1.4a1 1 0 0 1-1.4 1.4l-1.4-1.4a1 1 0 0 1 0-1.4zM1.8 12a1 1 0 0 1 1-1h2a1 1 0 1 1 0 2h-2a1 1 0 0 1-1-1zm16.4 0a1 1 0 0 1 1-1h2a1 1 0 1 1 0 2h-2a1 1 0 0 1-1-1zM6.2 16.4a1 1 0 0 1 1.4 1.4l-1.4 1.4a1 1 0 1 1-1.4-1.4l1.4-1.4zm11.6-11.6a1 1 0 0 1 1.4 1.4l-1.4 1.4a1 1 0 1 1-1.4-1.4l1.4-1.4z"/></svg>'
+        },
+        today: {
+          outline: '<svg class="icon-outline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>',
+          solid:   '<svg class="icon-solid" viewBox="0 0 24 24" fill="currentColor"><path d="M8 2a1 1 0 0 1 1 1v1h6V3a1 1 0 1 1 2 0v1h1.5A2.5 2.5 0 0 1 21 6.5V9H3V6.5A2.5 2.5 0 0 1 5.5 4H7V3a1 1 0 0 1 1-1zM3 10.5h18V19a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 19v-8.5zm4.5 3a1 1 0 1 0 0 2h3a1 1 0 1 0 0-2h-3z"/></svg>'
+        },
+        albirex: {
+          outline: '<svg class="icon-outline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polygon points="12 7.5 15.8 10.2 14.3 14.7 9.7 14.7 8.2 10.2"/></svg>',
+          solid:   '<svg class="icon-solid" viewBox="0 0 24 24" fill="currentColor"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2.5a9.5 9.5 0 1 0 0 19 9.5 9.5 0 0 0 0-19zm0 4.6l4.2 3-1.6 4.9H9.4l-1.6-4.9 4.2-3z"/></svg>'
+        },
+        walk: {
+          outline: '<svg class="icon-outline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>',
+          solid:   '<svg class="icon-solid" viewBox="0 0 24 24" fill="currentColor"><path d="M13.5 5.2a2.2 2.2 0 1 0 0-4.4 2.2 2.2 0 0 0 0 4.4zM9.8 8.2c.6-.7 1.5-1.1 2.5-1.1h1.1c.8 0 1.6.4 2.1 1l2.1 2.5 2.1.6a1.1 1.1 0 1 1-.6 2.1l-2.6-.7a1.2 1.2 0 0 1-.6-.4l-1.2-1.4-.9 3.2 2.8 2.6c.3.3.5.7.5 1.1V21a1.2 1.2 0 1 1-2.4 0v-2.8l-2.6-2.4-.9 3-2.5 2.9a1.2 1.2 0 1 1-1.8-1.6l2.2-2.6 1.5-5.3-1.5 1.1-1.2 2.5a1.1 1.1 0 0 1-2-.9l1.4-2.9c.1-.3.3-.5.6-.7l2.6-2.1z"/></svg>'
+        }
       };
       const chevronSvg = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>';
 
       const wrapCard = (id, title, bodyHtml, extraHead = '', extraCls = '') => {
         if (hidden[id]) return '';
         const isCol = Boolean(collapsed[id]);
+        const ic = SEC_ICONS[id];
         return `
           <section class="card sec-card ${isCol ? 'collapsed' : ''} ${extraCls}" data-home-sec="${id}">
             <div class="card-header" data-toggle-sec="${id}">
               <h2 class="card-title" style="margin:0;">
-                <span class="sec-icon">${SEC_ICONS[id] || ''}</span>
+                <span class="sec-icon">${ic ? (ic.outline + ic.solid) : ''}</span>
                 <span>${esc(title)}</span>
               </h2>
               <div class="row-gap" style="gap:6px;">
@@ -6789,7 +7462,7 @@
           const isOpen = Boolean(state.studyOpenCats[cat]);
           const catTotal = units.reduce((s, u) => s + catMap[cat][u].length, 0);
           return `
-            <div class="accordion-item">
+            <div class="accordion-item ${isOpen ? 'is-open' : ''}">
               <div class="accordion-head" data-scat="${esc(cat)}">
                 <span>${esc(cat)} <span class="tiny num">(${catTotal})</span></span>
                 <span>${isOpen ? '▾' : '▸'}</span>
